@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<title>Milo — Administración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #00B5B6; --verde-btn: #009A9B; --verde-osc: #007F80; --verde-suave: #E1F5F5;
+    --negro: #151818; --negro-2: #262B2B; --sup: #F3F6F6; --linea: #E4E9E8; --gris: #6B7476;
+    --rojo: #C9302C; --rojo-suave: #FCE9E8; --amarillo: #FFF4D6;
+    --r: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html, body { background: #fff; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--negro); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; }
+  img { display: block; max-width: 100%; }
+  .ico { width: 20px; height: 20px; flex: none; }
+  .envoltura { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+  /* botones y campos */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+  .btn-verde { background: var(--verde-btn); color: #fff; }
+  .btn-negro { background: var(--negro); color: #fff; }
+  .btn-gris { background: var(--sup); color: var(--negro); }
+  .btn-rojo { background: var(--rojo-suave); color: var(--rojo); }
+  .btn-chico { min-height: 38px; padding: 0 14px; font-size: 13.5px; }
+  .btn-ancho { width: 100%; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .redondo { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sup); flex: none; }
+  .redondo.on { background: var(--verde-btn); color: #fff; }
+  input, select, textarea { width: 100%; background: var(--sup); border: 1px solid transparent; border-radius: 12px; padding: 11px 14px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--verde); background: #fff; }
+  textarea { resize: vertical; min-height: 70px; }
+  label.campo { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gris); }
+  label.campo > span b { color: var(--negro); }
+  .fila-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ayuda { font-size: 12.5px; color: var(--gris); }
+  .check { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  .check input { width: 20px; height: 20px; accent-color: var(--verde-btn); }
+
+  /* encabezado */
+  .cab { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+  .cab .envoltura { display: flex; align-items: center; gap: 12px; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .marca-ico { width: 38px; height: 38px; border-radius: 12px; background: var(--verde); color: #fff; display: grid; place-items: center; }
+  .marca small { display: block; font-size: 11.5px; font-weight: 600; color: var(--gris); }
+  .cab-acc { margin-left: auto; display: flex; gap: 8px; }
+
+  /* login */
+  .login { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--verde); }
+  .login-caja { width: min(380px, 100%); background: #fff; border-radius: 28px; padding: 28px 24px; display: grid; gap: 14px; text-align: center; }
+  .login-caja h1 { font-size: 22px; }
+  .login-caja p { color: var(--gris); font-size: 14px; }
+  .pin { text-align: center; font-size: 26px; letter-spacing: .4em; font-weight: 800; padding: 14px; }
+  .error { color: var(--rojo); font-weight: 700; font-size: 13.5px; }
+
+  /* vistas */
+  .vista { padding-top: 18px; }
+  .titulo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .titulo h2 { font-size: 22px; }
+  .acciones-fila { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filtros { display: grid; gap: 10px; margin-bottom: 14px; }
+  .buscar { position: relative; }
+  .buscar .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gris); }
+  .buscar input { padding-left: 42px; border-radius: 999px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--sup); font-size: 13px; font-weight: 600; }
+  .chip.on { background: var(--negro); color: #fff; }
+  .resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .dato { background: var(--sup); border-radius: 14px; padding: 10px 12px; }
+  .dato b { display: block; font-size: 20px; }
+  .dato span { font-size: 12px; color: var(--gris); font-weight: 600; }
+  .dato.alerta { background: var(--rojo-suave); color: var(--rojo); }
+
+  /* tarjetas de producto */
+  .lista { display: grid; gap: 10px; }
+  .prod { background: var(--sup); border-radius: var(--r); padding: 12px; display: grid; gap: 10px; }
+  .prod.oculto { opacity: .55; }
+  .prod-cab { display: flex; gap: 12px; align-items: center; }
+  .prod-foto { width: 56px; height: 56px; border-radius: 12px; background: #fff; object-fit: contain; flex: none; }
+  .prod-nombre { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
+  .prod-sub { font-size: 12.5px; color: var(--gris); }
+  .prod-info { flex: 1; min-width: 0; }
+  .prod-botones { display: flex; gap: 6px; }
+  .opts { display: grid; gap: 6px; }
+  .opt { display: grid; grid-template-columns: 1fr 110px 92px; gap: 8px; align-items: center; background: #fff; border-radius: 12px; padding: 6px 6px 6px 12px; }
+  .opt-nombre { font-weight: 600; font-size: 13.5px; }
+  .opt input { padding: 8px 10px; font-size: 14px; background: var(--sup); }
+  .opt input.cambiado { border-color: var(--verde); background: var(--verde-suave); }
+  .opt input.sin-stock { border-color: var(--rojo); background: var(--rojo-suave); }
+  .opt-cab { display: grid; grid-template-columns: 1fr 110px 92px; gap: 8px; padding: 0 6px 0 12px; font-size: 11.5px; font-weight: 700; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+  .mas { display: flex; justify-content: center; margin: 16px 0; }
+  .vacio { text-align: center; color: var(--gris); padding: 30px 10px; }
+
+  /* barra de guardar */
+  .guardar { position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 30; max-width: 836px; margin: 0 auto; display: flex; align-items: center; gap: 12px; background: var(--negro); color: #fff; border-radius: 999px; padding: 8px 8px 8px 20px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
+  .guardar span { flex: 1; font-weight: 600; font-size: 14px; }
+
+  /* promos */
+  .promo { background: var(--sup); border-radius: var(--r); overflow: hidden; display: grid; grid-template-columns: 120px 1fr; }
+  .promo-img { background: var(--verde); min-height: 120px; }
+  .promo-img img { width: 100%; height: 100%; object-fit: cover; }
+  .promo-cuerpo { padding: 12px 14px; display: grid; gap: 6px; }
+  .promo-titulo { font-weight: 800; }
+  .promo-texto { font-size: 13.5px; color: var(--gris); }
+  .promo-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fff; }
+  .pill.verde { background: var(--verde-btn); color: #fff; }
+  .pill.gris { background: var(--linea); color: var(--gris); }
+  .pill.amarillo { background: var(--amarillo); color: #8a6100; }
+  .pill.negro { background: var(--negro); color: #fff; }
+  .promo-acc { display: flex; gap: 6px; margin-top: 4px; }
+
+  /* ajustes */
+  .bloque { background: var(--sup); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; margin-bottom: 12px; }
+  .bloque h3 { font-size: 16px; }
+  .bloque input, .bloque select, .bloque textarea { background: #fff; }
+  .enlaces { display: grid; gap: 8px; }
+  .enlace { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 12px 14px; font-weight: 600; text-decoration: none; color: inherit; }
+  .enlace .ico { color: var(--verde-btn); }
+
+  /* hoja (modal) */
+  .fondo { position: fixed; inset: 0; z-index: 50; background: rgba(15,25,25,.45); display: flex; align-items: flex-end; justify-content: center; }
+  .hoja { background: #fff; width: min(620px, 100%); max-height: 94vh; overflow-y: auto; border-radius: 26px 26px 0 0; padding: 20px 18px 24px; display: grid; gap: 14px; }
+  @media (min-width: 700px) { .fondo { align-items: center; } .hoja { border-radius: 26px; } }
+  .hoja-cab { display: flex; align-items: center; justify-content: space-between; }
+  .hoja-cab h3 { font-size: 19px; }
+  .pres { display: grid; grid-template-columns: 1.3fr .7fr 1fr .8fr 40px; gap: 6px; align-items: center; }
+  .pres-cab { font-size: 11.5px; font-weight: 700; color: var(--gris); text-transform: uppercase; }
+  .pres input { padding: 9px 10px; font-size: 14px; }
+  .foto-editor { display: flex; gap: 12px; align-items: center; }
+  .foto-prev { width: 84px; height: 84px; border-radius: 14px; background: var(--sup); object-fit: contain; flex: none; }
+  .foto-prev.ancha { width: 140px; object-fit: cover; }
+  .hoja-pie { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; padding-top: 4px; }
+
+  /* navegación inferior */
+  .nav { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; max-width: 520px; margin: 0 auto; display: flex; justify-content: space-between; gap: 4px; background: var(--negro); border-radius: 999px; padding: 7px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
+  .nav button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 999px; color: #AEB6B6; font-weight: 700; font-size: 14px; }
+  .nav button.on { background: var(--verde-btn); color: #fff; }
+
+  .aviso { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); z-index: 70; background: var(--negro); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; max-width: calc(100% - 32px); text-align: center; }
+  .aviso.mal { background: var(--rojo); }
+  .cargando { position: fixed; inset: 0; z-index: 80; background: rgba(255,255,255,.6); display: grid; place-items: center; }
+  .rueda { width: 42px; height: 42px; border-radius: 50%; border: 4px solid var(--verde-suave); border-top-color: var(--verde-btn); animation: girar .8s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  @media (max-width: 520px) {
+    .opt, .opt-cab { grid-template-columns: 1fr 96px 76px; }
+    .promo { grid-template-columns: 96px 1fr; }
+    .pres { grid-template-columns: 1fr .7fr .9fr .7fr 36px; }
+    .resumen .dato b { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Login ───────────────────────────────────────── -->
+<section class="login" id="login">
+  <form class="login-caja" id="formLogin" autocomplete="off">
+    <div class="marca" style="justify-content:center">
+      <span class="marca-ico"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="15" rx="4.6" ry="3.8"/><circle cx="6.5" cy="9.5" r="2"/><circle cx="10" cy="6.3" r="2"/><circle cx="14" cy="6.3" r="2"/><circle cx="17.5" cy="9.5" r="2"/></svg></span>
+      <span>Milo <small>Administración</small></span>
+    </div>
+    <h1 id="loginTitulo">Ingresá tu PIN</h1>
+    <p id="loginTexto">Para cambiar precios, stock, promos y ajustes de la web.</p>
+    <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" required>
+    <input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Repetí el PIN" hidden>
+    <p class="error" id="loginError" hidden></p>
+    <button class="btn btn-negro btn-ancho" id="btnEntrar">Entrar</button>
+  </form>
+</section>
+
+<!-- ── App ─────────────────────────────────────────── -->
+<div id="app" hidden>
+  <header class="cab">
+    <div class="envoltura">
+      <div class="marca">
+        <span class="marca-ico"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="15" rx="4.6" ry="3.8"/><circle cx="6.5" cy="9.5" r="2"/><circle cx="10" cy="6.3" r="2"/><circle cx="14" cy="6.3" r="2"/><circle cx="17.5" cy="9.5" r="2"/></svg></span>
+        <span>Milo <small>Administración</small></span>
+      </div>
+      <div class="cab-acc">
+        <button class="redondo" id="btnRefrescar" title="Actualizar" aria-label="Actualizar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Productos -->
+  <main class="envoltura vista" id="vProductos">
+    <div class="titulo">
+      <h2>Productos</h2>
+      <div class="acciones-fila">
+        <button class="btn btn-gris btn-chico" id="btnAjustar">% Precios</button>
+        <button class="btn btn-verde btn-chico" id="btnNuevo">+ Nuevo</button>
+      </div>
+    </div>
+    <div class="resumen">
+      <div class="dato"><b id="nProductos">0</b><span>productos</span></div>
+      <div class="dato alerta" id="datoSinStock"><b id="nSinStock">0</b><span>sin stock</span></div>
+      <div class="dato"><b id="nOcultos">0</b><span>ocultos</span></div>
+    </div>
+    <div class="filtros">
+      <label class="buscar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="buscar" placeholder="Buscar por nombre o marca"></label>
+      <div class="chips" id="chipsCat"></div>
+    </div>
+    <div class="opt-cab" aria-hidden="true"><span>Presentación</span><span>Precio $</span><span>Stock</span></div>
+    <div class="lista" id="listaProductos"></div>
+    <div class="mas"><button class="btn btn-gris" id="btnMas" hidden>Ver más</button></div>
+    <p class="ayuda" style="text-align:center;margin-bottom:12px">Stock vacío = sin control (siempre disponible). Stock 0 = "Sin stock" en la web.</p>
+  </main>
+
+  <!-- Promos -->
+  <main class="envoltura vista" id="vPromos" hidden>
+    <div class="titulo">
+      <h2>Promociones</h2>
+      <button class="btn btn-verde btn-chico" id="btnNuevaPromo">+ Nueva promo</button>
+    </div>
+    <p class="ayuda" style="margin-bottom:12px">Las promos activas aparecen arriba de todo en la web. Si tienen producto y descuento, el precio baja solo mientras dure la promo.</p>
+    <div class="lista" id="listaPromos"></div>
+  </main>
+
+  <!-- Ajustes -->
+  <main class="envoltura vista" id="vAjustes" hidden>
+    <div class="titulo"><h2>Ajustes</h2></div>
+    <form class="bloque" id="formAjustes">
+      <h3>Tienda</h3>
+      <label class="campo"><span>Dirección (calle y número)</span><input name="direccion" placeholder="Ej.: Av. Giannattasio km 21.500"></label>
+      <label class="campo"><span>Localidad</span><input name="localidad"></label>
+      <label class="campo"><span>Horario</span><input name="horario"></label>
+      <div class="fila-campos">
+        <label class="campo"><span>Hora límite para entregar hoy</span><input name="horaCorte" placeholder="14 h"></label>
+        <label class="campo"><span>WhatsApp (con 598)</span><input name="whatsapp" inputmode="numeric"></label>
+      </div>
+      <label class="campo"><span>Aviso arriba de la web <b>(opcional)</b></span><input name="aviso" maxlength="120" placeholder="Ej.: ¡Esta semana 10 % off en Pro Plan!"></label>
+      <label class="campo"><span>Dirección de la web</span><input name="sitio" placeholder="https://…"><span class="ayuda">Sirve para ver las fotos de los productos acá en el panel.</span></label>
+      <button class="btn btn-verde">Guardar ajustes</button>
+    </form>
+    <form class="bloque" id="formPin">
+      <h3>Cambiar PIN</h3>
+      <div class="fila-campos">
+        <label class="campo"><span>PIN actual</span><input name="actual" type="password" inputmode="numeric" maxlength="8"></label>
+        <label class="campo"><span>PIN nuevo</span><input name="nuevo" type="password" inputmode="numeric" maxlength="8"></label>
+      </div>
+      <button class="btn btn-negro">Cambiar PIN</button>
+    </form>
+    <div class="bloque">
+      <h3>Accesos</h3>
+      <div class="enlaces">
+        <a class="enlace" id="lnkWeb" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Ver la web</a>
+        <a class="enlace" id="lnkPlanilla" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Abrir la planilla (respaldo e historial)</a>
+        <button class="enlace" id="btnSalir" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Salir</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="guardar" id="barraGuardar" hidden>
+    <span id="txtCambios">0 cambios sin guardar</span>
+    <button class="btn btn-gris btn-chico" id="btnDescartar">Descartar</button>
+    <button class="btn btn-verde btn-chico" id="btnGuardar">Guardar</button>
+  </div>
+
+  <nav class="nav">
+    <button class="on" data-vista="vProductos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 8h13l-1 12h-11Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Productos</span></button>
+    <button data-vista="vPromos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg><span>Promos</span></button>
+    <button data-vista="vAjustes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Ajustes</span></button>
+  </nav>
+</div>
+
+<!-- ── Hojas (modales) ─────────────────────────────── -->
+<div class="fondo" id="hojaProducto" hidden>
+  <form class="hoja" id="formProducto">
+    <div class="hoja-cab"><h3 id="tituloProducto">Nuevo producto</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>
+    <label class="campo"><span>Nombre</span><input name="nombre" required placeholder="Ej.: Pro Plan Adulto Razas Medianas"></label>
+    <div class="fila-campos">
+      <label class="campo"><span>Marca</span><input name="marca" list="listaMarcas" placeholder="Ej.: Pro Plan"></label>
+      <label class="campo"><span>Categoría</span><select name="cat" id="selCat"></select></label>
+    </div>
+    <label class="campo"><span>Descripción <b>(opcional)</b></span><input name="desc" placeholder="Ej.: Pollo y arroz, alta digestibilidad"></label>
+    <div>
+      <p class="campo" style="margin-bottom:6px"><span>Presentaciones</span></p>
+      <div class="pres pres-cab"><span>Nombre</span><span>Kg</span><span>Precio $</span><span>Stock</span><span></span></div>
+      <div id="listaPres" style="display:grid;gap:6px;margin-top:6px"></div>
+      <button type="button" class="btn btn-gris btn-chico" id="btnAgregarPres" style="margin-top:8px">+ Presentación</button>
+    </div>
+    <div class="foto-editor">
+      <img class="foto-prev" id="fotoProducto" alt="">
+      <div style="display:grid;gap:6px">
+        <label class="btn btn-gris btn-chico" style="width:fit-content">Subir foto<input type="file" accept="image/*" id="archivoProducto" hidden></label>
+        <span class="ayuda">JPG o PNG. Se achica sola antes de subir.</span>
+      </div>
+    </div>
+    <div class="fila-campos">
+      <label class="campo"><span>Etiqueta</span><select name="tag"><option value="">Sin etiqueta</option><option>Nuevo</option><option>Oferta</option><option>Más vendido</option></select></label>
+      <div style="display:grid;gap:8px;align-content:end">
+        <label class="check"><input type="checkbox" name="visible" checked> Visible en la web</label>
+        <label class="check"><input type="checkbox" name="destacado"> Destacado (sale primero)</label>
+      </div>
+    </div>
+    <div class="hoja-pie">
+      <button type="button" class="btn btn-rojo" id="btnBorrarProducto" hidden>Borrar</button>
+      <span></span>
+      <button class="btn btn-verde">Guardar producto</button>
+    </div>
+  </form>
+</div>
+
+<div class="fondo" id="hojaAjuste" hidden>
+  <form class="hoja" id="formAjuste">
+    <div class="hoja-cab"><h3>Ajustar precios</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>
+    <p class="ayuda">Sube o baja de una vez los precios de una categoría o una marca. Ej.: la distribuidora aumentó 8 % → poné 8.</p>
+    <div class="fila-campos">
+      <label class="campo"><span>Categoría</span><select name="cat" id="ajusteCat"><option value="">Todas</option></select></label>
+      <label class="campo"><span>Marca</span><select name="marca" id="ajusteMarca"><option value="">Todas</option></select></label>
+    </div>
+    <div class="fila-campos">
+      <label class="campo"><span>Porcentaje (%)</span><input name="porcentaje" type="number" step="0.5" placeholder="Ej.: 8 o -5" required></label>
+      <label class="campo"><span>Redondear a</span><select name="redondeo"><option value="1">$ 1</option><option value="10" selected>$ 10</option><option value="50">$ 50</option></select></label>
+    </div>
+    <p class="ayuda" id="ajusteResumen"></p>
+    <button class="btn btn-verde">Aplicar</button>
+  </form>
+</div>
+
+<div class="fondo" id="hojaPromo" hidden>
+  <form class="hoja" id="formPromo">
+    <div class="hoja-cab"><h3 id="tituloPromo">Nueva promo</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>
+    <label class="campo"><span>Título</span><input name="titulo" required maxlength="60" placeholder="Ej.: 15 % off en Pro Plan 15 kg"></label>
+    <label class="campo"><span>Texto <b>(opcional)</b></span><textarea name="texto" maxlength="160" placeholder="Ej.: Solo esta semana o hasta agotar stock."></textarea></label>
+    <div class="foto-editor">
+      <img class="foto-prev ancha" id="fotoPromo" alt="">
+      <div style="display:grid;gap:6px">
+        <label class="btn btn-gris btn-chico" style="width:fit-content">Subir imagen<input type="file" accept="image/*" id="archivoPromo" hidden></label>
+        <span class="ayuda">Opcional. Ideal cuadrada (por ejemplo un flyer).</span>
+        <button type="button" class="btn btn-gris btn-chico" id="btnQuitarFotoPromo" style="width:fit-content" hidden>Quitar imagen</button>
+      </div>
+    </div>
+    <label class="campo"><span>Producto <b>(opcional)</b></span><input name="producto" list="listaNombres" placeholder="Escribí y elegí de la lista"><span class="ayuda">Si elegís producto y descuento, el precio baja solo en la web.</span></label>
+    <div class="fila-campos">
+      <label class="campo"><span>Descuento (%)</span><input name="descuento" type="number" min="0" max="90" step="1" placeholder="0"></label>
+      <label class="check" style="align-self:end;padding-bottom:10px"><input type="checkbox" name="activa" checked> Activa</label>
+    </div>
+    <div class="fila-campos">
+      <label class="campo"><span>Desde</span><input name="desde" type="date"></label>
+      <label class="campo"><span>Hasta</span><input name="hasta" type="date"></label>
+    </div>
+    <div class="hoja-pie">
+      <button type="button" class="btn btn-rojo" id="btnBorrarPromo" hidden>Borrar</button>
+      <span></span>
+      <button class="btn btn-verde">Guardar promo</button>
+    </div>
+  </form>
+</div>
+
+<datalist id="listaMarcas"></datalist>
+<datalist id="listaNombres"></datalist>
+<div class="aviso" id="aviso" hidden></div>
+<div class="cargando" id="cargando" hidden><div class="rueda"></div></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var NOMBRES_CAT = { perros: "Perros", gatos: "Gatos", snacks: "Snacks", antipulgas: "Antipulgas", arena: "Arena", accesorios: "Accesorios" };
+  var D = null;                 // datos del servidor
+  var PIN = "";
+  var pendientes = { opciones: {}, productos: {} };
+  var filtro = { texto: "", cat: "", mostrar: 30 };
+  try { PIN = sessionStorage.getItem("milo-pin") || ""; } catch (e) {}
+
+  /* ---------- utilidades ---------- */
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function slug(t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function pesos(n) { return n == null || n === "" ? "—" : "$ " + Math.round(n).toLocaleString("es-UY"); }
+  function num(v) { if (v === "" || v == null) return null; var n = Number(String(v).replace(",", ".")); return isNaN(n) ? null : n; }
+  var tAviso;
+  function aviso(txt, mal) { var a = $("#aviso"); a.textContent = txt; a.classList.toggle("mal", !!mal); a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(function () { a.hidden = true; }, mal ? 4200 : 2400); }
+  function cargando(si) { $("#cargando").hidden = !si; }
+  function foto(src) {
+    if (!src) return "";
+    if (/^https?:\/\//.test(src) || src.indexOf("data:") === 0) return src;
+    var base = (D && D.ajustes && D.ajustes.sitio) || "";
+    return base ? base.replace(/\/?$/, "/") + src : "";
+  }
+
+  /** Llama al servidor (Apps Script). */
+  function api(fn, args) {
+    return new Promise(function (ok, mal) {
+      google.script.run
+        .withSuccessHandler(ok)
+        .withFailureHandler(function (e) {
+          var m = (e && e.message) || String(e);
+          if (/Sesión vencida/.test(m)) salir(true);
+          mal(new Error(m.replace(/^Error:\s*/, "")));
+        })
+        .apiCall(fn, args || [], PIN);
+    });
+  }
+  function conCarga(promesa, okTxt) {
+    cargando(true);
+    return promesa.then(function (r) { cargando(false); if (okTxt) aviso(okTxt); return r; })
+      .catch(function (e) { cargando(false); aviso(e.message, true); throw e; });
+  }
+
+  /* ---------- login ---------- */
+  var creandoPin = false;
+  function prepararLogin() {
+    api("estadoAcceso").then(function (r) {
+      creandoPin = !r.tienePin;
+      $("#loginTitulo").textContent = creandoPin ? "Creá tu PIN" : "Ingresá tu PIN";
+      $("#loginTexto").textContent = creandoPin ? "Es la primera vez: elegí un PIN de 4 a 8 números. Lo vas a usar para entrar." : "Para cambiar precios, stock, promos y ajustes de la web.";
+      $("#pin2").hidden = !creandoPin;
+      $("#btnEntrar").textContent = creandoPin ? "Crear PIN y entrar" : "Entrar";
+    }).catch(function (e) { $("#loginError").textContent = e.message; $("#loginError").hidden = false; });
+  }
+  $("#formLogin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pin = $("#pin").value.trim();
+    var err = $("#loginError");
+    err.hidden = true;
+    if (creandoPin && pin !== $("#pin2").value.trim()) { err.textContent = "Los PIN no coinciden."; err.hidden = false; return; }
+    $("#btnEntrar").disabled = true;
+    api("login", [pin]).then(function () {
+      PIN = pin;
+      try { sessionStorage.setItem("milo-pin", pin); } catch (x) {}
+      entrar();
+    }).catch(function (x) { err.textContent = x.message; err.hidden = false; })
+      .then(function () { $("#btnEntrar").disabled = false; });
+  });
+  function entrar() {
+    conCarga(api("getAdmin")).then(function (d) {
+      $("#login").hidden = true; $("#app").hidden = false;
+      cargarDatos(d);
+    }).catch(function () { salir(true); });
+  }
+  function salir(vencida) {
+    PIN = ""; try { sessionStorage.removeItem("milo-pin"); } catch (x) {}
+    $("#app").hidden = true; $("#login").hidden = false; $("#pin").value = ""; $("#pin2").value = "";
+    if (vencida) { $("#loginError").textContent = "Volvé a ingresar el PIN."; $("#loginError").hidden = false; }
+    prepararLogin();
+  }
+  $("#btnSalir").addEventListener("click", function () { salir(false); });
+
+  /* ---------- datos ---------- */
+  function cargarDatos(d) {
+    D = d;
+    pendientes = { opciones: {}, productos: {} };
+    actualizarBarra();
+    // categorías
+    $("#chipsCat").innerHTML = '<button class="chip' + (filtro.cat ? "" : " on") + '" data-cat="">Todas</button>' +
+      d.categorias.map(function (c) { return '<button class="chip' + (filtro.cat === c ? " on" : "") + '" data-cat="' + c + '">' + NOMBRES_CAT[c] + "</button>"; }).join("") +
+      '<button class="chip' + (filtro.cat === "_sinstock" ? " on" : "") + '" data-cat="_sinstock">Sin stock</button>' +
+      '<button class="chip' + (filtro.cat === "_ocultos" ? " on" : "") + '" data-cat="_ocultos">Ocultos</button>';
+    $("#selCat").innerHTML = d.categorias.map(function (c) { return '<option value="' + c + '">' + NOMBRES_CAT[c] + "</option>"; }).join("");
+    $("#ajusteCat").innerHTML = '<option value="">Todas</option>' + d.categorias.map(function (c) { return '<option value="' + c + '">' + NOMBRES_CAT[c] + "</option>"; }).join("");
+    var marcas = []; d.productos.forEach(function (p) { if (p.marca && marcas.indexOf(p.marca) < 0) marcas.push(p.marca); });
+    marcas.sort(function (a, b) { return a.localeCompare(b, "es"); });
+    $("#ajusteMarca").innerHTML = '<option value="">Todas</option>' + marcas.map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("");
+    $("#listaMarcas").innerHTML = marcas.map(function (m) { return '<option value="' + esc(m) + '">'; }).join("");
+    $("#listaNombres").innerHTML = d.productos.map(function (p) { return '<option value="' + esc(p.nombre) + '">'; }).join("");
+    // resumen
+    $("#nProductos").textContent = d.productos.length;
+    $("#nSinStock").textContent = d.productos.filter(sinStock).length;
+    $("#nOcultos").textContent = d.productos.filter(function (p) { return !p.visible; }).length;
+    // ajustes
+    var f = $("#formAjustes");
+    ["direccion", "localidad", "horario", "horaCorte", "whatsapp", "aviso", "sitio"].forEach(function (k) { f[k].value = d.ajustes[k] || ""; });
+    $("#lnkPlanilla").href = d.planilla || "#";
+    $("#lnkWeb").href = d.ajustes.sitio || "#";
+    $("#lnkWeb").hidden = !d.ajustes.sitio;
+    pintarProductos();
+    pintarPromos();
+  }
+  function sinStock(p) { return p.opciones.every(function (o) { return o.stock === 0; }); }
+  function productoPorId(id) { return D.productos.filter(function (p) { return p.id === id; })[0]; }
+
+  /* ---------- productos ---------- */
+  function filtrados() {
+    var t = slug(filtro.texto);
+    return D.productos.filter(function (p) {
+      if (filtro.cat === "_sinstock" && !p.opciones.some(function (o) { return o.stock === 0; })) return false;
+      if (filtro.cat === "_ocultos" && p.visible) return false;
+      if (filtro.cat && filtro.cat[0] !== "_" && p.cat !== filtro.cat) return false;
+      return !t || slug(p.nombre + " " + p.marca).indexOf(t) >= 0;
+    });
+  }
+  function pintarProductos() {
+    var lista = filtrados();
+    var cont = $("#listaProductos");
+    if (!lista.length) { cont.innerHTML = '<p class="vacio">No hay productos con ese filtro.</p>'; $("#btnMas").hidden = true; return; }
+    cont.innerHTML = lista.slice(0, filtro.mostrar).map(function (p) {
+      var pp = pendientes.productos[p.id] || {};
+      var visible = pp.visible !== undefined ? pp.visible : p.visible;
+      var dest = pp.destacado !== undefined ? pp.destacado : p.destacado;
+      var src = foto(p.img);
+      return '<article class="prod' + (visible ? "" : " oculto") + '" data-id="' + esc(p.id) + '">' +
+        '<div class="prod-cab">' +
+          (src ? '<img class="prod-foto" src="' + esc(src) + '" alt="" loading="lazy">' : '<span class="prod-foto"></span>') +
+          '<div class="prod-info"><p class="prod-nombre">' + esc(p.nombre) + '</p><p class="prod-sub">' + esc(p.marca) + " · " + (NOMBRES_CAT[p.cat] || p.cat) + (p.tag ? " · " + esc(p.tag) : "") + "</p></div>" +
+          '<div class="prod-botones">' +
+            '<button class="redondo' + (visible ? " on" : "") + '" data-accion="visible" title="' + (visible ? "Visible: tocá para ocultar" : "Oculto: tocá para mostrar") + '" aria-label="Visible en la web">' + (visible ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/></svg>') + "</button>" +
+            '<button class="redondo' + (dest ? " on" : "") + '" data-accion="destacado" title="Destacado" aria-label="Destacado"><svg class="ico" viewBox="0 0 24 24" fill="' + (dest ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z"/></svg></button>' +
+            '<button class="redondo" data-accion="editar" title="Editar" aria-label="Editar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg></button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="opts">' + p.opciones.map(function (o) {
+          var k = p.id + "|" + o.etiqueta;
+          var po = pendientes.opciones[k] || {};
+          var precio = po.precio !== undefined ? po.precio : o.precio;
+          var stock = po.stock !== undefined ? po.stock : o.stock;
+          return '<div class="opt"><span class="opt-nombre">' + esc(o.etiqueta) + "</span>" +
+            '<input type="number" inputmode="numeric" min="0" step="1" data-campo="precio" data-k="' + esc(k) + '" value="' + (precio == null ? "" : precio) + '" class="' + (po.precio !== undefined ? "cambiado" : "") + '" aria-label="Precio de ' + esc(o.etiqueta) + '">' +
+            '<input type="number" inputmode="numeric" min="0" step="1" data-campo="stock" data-k="' + esc(k) + '" value="' + (stock == null ? "" : stock) + '" placeholder="∞" class="' + (po.stock !== undefined ? "cambiado" : (stock === 0 ? "sin-stock" : "")) + '" aria-label="Stock de ' + esc(o.etiqueta) + '">' +
+            "</div>";
+        }).join("") + "</div>" +
+      "</article>";
+    }).join("");
+    $("#btnMas").hidden = lista.length <= filtro.mostrar;
+  }
+
+  $("#listaProductos").addEventListener("input", function (e) {
+    var inp = e.target; if (!inp.dataset.k) return;
+    var partes = inp.dataset.k.split("|"); var id = partes[0], etiqueta = partes.slice(1).join("|");
+    var p = productoPorId(id); var o = p.opciones.filter(function (x) { return x.etiqueta === etiqueta; })[0];
+    var v = num(inp.value);
+    var pend = pendientes.opciones[inp.dataset.k] || {};
+    if (v === o[inp.dataset.campo]) delete pend[inp.dataset.campo]; else pend[inp.dataset.campo] = v;
+    if (Object.keys(pend).length) pendientes.opciones[inp.dataset.k] = pend; else delete pendientes.opciones[inp.dataset.k];
+    inp.classList.toggle("cambiado", pend[inp.dataset.campo] !== undefined);
+    inp.classList.remove("sin-stock");
+    actualizarBarra();
+  });
+  $("#listaProductos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-accion]"); if (!b) return;
+    var id = b.closest(".prod").dataset.id; var p = productoPorId(id);
+    var acc = b.dataset.accion;
+    if (acc === "editar") return abrirProducto(p);
+    var pend = pendientes.productos[id] || {};
+    var actual = pend[acc] !== undefined ? pend[acc] : p[acc];
+    var nuevo = !actual;
+    if (nuevo === p[acc]) delete pend[acc]; else pend[acc] = nuevo;
+    if (Object.keys(pend).length) pendientes.productos[id] = pend; else delete pendientes.productos[id];
+    actualizarBarra(); pintarProductos();
+  });
+  function cantidadPendientes() {
+    var n = 0;
+    Object.keys(pendientes.opciones).forEach(function (k) { n += Object.keys(pendientes.opciones[k]).length; });
+    Object.keys(pendientes.productos).forEach(function (k) { n += Object.keys(pendientes.productos[k]).length; });
+    return n;
+  }
+  function actualizarBarra() {
+    var n = cantidadPendientes();
+    $("#barraGuardar").hidden = n === 0;
+    $("#txtCambios").textContent = n + (n === 1 ? " cambio sin guardar" : " cambios sin guardar");
+  }
+  $("#btnDescartar").addEventListener("click", function () { pendientes = { opciones: {}, productos: {} }; actualizarBarra(); pintarProductos(); });
+  $("#btnGuardar").addEventListener("click", function () {
+    var cambios = { opciones: [], productos: [] };
+    Object.keys(pendientes.opciones).forEach(function (k) {
+      var partes = k.split("|"); var c = { id: partes[0], etiqueta: partes.slice(1).join("|") };
+      Object.keys(pendientes.opciones[k]).forEach(function (campo) { c[campo] = pendientes.opciones[k][campo]; });
+      cambios.opciones.push(c);
+    });
+    Object.keys(pendientes.productos).forEach(function (id) {
+      var c = { id: id }; Object.keys(pendientes.productos[id]).forEach(function (campo) { c[campo] = pendientes.productos[id][campo]; });
+      cambios.productos.push(c);
+    });
+    var n = cantidadPendientes();
+    conCarga(api("guardarCambios", [cambios]), n + (n === 1 ? " cambio guardado" : " cambios guardados")).then(function (d) {
+      cargarDatos(d);
+      if (d.noEncontrados) aviso(d.noEncontrados + " cambio(s) no se aplicaron porque el producto cambió. Revisalos.", true);
+    });
+  });
+  window.addEventListener("beforeunload", function (e) { if (cantidadPendientes()) { e.preventDefault(); e.returnValue = ""; } });
+
+  $("#buscar").addEventListener("input", function (e) { filtro.texto = e.target.value; filtro.mostrar = 30; pintarProductos(); });
+  $("#chipsCat").addEventListener("click", function (e) {
+    var c = e.target.closest(".chip"); if (!c) return;
+    filtro.cat = c.dataset.cat; filtro.mostrar = 30;
+    $$(".chip", $("#chipsCat")).forEach(function (x) { x.classList.toggle("on", x === c); });
+    pintarProductos();
+  });
+  $("#btnMas").addEventListener("click", function () { filtro.mostrar += 30; pintarProductos(); });
+  $("#btnRefrescar").addEventListener("click", function () {
+    if (cantidadPendientes() && !confirm("Tenés cambios sin guardar. ¿Descartarlos y actualizar?")) return;
+    conCarga(api("getAdmin"), "Actualizado").then(cargarDatos);
+  });
+
+  /* ---------- hojas ---------- */
+  function abrir(id) { $(id).hidden = false; document.body.style.overflow = "hidden"; }
+  function cerrar(el) { el.closest(".fondo").hidden = true; document.body.style.overflow = ""; }
+  $$("[data-cerrar]").forEach(function (b) { b.addEventListener("click", function () { cerrar(b); }); });
+  $$(".fondo").forEach(function (f) { f.addEventListener("click", function (e) { if (e.target === f) cerrar(f); }); });
+
+  /* ---------- fotos: achicar y subir ---------- */
+  function subirFoto(archivo, max) {
+    return new Promise(function (ok, mal) {
+      if (!archivo || !/^image\//.test(archivo.type)) return mal(new Error("Elegí una imagen."));
+      var lector = new FileReader();
+      lector.onerror = function () { mal(new Error("No se pudo leer la imagen.")); };
+      lector.onload = function () {
+        var img = new Image();
+        img.onerror = function () { mal(new Error("No se pudo abrir la imagen.")); };
+        img.onload = function () {
+          var esc = Math.min(1, max / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.width * esc); c.height = Math.round(img.height * esc);
+          var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          var datos = c.toDataURL("image/jpeg", 0.85);
+          ok(api("subirImagen", [datos.split(",")[1], archivo.name.replace(/\.[^.]+$/, "") + ".jpg", "image/jpeg"]));
+        };
+        img.src = lector.result;
+      };
+      lector.readAsDataURL(archivo);
+    });
+  }
+
+  /* ---------- editor de producto ---------- */
+  var editando = null, fotoActual = "";
+  function filaPres(o) {
+    o = o || {};
+    var d = document.createElement("div"); d.className = "pres";
+    d.innerHTML = '<input placeholder="Ej.: 15 kg" data-p="etiqueta" value="' + esc(o.etiqueta || "") + '">' +
+      '<input type="number" step="0.1" min="0" placeholder="kg" data-p="kg" value="' + (o.kg == null ? "" : o.kg) + '">' +
+      '<input type="number" step="1" min="0" placeholder="$" data-p="precio" value="' + (o.precio == null ? "" : o.precio) + '">' +
+      '<input type="number" step="1" min="0" placeholder="∞" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '">' +
+      '<button type="button" class="redondo" aria-label="Quitar presentación" data-quitar>✕</button>';
+    $("[data-quitar]", d).addEventListener("click", function () { if ($$(".pres", $("#listaPres")).length > 1) d.remove(); });
+    $("#listaPres").appendChild(d);
+  }
+  function abrirProducto(p) {
+    editando = p || null;
+    var f = $("#formProducto"); f.reset();
+    $("#tituloProducto").textContent = p ? "Editar producto" : "Nuevo producto";
+    $("#btnBorrarProducto").hidden = !p;
+    $("#listaPres").innerHTML = "";
+    if (p) {
+      f.nombre.value = p.nombre; f.marca.value = p.marca; f.cat.value = p.cat; f.desc.value = p.desc || "";
+      f.tag.value = p.tag || ""; f.visible.checked = p.visible; f.destacado.checked = p.destacado;
+      p.opciones.forEach(filaPres);
+    } else {
+      f.cat.value = filtro.cat && filtro.cat[0] !== "_" ? filtro.cat : "perros";
+      filaPres();
+    }
+    fotoActual = p ? p.img : "";
+    $("#fotoProducto").src = foto(fotoActual) || "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    abrir("#hojaProducto");
+  }
+  $("#btnNuevo").addEventListener("click", function () { abrirProducto(null); });
+  $("#btnAgregarPres").addEventListener("click", function () { filaPres(); });
+  $("#archivoProducto").addEventListener("change", function (e) {
+    var a = e.target.files[0]; e.target.value = "";
+    conCarga(subirFoto(a, 1000), "Foto subida").then(function (r) { fotoActual = r.url; $("#fotoProducto").src = r.url; });
+  });
+  $("#formProducto").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var opciones = $$(".pres", $("#listaPres")).map(function (fila) {
+      var o = {}; $$("[data-p]", fila).forEach(function (i) { o[i.dataset.p] = i.dataset.p === "etiqueta" ? i.value.trim() : num(i.value); }); return o;
+    }).filter(function (o) { return o.etiqueta; });
+    var datos = { id: editando ? editando.id : null, nombre: f.nombre.value, marca: f.marca.value, cat: f.cat.value, desc: f.desc.value,
+                  tag: f.tag.value, visible: f.visible.checked, destacado: f.destacado.checked, img: fotoActual, opciones: opciones };
+    conCarga(api("guardarProducto", [datos]), "Producto guardado").then(function (d) { cerrar(f); cargarDatos(d); });
+  });
+  $("#btnBorrarProducto").addEventListener("click", function () {
+    if (!editando || !confirm("¿Borrar \"" + editando.nombre + "\"? No se puede deshacer (salvo desde el historial de la planilla).")) return;
+    conCarga(api("borrarProducto", [editando.id]), "Producto borrado").then(function (d) { cerrar($("#formProducto")); cargarDatos(d); });
+  });
+
+  /* ---------- ajuste masivo ---------- */
+  function resumenAjuste() {
+    var f = $("#formAjuste");
+    var n = D.productos.filter(function (p) { return (!f.cat.value || p.cat === f.cat.value) && (!f.marca.value || p.marca === f.marca.value); })
+      .reduce(function (s, p) { return s + p.opciones.filter(function (o) { return o.precio != null; }).length; }, 0);
+    var pct = num(f.porcentaje.value);
+    $("#ajusteResumen").textContent = n + " precios " + (pct ? (pct > 0 ? "suben " : "bajan ") + Math.abs(pct) + " %" : "se van a ajustar") + ".";
+  }
+  $("#btnAjustar").addEventListener("click", function () { $("#formAjuste").reset(); resumenAjuste(); abrir("#hojaAjuste"); });
+  $("#formAjuste").addEventListener("input", resumenAjuste);
+  $("#formAjuste").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (cantidadPendientes() && !confirm("Tenés cambios sin guardar que se van a perder. ¿Seguir?")) return;
+    var f = e.target;
+    var opts = { cat: f.cat.value, marca: f.marca.value, porcentaje: num(f.porcentaje.value), redondeo: num(f.redondeo.value) };
+    if (!confirm($("#ajusteResumen").textContent + " ¿Confirmás?")) return;
+    conCarga(api("ajustarPrecios", [opts])).then(function (d) { cerrar(f); cargarDatos(d); aviso(d.tocados + " precios actualizados"); });
+  });
+
+  /* ---------- promos ---------- */
+  var hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  function estadoPromo(p) {
+    if (!p.activa) return ["Pausada", "gris"];
+    if (p.desde && p.desde > hoy) return ["Programada", "amarillo"];
+    if (p.hasta && p.hasta < hoy) return ["Vencida", "gris"];
+    return ["Activa", "verde"];
+  }
+  function fechaCorta(iso) { if (!iso) return ""; var d = iso.split("-"); return d[2] + "/" + d[1]; }
+  function pintarPromos() {
+    var cont = $("#listaPromos");
+    if (!D.promos.length) { cont.innerHTML = '<p class="vacio">Todavía no hay promos. Creá la primera con "+ Nueva promo".</p>'; return; }
+    cont.innerHTML = D.promos.map(function (p) {
+      var e = estadoPromo(p); var prod = p.productoId ? productoPorId(p.productoId) : null;
+      return '<article class="promo" data-id="' + esc(p.id) + '">' +
+        '<div class="promo-img">' + (p.imagen ? '<img src="' + esc(foto(p.imagen)) + '" alt="">' : "") + "</div>" +
+        '<div class="promo-cuerpo">' +
+          '<p class="promo-titulo">' + esc(p.titulo) + "</p>" +
+          (p.texto ? '<p class="promo-texto">' + esc(p.texto) + "</p>" : "") +
+          '<div class="promo-meta"><span class="pill ' + e[1] + '">' + e[0] + "</span>" +
+            (p.descuento ? '<span class="pill negro">−' + p.descuento + " %</span>" : "") +
+            (prod ? '<span class="pill">' + esc(prod.nombre) + "</span>" : (p.productoId ? '<span class="pill gris">Producto borrado</span>' : "")) +
+            (p.desde || p.hasta ? '<span class="pill">' + (p.desde ? fechaCorta(p.desde) : "…") + " → " + (p.hasta ? fechaCorta(p.hasta) : "…") + "</span>" : "") +
+          "</div>" +
+          '<div class="promo-acc"><button class="btn btn-gris btn-chico" data-pr="editar">Editar</button><button class="btn btn-chico ' + (p.activa ? "btn-gris" : "btn-verde") + '" data-pr="activar">' + (p.activa ? "Pausar" : "Activar") + "</button></div>" +
+        "</div></article>";
+    }).join("");
+  }
+  var promoEditando = null, fotoPromo = "";
+  function abrirPromo(p) {
+    promoEditando = p || null;
+    var f = $("#formPromo"); f.reset();
+    $("#tituloPromo").textContent = p ? "Editar promo" : "Nueva promo";
+    $("#btnBorrarPromo").hidden = !p;
+    if (p) {
+      f.titulo.value = p.titulo; f.texto.value = p.texto; f.descuento.value = p.descuento || ""; f.desde.value = p.desde; f.hasta.value = p.hasta; f.activa.checked = p.activa;
+      var prod = p.productoId ? productoPorId(p.productoId) : null; f.producto.value = prod ? prod.nombre : "";
+    } else { f.desde.value = hoy; }
+    fotoPromo = p ? p.imagen : "";
+    pintarFotoPromo();
+    abrir("#hojaPromo");
+  }
+  function pintarFotoPromo() { $("#fotoPromo").src = foto(fotoPromo) || "data:image/gif;base64,R0lGODlhAQABAAAAACw="; $("#btnQuitarFotoPromo").hidden = !fotoPromo; }
+  $("#btnNuevaPromo").addEventListener("click", function () { abrirPromo(null); });
+  $("#btnQuitarFotoPromo").addEventListener("click", function () { fotoPromo = ""; pintarFotoPromo(); });
+  $("#archivoPromo").addEventListener("change", function (e) {
+    var a = e.target.files[0]; e.target.value = "";
+    conCarga(subirFoto(a, 1200), "Imagen subida").then(function (r) { fotoPromo = r.url; pintarFotoPromo(); });
+  });
+  $("#listaPromos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pr]"); if (!b) return;
+    var p = D.promos.filter(function (x) { return x.id === b.closest(".promo").dataset.id; })[0];
+    if (b.dataset.pr === "editar") return abrirPromo(p);
+    var copia = JSON.parse(JSON.stringify(p)); copia.activa = !p.activa;
+    conCarga(api("guardarPromo", [copia]), copia.activa ? "Promo activada" : "Promo pausada").then(cargarDatos);
+  });
+  $("#formPromo").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var productoId = "";
+    if (f.producto.value.trim()) {
+      var prod = D.productos.filter(function (p) { return p.nombre === f.producto.value.trim(); })[0];
+      if (!prod) { aviso("Elegí el producto de la lista (o dejalo vacío).", true); return; }
+      productoId = prod.id;
+    }
+    if (f.desde.value && f.hasta.value && f.hasta.value < f.desde.value) { aviso("La fecha \"hasta\" es anterior a \"desde\".", true); return; }
+    var datos = { id: promoEditando ? promoEditando.id : null, titulo: f.titulo.value, texto: f.texto.value, imagen: fotoPromo, productoId: productoId,
+                  descuento: num(f.descuento.value) || 0, desde: f.desde.value, hasta: f.hasta.value, activa: f.activa.checked };
+    conCarga(api("guardarPromo", [datos]), "Promo guardada").then(function (d) { cerrar(f); cargarDatos(d); });
+  });
+  $("#btnBorrarPromo").addEventListener("click", function () {
+    if (!promoEditando || !confirm("¿Borrar la promo \"" + promoEditando.titulo + "\"?")) return;
+    conCarga(api("borrarPromo", [promoEditando.id]), "Promo borrada").then(function (d) { cerrar($("#formPromo")); cargarDatos(d); });
+  });
+
+  /* ---------- ajustes ---------- */
+  $("#formAjustes").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, datos = {};
+    ["direccion", "localidad", "horario", "horaCorte", "whatsapp", "aviso", "sitio"].forEach(function (k) { datos[k] = f[k].value.trim(); });
+    conCarga(api("guardarAjustes", [datos]), "Ajustes guardados").then(cargarDatos);
+  });
+  $("#formPin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    conCarga(api("cambiarPin", [f.actual.value.trim(), f.nuevo.value.trim()]), "PIN cambiado").then(function () {
+      PIN = f.nuevo.value.trim(); try { sessionStorage.setItem("milo-pin", PIN); } catch (x) {}
+      f.reset();
+    });
+  });
+
+  /* ---------- navegación ---------- */
+  $$(".nav button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".nav button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      ["vProductos", "vPromos", "vAjustes"].forEach(function (v) { $("#" + v).hidden = v !== b.dataset.vista; });
+      $("#barraGuardar").style.display = b.dataset.vista === "vProductos" ? "" : "none";
+      window.scrollTo(0, 0);
+    });
+  });
+
+  /* ---------- arranque ---------- */
+  if (PIN) {
+    api("login", [PIN]).then(entrar).catch(function () { salir(true); });
+  } else {
+    prepararLogin();
+  }
+})();
+</script>
+</body>
+</html>

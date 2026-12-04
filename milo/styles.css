@@ -312,6 +312,22 @@ select {
 .cobertura-milo { position: absolute; left: 38%; top: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; background: var(--negro); color: var(--turquesa); display: grid; place-items: center; border: 3px solid var(--superficie); }
 .cobertura-milo .ico { width: 16px; height: 16px; }
 
+/* ── Aviso superior y promociones ──────────────────────── */
+.aviso-top { background: var(--negro); color: var(--blanco); text-align: center; font-size: 13.5px; font-weight: 600; padding: 9px 16px; }
+.promos-web { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: 14px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+.promos-web::-webkit-scrollbar { display: none; }
+.promo-web { scroll-snap-align: start; background: var(--turquesa); color: var(--blanco); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; min-height: 200px; }
+.promo-web img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.promo-web.con-imagen { background: var(--superficie); color: var(--tinta); }
+.promo-web-cuerpo { padding: 18px; display: grid; gap: 6px; align-content: start; flex: 1; }
+.promo-web-cuerpo h3 { font-size: 19px; }
+.promo-web-cuerpo p { font-size: 14px; opacity: .92; }
+.promo-web-cuerpo .btn { justify-self: start; margin-top: 6px; }
+.promo-web:not(.con-imagen) .btn { background: var(--blanco); color: var(--turquesa-osc); }
+.promo-web-desc { justify-self: start; background: var(--negro); color: var(--blanco); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+.promo-web-hasta { font-size: 12.5px !important; font-weight: 600; }
+.precio-antes { display: block; font-size: 12px; font-weight: 600; color: var(--gris); }
+
 /* ── Pasos ─────────────────────────────────────────────── */
 .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .paso { padding: 22px; }
@@ -514,6 +530,7 @@ select {
 
   .plaquit { padding: 12px; gap: 22px; border-radius: 28px; }
   .plaquit-info { padding: 0 8px 10px; }
+  .promos-web { grid-auto-columns: 82%; margin: 0 -16px; padding: 0 16px 4px; scroll-padding: 0 16px; }
   .mascota-estado { bottom: 28px; font-size: 13px; }
   .local-mapa { min-height: 260px; border-radius: 28px; }
   .plaquit-pasos { grid-template-columns: 1fr; }

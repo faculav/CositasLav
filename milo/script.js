@@ -2,7 +2,8 @@
    MILO RACIONES — comportamiento
    (catálogo, filtros, pedido, zonas y calculadora)
    ========================================================= */
-(function () {
+/* La arranca catalogo-remoto.js cuando ya tiene los datos (del panel o locales). */
+window.MiloArrancar = function () {
   "use strict";
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
@@ -228,7 +229,8 @@
     var elegido = 0;
     function pintarPrecio() {
       var o = p.opciones[elegido];
-      $("[data-precio]", art).innerHTML = (o.precio == null ? '<span class="precio-consultar">Consultar</span>' : pesos(o.precio)) +
+      $("[data-precio]", art).innerHTML = (o.precioAntes ? '<s class="precio-antes">' + pesos(o.precioAntes) + "</s>" : "") +
+        (o.precio == null ? '<span class="precio-consultar">Consultar</span>' : pesos(o.precio)) +
         (o.kg && o.precio != null ? '<span class="precio-kg">' + porKilo(o.precio / o.kg) + "</span>" : "");
     }
     pintarPrecio();
@@ -493,6 +495,40 @@
     video.addEventListener("pause", function () { if (!video.ended) return; play.hidden = false; });
   }
 
+  /* ---------- aviso superior y promociones (desde el panel) ---------- */
+  var avisoTop = $("[data-aviso-top]");
+  if (avisoTop && CONFIG.aviso) { avisoTop.textContent = CONFIG.aviso; avisoTop.hidden = false; }
+  var promosSec = $("[data-promos-sec]");
+  var promos = CONFIG.promos || [];
+  if (promosSec && promos.length) {
+    var contPromos = $("[data-promos]", promosSec);
+    promos.forEach(function (pr) {
+      var prod = pr.productoId ? producto(pr.productoId) : null;
+      var tarjetaPromo = document.createElement("article");
+      tarjetaPromo.className = "promo-web" + (pr.imagen ? " con-imagen" : "");
+      tarjetaPromo.innerHTML =
+        (pr.imagen ? '<img src="' + escapar(pr.imagen) + '" alt="' + escapar(pr.titulo) + '" loading="lazy" />' : "") +
+        '<div class="promo-web-cuerpo">' +
+          (pr.descuento ? '<span class="promo-web-desc">−' + pr.descuento + " %</span>" : "") +
+          '<h3>' + escapar(pr.titulo) + "</h3>" +
+          (pr.texto ? "<p>" + escapar(pr.texto) + "</p>" : "") +
+          (pr.hasta ? '<p class="promo-web-hasta">Hasta el ' + pr.hasta.split("-").reverse().slice(0, 2).join("/") + "</p>" : "") +
+          (prod ? '<button type="button" class="btn btn-primario btn-chico" data-ver-producto="' + escapar(prod.id) + '">Ver producto</button>'
+                : '<a class="btn btn-primario btn-chico" target="_blank" rel="noopener" href="' + linkWhatsapp("¡Hola Milo! Quiero la promo: " + pr.titulo) + '">Pedir por WhatsApp</a>') +
+        "</div>";
+      contPromos.appendChild(tarjetaPromo);
+    });
+    promosSec.hidden = false;
+    contPromos.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ver-producto]"); if (!b) return;
+      var p = producto(b.dataset.verProducto); if (!p) return;
+      estado.marca = ""; selMarca.value = "";
+      $("[data-buscar]").value = p.nombre; estado.texto = p.nombre;
+      elegirCat("todos");
+      $("#tienda").scrollIntoView();
+    });
+  }
+
   /* ---------- tienda en Google Maps ---------- */
   var tienda = CONFIG.tienda || {};
   var lugar = (tienda.direccion ? tienda.direccion + ", " : "") + (tienda.localidad || "Ciudad de la Costa, Uruguay");
@@ -587,4 +623,4 @@
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("visible"); });
   }
-})();
+};
