@@ -110,8 +110,16 @@
   .mas { display: flex; justify-content: center; margin: 16px 0; }
   .vacio { text-align: center; color: var(--gris); padding: 30px 10px; }
 
+  /* botón Hay / No hay */
+  .hay { height: 46px; border-radius: 12px; font-weight: 800; font-size: 15px; background: var(--verde-suave); color: var(--verde-osc); border: 2px solid transparent; }
+  .hay.no { background: var(--rojo-suave); color: var(--rojo); }
+  .hay.cambiado { border-color: #E3B341; }
+  .pres .check-hay { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 14px; }
+  .pres .check-hay input { width: 22px; height: 22px; accent-color: var(--verde-btn); }
+  .btn-pedir { background: var(--negro); color: #fff; }
+
   /* indicador de guardado automático */
-  .estado-guardado { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); z-index: 30; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--negro); color: #fff; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); white-space: nowrap; }
+  .estado-guardado { position: fixed; left: 50%; top: 74px; transform: translateX(-50%); z-index: 30; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--negro); color: #fff; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); white-space: nowrap; }
   .estado-guardado.ok { background: var(--verde-btn); }
   .estado-guardado.mal { background: var(--rojo); white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 32px); }
   /* barra de guardar */
@@ -185,7 +193,7 @@
     </div>
     <h1 id="loginTitulo">Ingresá tu PIN</h1>
     <p id="loginTexto">Para cambiar precios, stock, promos y ajustes de la web.</p>
-    <label class="campo" id="campoApi" hidden style="text-align:left"><span>Dirección de los datos (URL de Google Apps Script que termina en /exec)</span><input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label class="campo" id="campoApi" hidden style="text-align:left"><span>Dirección de los datos</span><input id="apiUrl" type="text" inputmode="url" autocomplete="off" placeholder="https://…/api/admin"></label>
     <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]*" maxlength="8" placeholder="••••" required>
     <input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Repetí el PIN" hidden>
     <p class="error" id="loginError" hidden></p>
@@ -241,17 +249,18 @@
     </div>
     <div class="resumen">
       <div class="dato"><b id="nProductos">0</b><span>productos</span></div>
-      <div class="dato alerta" id="datoSinStock"><b id="nSinStock">0</b><span>sin stock</span></div>
+      <button class="dato alerta" id="datoSinStock" type="button" style="text-align:left"><b id="nSinStock">0</b><span>no hay</span></button>
       <div class="dato"><b id="nOcultos">0</b><span>ocultos</span></div>
     </div>
+    <button class="btn btn-pedir btn-ancho" id="btnPedir" style="margin-bottom:14px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Pedir lo que falta a la distribuidora</button>
     <div class="filtros">
       <label class="buscar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="buscar" placeholder="Buscar por nombre o marca"></label>
       <div class="chips" id="chipsCat"></div>
     </div>
-    <div class="opt-cab" aria-hidden="true"><span>Tamaño</span><span>Precio $</span><span>Cantidad</span></div>
+    <div class="opt-cab" aria-hidden="true"><span>Tamaño</span><span>Precio $</span><span>¿Hay?</span></div>
     <div class="lista" id="listaProductos"></div>
     <div class="mas"><button class="btn btn-gris" id="btnMas" hidden>Ver más</button></div>
-    <p class="ayuda" style="text-align:center;margin-bottom:12px;font-size:14px">Los cambios se guardan solos. Cantidad: dejala vacía si no querés contar; si ponés 0, en la web aparece "Sin stock".</p>
+    <p class="ayuda" style="text-align:center;margin-bottom:12px;font-size:14px">Los cambios se guardan solos. Si algo no hay, tocá <b>Hay</b> y pasa a <b>No hay</b>: en la web aparece "Sin stock".</p>
   </main>
 
   <!-- Promos -->
@@ -274,8 +283,9 @@
       <label class="campo"><span>Horario</span><input name="horario"></label>
       <div class="fila-campos">
         <label class="campo"><span>Hora límite para entregar hoy</span><input name="horaCorte" placeholder="14 h"></label>
-        <label class="campo"><span>WhatsApp (con 598)</span><input name="whatsapp" inputmode="numeric"></label>
+        <label class="campo"><span>WhatsApp de la tienda (con 598)</span><input name="whatsapp" inputmode="numeric"></label>
       </div>
+      <label class="campo"><span>WhatsApp de la distribuidora (con 598)</span><input name="whatsappProveedor" inputmode="numeric" placeholder="Ej.: 59899123456"><span class="ayuda">Para el botón "Pedir lo que falta". Si lo dejás vacío, WhatsApp te deja elegir el contacto.</span></label>
       <label class="campo"><span>Aviso arriba de la web <b>(opcional)</b></span><input name="aviso" maxlength="120" placeholder="Ej.: ¡Esta semana 10 % off en Pro Plan!"></label>
       <label class="campo"><span>Dirección de la web</span><input name="sitio" placeholder="https://…"><span class="ayuda">Sirve para ver las fotos de los productos acá en el panel.</span></label>
       <button class="btn btn-verde">Guardar ajustes</button>
@@ -297,7 +307,6 @@
       <h3>Accesos</h3>
       <div class="enlaces">
         <a class="enlace" id="lnkWeb" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Ver la web</a>
-        <a class="enlace" id="lnkPlanilla" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Abrir la planilla (respaldo e historial)</a>
         <button class="enlace" id="btnConexion" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Cambiar la dirección de los datos</button>
         <button class="enlace" id="btnSalir" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Salir</button>
       </div>
@@ -325,7 +334,7 @@
     <label class="campo"><span>Descripción <b>(opcional)</b></span><input name="desc" placeholder="Ej.: Pollo y arroz, alta digestibilidad"></label>
     <div>
       <p class="campo" style="margin-bottom:6px"><span>Presentaciones</span></p>
-      <div class="pres pres-cab"><span>Tamaño</span><span>Kg</span><span>Precio $</span><span>Cantidad</span><span></span></div>
+      <div class="pres pres-cab"><span>Tamaño</span><span>Kg</span><span>Precio $</span><span>¿Hay?</span><span></span></div>
       <div id="listaPres" style="display:grid;gap:6px;margin-top:6px"></div>
       <button type="button" class="btn btn-gris btn-chico" id="btnAgregarPres" style="margin-top:8px">+ Presentación</button>
     </div>
@@ -430,7 +439,7 @@
     return base ? base.replace(/\/?$/, "/") + src : "";
   }
 
-  /* ---------- conexión con los datos (Google Apps Script) ---------- */
+  /* ---------- conexión con los datos (/api/admin en este mismo sitio) ---------- */
   function apiUrl() {
     var guardada = ""; try { guardada = localStorage.getItem("milo-api") || ""; } catch (e) {}
     return (window.MILO_API || guardada || "").trim();
@@ -460,10 +469,10 @@
   var creandoPin = false;
   function prepararLogin() {
     $("#campoApi").hidden = !!window.MILO_API;
-    $("#apiUrl").value = apiUrl();
+    if (!window.MILO_API) $("#apiUrl").value = apiUrl();
     if (!apiUrl()) {
       $("#loginTitulo").textContent = "Conectá el panel";
-      $("#loginTexto").textContent = "Pegá la dirección de los datos (te la da Google al publicar el Apps Script) y tu PIN.";
+      $("#loginTexto").textContent = "Pegá la dirección de los datos y tu PIN.";
       $("#pin2").hidden = true;
       return;
     }
@@ -473,7 +482,13 @@
       $("#loginTexto").textContent = creandoPin ? "Es la primera vez: elegí un PIN de 4 a 8 números. Lo vas a usar para entrar." : "Para cambiar precios, stock, promos y ajustes de la web.";
       $("#pin2").hidden = !creandoPin;
       $("#btnEntrar").textContent = creandoPin ? "Crear PIN y entrar" : "Entrar";
-    }).catch(function (e) { $("#loginError").textContent = e.message; $("#loginError").hidden = false; });
+    }).catch(function (e) {
+      $("#loginError").textContent = /base de datos/.test(e.message)
+        ? "El panel todavía no está conectado a su base de datos. (Esto lo tiene que hacer quien armó la web, una sola vez.)"
+        : e.message;
+      $("#loginError").hidden = false;
+      $("#btnEntrar").disabled = /base de datos/.test(e.message);
+    });
   }
   $("#formLogin").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -482,7 +497,7 @@
     err.hidden = true;
     if (!window.MILO_API) {
       var nueva = $("#apiUrl").value.trim();
-      if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(nueva)) { err.textContent = "La dirección tiene que ser la de Google Apps Script (https://script.google.com/…/exec)."; err.hidden = false; return; }
+      if (!/^https?:\/\/.+/.test(nueva)) { err.textContent = "La dirección tiene que empezar con https://"; err.hidden = false; return; }
       if (nueva !== apiUrl()) {
         try { localStorage.setItem("milo-api", nueva); } catch (x) {}
         prepararLogin(); return;      // vuelve a consultar si ya hay PIN creado
@@ -527,7 +542,7 @@
     // categorías
     $("#chipsCat").innerHTML = '<button class="chip' + (filtro.cat ? "" : " on") + '" data-cat="">Todas</button>' +
       d.categorias.map(function (c) { return '<button class="chip' + (filtro.cat === c ? " on" : "") + '" data-cat="' + c + '">' + NOMBRES_CAT[c] + "</button>"; }).join("") +
-      '<button class="chip' + (filtro.cat === "_sinstock" ? " on" : "") + '" data-cat="_sinstock">Sin stock</button>' +
+      '<button class="chip' + (filtro.cat === "_sinstock" ? " on" : "") + '" data-cat="_sinstock">No hay</button>' +
       '<button class="chip' + (filtro.cat === "_ocultos" ? " on" : "") + '" data-cat="_ocultos">Ocultos</button>';
     $("#selCat").innerHTML = d.categorias.map(function (c) { return '<option value="' + c + '">' + NOMBRES_CAT[c] + "</option>"; }).join("");
     $("#ajusteCat").innerHTML = '<option value="">Todas</option>' + d.categorias.map(function (c) { return '<option value="' + c + '">' + NOMBRES_CAT[c] + "</option>"; }).join("");
@@ -542,14 +557,14 @@
     $("#nOcultos").textContent = d.productos.filter(function (p) { return !p.visible; }).length;
     // ajustes
     var f = $("#formAjustes");
-    ["direccion", "localidad", "horario", "horaCorte", "whatsapp", "aviso", "sitio"].forEach(function (k) { f[k].value = d.ajustes[k] || ""; });
-    $("#lnkPlanilla").href = d.planilla || "#";
+    ["direccion", "localidad", "horario", "horaCorte", "whatsapp", "whatsappProveedor", "aviso", "sitio"].forEach(function (k) { f[k].value = d.ajustes[k] || ""; });
     $("#lnkWeb").href = d.ajustes.sitio || "#";
     $("#lnkWeb").hidden = !d.ajustes.sitio;
     pintarProductos();
     pintarPromos();
   }
-  function sinStock(p) { return p.opciones.every(function (o) { return o.stock === 0; }); }
+  // para el contador: productos con algún tamaño marcado "No hay"
+  function sinStock(p) { return p.opciones.some(function (o) { return o.stock === 0; }); }
   function productoPorId(id) { return D.productos.filter(function (p) { return p.id === id; })[0]; }
 
   /* ---------- productos ---------- */
@@ -588,7 +603,7 @@
           var stock = po.stock !== undefined ? po.stock : o.stock;
           return '<div class="opt"><span class="opt-nombre">' + esc(o.etiqueta) + "</span>" +
             '<input type="number" inputmode="numeric" min="0" step="1" data-campo="precio" data-k="' + esc(k) + '" value="' + (precio == null ? "" : precio) + '" class="' + (po.precio !== undefined ? "cambiado" : "") + '" aria-label="Precio de ' + esc(o.etiqueta) + '">' +
-            '<input type="number" inputmode="numeric" min="0" step="1" data-campo="stock" data-k="' + esc(k) + '" value="' + (stock == null ? "" : stock) + '" placeholder="—" class="' + (po.stock !== undefined ? "cambiado" : (stock === 0 ? "sin-stock" : "")) + '" aria-label="Cantidad de ' + esc(o.etiqueta) + '">' +
+            '<button type="button" class="hay' + (stock === 0 ? " no" : "") + (po.stock !== undefined ? " cambiado" : "") + '" data-hay="' + esc(k) + '" aria-label="' + esc(o.etiqueta) + (stock === 0 ? ': no hay, tocá si volvió a haber' : ': hay, tocá si se terminó') + '">' + (stock === 0 ? "No hay" : "Hay") + "</button>" +
             "</div>";
         }).join("") + "</div>" +
       "</article>";
@@ -609,6 +624,19 @@
     actualizarBarra();
   });
   $("#listaProductos").addEventListener("click", function (e) {
+    var bh = e.target.closest("[data-hay]");
+    if (bh) {
+      var k = bh.dataset.hay, partes = k.split("|");
+      var prod = productoPorId(partes[0]); var op = prod.opciones.filter(function (x) { return x.etiqueta === partes.slice(1).join("|"); })[0];
+      var pend = pendientes.opciones[k] || {};
+      var ahora = pend.stock !== undefined ? pend.stock : op.stock;
+      var nuevo = ahora === 0 ? null : 0;          // Hay ⇄ No hay
+      if (nuevo === op.stock) delete pend.stock; else pend.stock = nuevo;
+      if (Object.keys(pend).length) pendientes.opciones[k] = pend; else delete pendientes.opciones[k];
+      bh.classList.toggle("no", nuevo === 0); bh.textContent = nuevo === 0 ? "No hay" : "Hay";
+      guardarAhora();
+      return;
+    }
     var b = e.target.closest("[data-accion]"); if (!b) return;
     var id = b.closest(".prod").dataset.id; var p = productoPorId(id);
     var acc = b.dataset.accion;
@@ -689,6 +717,25 @@
   window.addEventListener("beforeunload", function (e) { if (cantidadPendientes() || guardando) { guardarAhora(); e.preventDefault(); e.returnValue = ""; } });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") guardarAhora(); });
 
+  function pedirLoQueFalta() {
+    var lineas = [];
+    D.productos.forEach(function (p) {
+      p.opciones.forEach(function (o) {
+        var po = pendientes.opciones[p.id + "|" + o.etiqueta] || {};
+        var stock = po.stock !== undefined ? po.stock : o.stock;
+        if (stock === 0) lineas.push("• " + p.nombre + " (" + o.etiqueta + ")");
+      });
+    });
+    if (!lineas.length) { aviso("No hay nada marcado como \"No hay\". ¡Está todo!"); return; }
+    var texto = "¡Hola! Quiero hacer un pedido para Milo Raciones:\n\n" + lineas.join("\n") + "\n\n¡Gracias!";
+    var num = (D.ajustes.whatsappProveedor || "").replace(/\D/g, "");
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(texto), "_blank");
+  }
+  $("#btnPedir").addEventListener("click", pedirLoQueFalta);
+  $("#datoSinStock").addEventListener("click", function () {
+    var chip = $('.chip[data-cat="_sinstock"]'); if (chip) chip.click();
+  });
+
   $("#buscar").addEventListener("input", function (e) { filtro.texto = e.target.value; filtro.mostrar = 30; pintarProductos(); });
   $("#chipsCat").addEventListener("click", function (e) {
     var c = e.target.closest(".chip"); if (!c) return;
@@ -740,7 +787,7 @@
     d.innerHTML = '<input placeholder="Ej.: 15 kg" data-p="etiqueta" value="' + esc(o.etiqueta || "") + '">' +
       '<input type="number" step="0.1" min="0" placeholder="kg" data-p="kg" value="' + (o.kg == null ? "" : o.kg) + '">' +
       '<input type="number" step="1" min="0" placeholder="$" data-p="precio" value="' + (o.precio == null ? "" : o.precio) + '">' +
-      '<input type="number" step="1" min="0" placeholder="—" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '">' +
+      '<label class="check-hay"><input type="checkbox" data-p="hay"' + (o.stock === 0 ? "" : " checked") + '> Hay</label>' +
       '<button type="button" class="redondo" aria-label="Quitar presentación" data-quitar>✕</button>';
     $("[data-quitar]", d).addEventListener("click", function () { if ($$(".pres", $("#listaPres")).length > 1) d.remove(); });
     $("#listaPres").appendChild(d);
@@ -773,14 +820,19 @@
     e.preventDefault();
     var f = e.target;
     var opciones = $$(".pres", $("#listaPres")).map(function (fila) {
-      var o = {}; $$("[data-p]", fila).forEach(function (i) { o[i.dataset.p] = i.dataset.p === "etiqueta" ? i.value.trim() : num(i.value); }); return o;
+      var o = {};
+      $$("[data-p]", fila).forEach(function (i) {
+        if (i.dataset.p === "hay") o.stock = i.checked ? null : 0;
+        else o[i.dataset.p] = i.dataset.p === "etiqueta" ? i.value.trim() : num(i.value);
+      });
+      return o;
     }).filter(function (o) { return o.etiqueta; });
     var datos = { id: editando ? editando.id : null, nombre: f.nombre.value, marca: f.marca.value, cat: f.cat.value, desc: f.desc.value,
                   tag: f.tag.value, visible: f.visible.checked, destacado: f.destacado.checked, img: fotoActual, opciones: opciones };
     conCarga(api("guardarProducto", [datos]), "Producto guardado").then(function (d) { cerrar(f); cargarDatos(d); });
   });
   $("#btnBorrarProducto").addEventListener("click", function () {
-    if (!editando || !confirm("¿Borrar \"" + editando.nombre + "\"? No se puede deshacer (salvo desde el historial de la planilla).")) return;
+    if (!editando || !confirm("¿Borrar \"" + editando.nombre + "\"? No se puede deshacer.")) return;
     conCarga(api("borrarProducto", [editando.id]), "Producto borrado").then(function (d) { cerrar($("#formProducto")); cargarDatos(d); });
   });
 
@@ -882,7 +934,7 @@
   $("#formAjustes").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target, datos = {};
-    ["direccion", "localidad", "horario", "horaCorte", "whatsapp", "aviso", "sitio"].forEach(function (k) { datos[k] = f[k].value.trim(); });
+    ["direccion", "localidad", "horario", "horaCorte", "whatsapp", "whatsappProveedor", "aviso", "sitio"].forEach(function (k) { datos[k] = f[k].value.trim(); });
     conCarga(api("guardarAjustes", [datos]), "Ajustes guardados").then(cargarDatos);
   });
   $("#formPin").addEventListener("submit", function (e) {
@@ -906,7 +958,7 @@
 
   /* ---------- entrar con la cara (WebAuthn: Face ID / huella del celular) ----------
      El celular reconoce la cara (o la huella) y recién ahí se usa el PIN guardado en
-     ese mismo celular. La cara nunca sale del teléfono: ni la web ni Google la ven. */
+     ese mismo celular. La cara nunca sale del teléfono: la web no la ve. */
   var CLAVE_CARA = "milo-cara";
   function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function desdeB64(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var bin = atob(t); var u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }

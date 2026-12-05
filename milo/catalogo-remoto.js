@@ -1,9 +1,9 @@
 /* =========================================================
    MILO RACIONES — datos desde el panel de administración
    ---------------------------------------------------------
-   Si CONFIG.panelUrl tiene la URL del panel (Apps Script),
-   la web trae de ahí precios, stock, productos, promos y
-   ajustes. Si no responde, usa la última copia guardada en
+   Si CONFIG.panelUrl tiene la dirección del catálogo del panel
+   (https://<admin>.vercel.app/api/catalogo), la web trae de ahí
+   precios, stock, productos, promos y ajustes. Si no responde, usa la última copia guardada en
    el navegador y, si no hay, el catálogo incluido en la web
    (alimentos.js + productos.js). Nunca queda vacía.
    ========================================================= */
@@ -95,7 +95,7 @@
 
   // 2) pedir lo último al panel
   var temporizador = setTimeout(function () { arrancar(); }, ESPERA);
-  fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "api=catalogo", { cache: "no-store" })
+  fetch(url, { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (datos) {
       guardarCopia(datos);

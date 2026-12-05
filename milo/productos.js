@@ -13,10 +13,10 @@ const CONFIG = {
   // Hora límite para recibir el pedido en el día
   horaCorte: "14 h",
 
-  // URL del panel de administración (Apps Script, termina en /exec).
-  // Con esto la web toma precios, stock, promos y ajustes del panel.
-  // Vacía = la web usa el catálogo incluido en estos archivos.
-  panelUrl: "",
+  // Catálogo del panel de administración (proyecto milo-admin en Vercel).
+  // La web toma de ahí precios, "hay / no hay", promos y ajustes.
+  // Si no responde, usa el catálogo incluido en estos archivos.
+  panelUrl: "https://milo-admin-nine.vercel.app/api/catalogo",
 
   // Tienda física (sección "Dónde estamos" con Google Maps).
   // TODO: poner la dirección real (calle y número). Mientras esté vacía,

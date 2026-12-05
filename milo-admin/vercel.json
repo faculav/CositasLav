@@ -8,6 +8,10 @@
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "no-referrer" }
       ]
+    },
+    {
+      "source": "/api/catalogo",
+      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
     }
   ]
 }
