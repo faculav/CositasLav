@@ -6,374 +6,330 @@
 <title>ABARU · Reservá tu turno</title>
 <meta name="description" content="Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar. Reservá tu turno online.">
 <link rel="icon" href="img/isotipo-a.png">
-<meta name="theme-color" content="#f6eef8">
+<meta name="theme-color" content="#0b0a0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: suave, femenino, de estudio boutique; mucho aire y detalle fino.
-   IDEA: una app de reservas de nail studio: tarjetas de vidrio esmerilado flotando sobre un cielo de atardecer pastel.
-   PICTURE: tarjeta alta con uñas almendra dibujadas en los esmaltes del logo + tarjeta de "próximo turno libre" encima.
-   COLOUR and TYPE: degradé del logo (azul #4a8fca, lavanda #b5abff, rosa #e3b5dc, durazno #ffbead) sobre blanco lila; Italiana + Jost.
-   LAYOUT: píldoras, radios de 32–40px, grillas de tarjetas tipo "inspo", todo apila en una columna en celular. */
+/* VOICE: estudio boutique, sobrio y femenino. Pocas cosas, cada una con su peso.
+   IDEA: la marca sobre negro (como el logo) → carta de precios de salón → app de reservas con ticket.
+   PICTURE: el logo ABARU enorme con su brillo; luego la tarjeta-ticket rosada de la reserva.
+   COLOUR and TYPE: negro #0b0a0e y blanco lila #f7f3f9, acento = degradé del logo. Bodoni Moda (como el logo) + Jost.
+   LAYOUT: bandas alternadas oscuro/claro, una acción principal por pantalla, apila en celular. */
 :root{
   color-scheme:light;
+  --negro:#0b0a0e; --negro-2:#16131c; --claro:#f7f3f9; --ink:#1d1724; --muted:#6f647c;
   --azul:#4a8fca; --lav:#b5abff; --rosa:#e3b5dc; --dur:#ffbead;
-  --degrade:linear-gradient(110deg,#6f9fd8,#b5abff 50%,#f3b8c4 80%,#ffbead);
-  --bg:#f7f0f8; --ink:#2a2135; --muted:#7a6d8a; --linea:rgba(120,90,150,.14);
-  --vidrio:rgba(255,255,255,.58); --vidrio-2:rgba(255,255,255,.78); --borde-v:rgba(255,255,255,.85);
-  --wa:#25d366; --sombra:0 20px 50px rgba(110,80,150,.16);
+  --degrade:linear-gradient(100deg,#5b98d6 0%,#b5abff 50%,#f0b6c8 78%,#ffbead 100%);
+  --linea:rgba(29,23,36,.12); --linea-o:rgba(255,255,255,.12);
 }
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font:16px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:
-  radial-gradient(60vmax 45vmax at 85% -5%,rgba(255,190,173,.55),transparent 60%),
-  radial-gradient(55vmax 45vmax at -10% 25%,rgba(181,171,255,.45),transparent 60%),
-  radial-gradient(50vmax 40vmax at 70% 75%,rgba(227,181,220,.45),transparent 60%),
-  radial-gradient(50vmax 40vmax at 5% 100%,rgba(111,159,216,.30),transparent 60%),var(--bg)}
-h1,h2,h3,.disp{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:var(--claro);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.vidrio{background:var(--vidrio);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid var(--borde-v);box-shadow:var(--sombra)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:500 15px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s;white-space:nowrap}
-.btn:focus-visible,.op:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
-.btn-p{background:var(--degrade);color:#fff;text-shadow:0 1px 6px rgba(80,50,120,.35);box-shadow:0 10px 26px rgba(150,120,220,.35)}
-.btn-p:hover{transform:translateY(-1px);filter:brightness(1.05)}
-.btn-n{background:var(--ink);color:#fff}
-.btn-v{background:var(--vidrio-2);color:var(--ink);border:1px solid var(--borde-v)}
-.btn-v:hover{background:#fff}
-.btn-wa{background:var(--wa);color:#fff}
-.btn[aria-disabled=true],.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-svg.i{width:18px;height:18px;flex:none}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#fff;font-size:13px;color:var(--ink);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.oscuro{background:var(--negro);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;font:500 16px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s,opacity .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-g{background:var(--degrade);color:var(--negro)}
+.btn-g:hover{filter:brightness(1.06)}
+.btn-n{background:var(--negro);color:#fff}
+.btn-b{background:#fff;color:var(--negro)}
+.btn-l{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn[aria-disabled=true]{opacity:.4;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+svg.i{width:20px;height:20px;flex:none}
 
 /* Header */
-header{position:sticky;top:12px;z-index:20;margin-top:12px}
-.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
-.marca img{height:34px;width:auto}
-.marca span{font-family:Italiana,serif;font-size:24px;letter-spacing:.2em}
-nav{display:flex;align-items:center;gap:4px}
-nav a.l{text-decoration:none;font-size:15px;color:var(--muted);padding:10px 14px;border-radius:999px}
-nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.6)}
-@media(max-width:760px){nav a.l{display:none}.marca span{display:none}}
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+header.sol{background:rgba(11,10,14,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linea-o)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{height:36px}
+.marca span{font-family:"Bodoni Moda",serif;font-size:20px;letter-spacing:.32em}
+nav{display:flex;align-items:center;gap:6px}
+nav a.l{text-decoration:none;font-size:15px;color:rgba(255,255,255,.7);padding:10px 14px}
+nav a.l:hover{color:#fff}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.ico-wa{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--linea-o)}
+@media(max-width:820px){nav a.l{display:none}.marca span{display:none}}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px);position:relative}
-.hero .logo{width:min(440px,100%);height:auto;display:block;margin-bottom:22px}
-.hero h1{font-size:clamp(38px,5.4vw,60px)}
-.hero p.sub{color:var(--muted);font-size:18px;max-width:30em;margin-top:14px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips .pill{background:rgba(255,255,255,.65);border:1px solid var(--borde-v);color:var(--muted);text-decoration:none}
-.eco{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);font-family:Italiana,serif;font-size:clamp(80px,17vw,230px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.95);pointer-events:none;z-index:-1;letter-spacing:.02em}
-.escena{position:relative;max-width:440px;width:100%;justify-self:center}
-.tel{border-radius:40px;aspect-ratio:4/5;overflow:hidden;position:relative;background:linear-gradient(165deg,#f6c6cf 0%,#d7c4f5 45%,#a9c3ee 100%);box-shadow:0 30px 70px rgba(110,80,150,.28)}
-.tel::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 70% 12%,rgba(255,255,255,.6),transparent 70%)}
-.tel svg{position:absolute;inset:auto 0 0 0;width:100%;height:88%}
-.tel .marca-tel{position:absolute;top:22px;left:0;right:0;text-align:center;z-index:2;color:#fff;font-family:Italiana,serif;font-size:30px;letter-spacing:.06em;text-shadow:0 2px 18px rgba(90,60,140,.35)}
-.prox{position:absolute;left:-28px;right:28px;bottom:-34px;border-radius:30px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;z-index:3}
-.prox .mini{width:74px;height:74px;border-radius:22px;background:linear-gradient(160deg,#f3c3cf,#c9bdf6);display:grid;place-items:center}
-.prox .mini img{height:56px}
-.prox small{color:var(--muted);font-size:13px}
-.prox b{display:block;font-weight:600;font-size:17px;white-space:nowrap}
-.prox .fila{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
-.prox .btn{min-height:40px;padding:0 18px;font-size:14px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.escena{margin-bottom:40px;max-width:380px}.prox{left:-8px;right:-8px}.hero .logo{width:min(330px,90%)}}
+.hero{min-height:min(100svh,920px);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:110px 0 150px}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(38% 34% at 50% 46%,rgba(181,171,255,.22),transparent 70%),
+  radial-gradient(30% 30% at 72% 62%,rgba(255,190,173,.14),transparent 70%),
+  radial-gradient(30% 30% at 28% 60%,rgba(74,143,202,.16),transparent 70%)}
+.hero .wrap{position:relative}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .logo{width:min(760px,92vw);height:auto;display:block;margin:0 auto}
+.hero .bajada{font-size:clamp(18px,2vw,22px);font-weight:300;color:rgba(255,255,255,.78);margin:28px auto 36px;max-width:30em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.hero .ctas .btn-l{color:rgba(255,255,255,.85)}
+.datos{position:absolute;left:0;right:0;bottom:28px}
+.datos .fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linea-o);padding-top:20px;text-align:left}
+.datos .fila>*{padding:0 18px;text-decoration:none}
+.datos .fila>*+*{border-left:1px solid var(--linea-o)}
+.datos small{display:block;font-size:13px;color:rgba(255,255,255,.55)}
+.datos b{font-weight:500;font-size:17px;white-space:nowrap}
+@media(max-width:700px){.datos .fila{grid-template-columns:1fr 1fr}.datos .fila>:last-child{display:none}.datos .fila>*{padding:0 10px}}
 
-section{padding:clamp(48px,7vw,96px) 0}
-.tit{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.tit h2{font-size:clamp(36px,4.6vw,52px)}
-.tit p{color:var(--muted);margin-top:6px;max-width:34em}
+section{padding:clamp(64px,9vw,120px) 0}
+.kicker{font-size:15px;color:var(--muted);margin-bottom:14px}
+.oscuro .kicker{color:rgba(255,255,255,.55)}
+.h2{font-size:clamp(40px,5.6vw,68px)}
 
-/* Servicios */
-.servs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.serv{border-radius:32px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;transition:transform .25s}
-.serv:hover{transform:translateY(-3px)}
-.serv .sw{height:110px;border-radius:24px;overflow:hidden}
-.serv .sw svg{width:100%;height:100%;display:block}
-.serv h3{font-size:24px}
-.serv .d{font-size:14px;color:var(--muted);margin:4px 0 10px}
-.serv .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.serv .pr{font-weight:600;font-size:19px;white-space:nowrap}
-.serv .dur{font-size:13px;color:var(--muted);white-space:nowrap}
-.serv .btn{min-height:40px;padding:0 16px;font-size:14px}
-.nota{color:var(--muted);font-size:14px;margin-top:18px}
-
-/* Inspo */
-.inspo{border-radius:40px;padding:clamp(18px,3vw,32px)}
-.inspo .cab{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
-.inspo h2{font-size:clamp(36px,4.6vw,52px)}
-.inspo .cab p{color:var(--muted)}
-.ico-r{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--vidrio-2);border:1px solid var(--borde-v);text-decoration:none}
-.filtros{display:flex;gap:8px;overflow-x:auto;padding:18px 0 20px;scrollbar-width:none}
-.filtros button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--borde-v);background:rgba(255,255,255,.55);font:400 14px Jost,sans-serif;color:var(--ink);cursor:pointer}
-.filtros button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}
-.tile{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#eee center/cover}
-.tile svg{width:100%;height:100%;display:block}
-.tile .cor{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 4px rgba(0,0,0,.25))}
-.tile .cor svg{width:22px;height:22px}
-.tile .cor.on svg path{fill:#fff}
-.tile .et{position:absolute;left:10px;bottom:10px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px)}
-.perfil{background:linear-gradient(160deg,#f2b9c9,#c8b5f3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:12px}
-.perfil .av{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.6)}
-.perfil .av img{height:54px}
-.perfil b{font-weight:500;font-size:16px}
-.perfil a{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;padding:6px 16px;border-radius:999px}
+/* Servicios: carta de salón */
+.carta{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.carta .intro{position:sticky;top:110px}
+.carta .intro p{color:var(--muted);margin:20px 0 28px;max-width:24em}
+@media(max-width:860px){.carta{grid-template-columns:minmax(0,1fr)}.carta .intro{position:static}}
+.lista{list-style:none;border-top:1px solid var(--linea)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:26px 0;border-bottom:1px solid var(--linea);cursor:pointer;position:relative}
+.item h3{font-size:clamp(26px,2.8vw,34px);transition:color .2s}
+.item .desc{color:var(--muted);font-size:16px;grid-column:1}
+.item .pr{grid-row:1;grid-column:2;text-align:right;font-family:"Bodoni Moda",serif;font-size:clamp(26px,2.8vw,34px);white-space:nowrap}
+.item .dur{grid-column:2;text-align:right;font-size:14px;color:var(--muted);white-space:nowrap}
+.item .ir{grid-column:1/-1;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-top:6px;opacity:.55;transition:opacity .2s,gap .2s}
+.item:hover .ir,.item:focus-visible .ir{opacity:1;gap:10px}
+.item:hover h3{color:#6c5fd6}
+.nota{color:var(--muted);font-size:15px;margin-top:20px}
 
 /* Agenda */
-.agenda-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:start}
-@media(max-width:900px){.agenda-g{grid-template-columns:minmax(0,1fr)}}
-.app{border-radius:40px;overflow:hidden}
-.pasos{display:flex;gap:6px;padding:16px 16px 0}
-.pasos div{flex:1;height:5px;border-radius:9px;background:rgba(120,90,150,.15)}
-.pasos div.on{background:var(--degrade)}
-.paso{display:none;padding:22px clamp(16px,3vw,28px) 26px}
-.paso.on{display:block}
-.paso h3{font-size:32px;margin-bottom:4px}
-.paso .ayuda{color:var(--muted);font-size:14px;margin-bottom:18px}
-.ops{display:grid;gap:10px}
-.op{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:24px;background:rgba(255,255,255,.6);border:1.5px solid transparent;cursor:pointer;transition:.15s}
-.op:hover{background:#fff}
-.op.sel{border-color:var(--lav);background:#fff}
-.op .sw{width:52px;height:52px;border-radius:16px;overflow:hidden;flex:none}
-.op .sw svg{width:100%;height:100%;display:block}
-.op .t{flex:1}
-.op .t b{display:block;font-weight:500}
-.op .t small{color:var(--muted)}
-.op .pr{font-weight:600;white-space:nowrap}
-.op .ck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(120,90,150,.3);flex:none;display:grid;place-items:center}
-.op.sel .ck{background:var(--degrade);border:0}
-.op.sel .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.pie-paso{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
-.pie-paso span{color:var(--muted);font-size:14px}
-.pie-paso b{color:var(--ink);font-weight:600}
-.acc{display:flex;gap:8px;margin-left:auto}
-.cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.cal-c b{font-size:18px;font-weight:500;text-transform:capitalize}
-.cal-c button{width:44px;height:44px;border-radius:50%;border:1px solid var(--borde-v);background:rgba(255,255,255,.7);cursor:pointer;font-size:20px;color:var(--ink)}
-.cal-c button:disabled{opacity:.3;cursor:default}
+#agenda{position:relative;overflow:hidden}
+#agenda::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 85% 10%,rgba(181,171,255,.14),transparent 70%),radial-gradient(35% 35% at 5% 90%,rgba(255,190,173,.10),transparent 70%);pointer-events:none}
+#agenda .wrap{position:relative}
+.ag-cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.ag-cab p{color:rgba(255,255,255,.6);max-width:26em}
+.ag{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:start}
+@media(max-width:960px){.ag{grid-template-columns:minmax(0,1fr)}}
+.panel{background:rgba(255,255,255,.05);border:1px solid var(--linea-o);border-radius:32px;padding:clamp(20px,3vw,36px);backdrop-filter:blur(16px)}
+.bloque+.bloque{margin-top:36px;padding-top:32px;border-top:1px solid var(--linea-o)}
+.bloque[hidden]{display:none}
+.bt{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.bt .n{font-family:"Bodoni Moda",serif;font-size:18px;color:var(--lav)}
+.bt h3{font-size:28px}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.op{text-align:left;padding:16px 18px;border-radius:20px;border:1px solid var(--linea-o);background:rgba(255,255,255,.03);color:#fff;font:inherit;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;transition:background .15s,border-color .15s}
+.op:hover{background:rgba(255,255,255,.08)}
+.op b{font-weight:500}
+.op .p{text-align:right;white-space:nowrap}
+.op small{color:rgba(255,255,255,.55);font-size:14px}
+.op[aria-pressed=true]{background:#fff;color:var(--negro);border-color:#fff}
+.op[aria-pressed=true] small{color:var(--muted)}
+.cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-c b{font-weight:500;font-size:18px;text-transform:capitalize}
+.cal-c button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea-o);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.cal-c button:disabled{opacity:.25;cursor:default}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
-.cal .dn{font-size:12px;color:var(--muted);padding:4px 0}
-.cal button{aspect-ratio:1;border:0;border-radius:16px;background:rgba(255,255,255,.75);font:500 15px Jost,sans-serif;cursor:pointer;color:var(--ink)}
-.cal button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--lav)}
-.cal button:disabled{background:transparent;color:#bfb3c9;cursor:default}
-.cal button.sel{background:var(--ink);color:#fff}
-.cal button.hoy:not(.sel){box-shadow:inset 0 0 0 1.5px var(--rosa)}
-.horas-t{margin:22px 0 10px;font-weight:500}
-.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
-.horas button{min-height:46px;border-radius:999px;border:1px solid var(--borde-v);background:rgba(255,255,255,.75);font:500 15px Jost,sans-serif;cursor:pointer;color:var(--ink)}
-.horas button.sel{background:var(--degrade);color:#fff;border-color:transparent}
-.vacio{color:var(--muted);font-size:14px}
-.form{display:grid;gap:12px}
-.form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-.form input,.form textarea{min-height:50px;padding:12px 18px;border-radius:20px;border:1px solid var(--borde-v);background:rgba(255,255,255,.85);font:16px Jost,sans-serif;color:var(--ink)}
-.form textarea{min-height:84px;resize:vertical}
-/* Tarjeta resumen estilo app */
-.ticket{border-radius:32px;overflow:hidden;background:rgba(255,255,255,.7);border:1px solid var(--borde-v)}
-.ticket .top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;background:linear-gradient(150deg,#f4c3d0,#cdbdf6)}
-.ticket .top .sw{height:96px;border-radius:24px;overflow:hidden}
-.ticket .top .sw svg{width:100%;height:100%;display:block}
-.ticket .top b{display:block;font-weight:500;margin-top:8px}
-.ticket .top small{color:rgba(42,33,53,.7)}
-.ticket .bot{display:grid;grid-template-columns:1fr 1fr;padding:14px 18px}
-.ticket .bot>div+div{border-left:1px solid var(--linea);padding-left:16px}
-.ticket .bot small{color:var(--muted);font-size:13px}
-.ticket .bot b{display:block;font-weight:600;font-size:17px;white-space:nowrap}
-.aviso{font-size:13px;color:var(--muted);text-align:center}
-.listo{text-align:center;padding:16px 0}
-.listo img{height:110px;margin-bottom:8px}
-.listo p{color:var(--muted);max-width:26em;margin:8px auto 20px}
-.lado{border-radius:40px;padding:26px;display:grid;gap:14px}
-.lado h3{font-size:30px}
-.lado p{color:var(--muted);font-size:15px}
-.hor{display:grid;gap:2px;font-size:15px}
-.hor div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--linea)}
+.cal .dn{font-size:13px;color:rgba(255,255,255,.45);padding:4px 0}
+.cal button{height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font:500 16px Jost,sans-serif;cursor:pointer}
+.cal button:hover:not(:disabled){background:rgba(255,255,255,.16)}
+.cal button:disabled{background:transparent;color:rgba(255,255,255,.2);cursor:default}
+.cal button.sel{background:var(--degrade);color:var(--negro)}
+.cal button.hoy:not(.sel){box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.horas button{height:48px;border-radius:999px;border:1px solid var(--linea-o);background:transparent;color:#fff;font:500 16px Jost,sans-serif;cursor:pointer}
+.horas button:hover{background:rgba(255,255,255,.08)}
+.horas button.sel{background:#fff;color:var(--negro);border-color:#fff}
+.vacio{color:rgba(255,255,255,.55);font-size:15px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campos label{display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.6)}
+.campos .full{grid-column:1/-1}
+.campos input,.campos textarea{min-height:52px;padding:12px 18px;border-radius:16px;border:1px solid var(--linea-o);background:rgba(255,255,255,.06);color:#fff;font:16px Jost,sans-serif}
+.campos textarea{min-height:88px;resize:vertical}
+.campos input::placeholder,.campos textarea::placeholder{color:rgba(255,255,255,.35)}
+@media(max-width:560px){.campos{grid-template-columns:1fr}}
+/* Ticket */
+.ticket{position:sticky;top:96px;border-radius:32px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ticket .cab{background:linear-gradient(150deg,#f4c1cf 0%,#cdbef7 60%,#a9c4ef 100%);padding:24px 24px 28px;position:relative}
+.ticket .cab img{position:absolute;right:18px;top:16px;height:64px;opacity:.9}
+.estado{display:inline-block;font-size:13px;padding:5px 12px;border-radius:999px;background:#fff}
+.ticket .serv{font-family:"Bodoni Moda",serif;font-size:26px;line-height:1.15;margin-top:14px;padding-right:40px}
+.ticket .serv.vacio-t{color:rgba(29,23,36,.45)}
+.ticket .fil{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed var(--linea)}
+.ticket .fil>div{padding:16px 24px}
+.ticket .fil>div+div{border-left:1px solid var(--linea)}
+.ticket small{display:block;font-size:13px;color:var(--muted)}
+.ticket .fil b{font-weight:500;font-size:17px;white-space:nowrap}
+.ticket .tot{display:flex;justify-content:space-between;align-items:baseline;padding:18px 24px 6px}
+.ticket .tot b{font-family:"Bodoni Moda",serif;font-size:36px;font-weight:400}
+.ticket .pie{padding:12px 24px 24px;display:grid;gap:10px}
+.ticket .pie .btn{width:100%}
+.ticket .aviso{font-size:13px;color:var(--muted);text-align:center}
+.listo{display:none;text-align:center;padding:10px 0}
+.listo img{height:90px}
+.listo p{color:rgba(255,255,255,.65);margin:10px auto 20px;max-width:24em}
+.barra-m{display:none}
+@media(max-width:960px){
+  .ticket{position:static}
+  .barra-m{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:35;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s}
+  .barra-m.on{transform:none}
+  .barra-m small{display:block;font-size:12px;color:var(--muted)}
+  .barra-m b{font-weight:600;white-space:nowrap}
+  .barra-m .btn{min-height:46px;padding:0 20px;font-size:15px}
+}
+
+/* Trabajos */
+.ig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.ig p{color:var(--muted);margin-top:14px;max-width:30em}
+@media(max-width:700px){.ig{grid-template-columns:minmax(0,1fr)}}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr));gap:12px;margin-top:36px}
+.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
+
+/* Info */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);border-top:1px solid var(--linea);padding-top:48px}
+@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h3{font-size:30px;margin-bottom:16px}
+.info p{color:var(--muted)}
+.info .btn{margin-top:20px}
+.hor{display:grid}
+.hor div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:16px}
 .hor div:last-child{border:0}
 .hor .c{color:var(--muted)}
 .hor span:last-child{text-align:right}
 
-/* Ubicación */
-.ubic{border-radius:40px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-@media(max-width:760px){.ubic{grid-template-columns:minmax(0,1fr)}}
-.ubic h2{font-size:clamp(36px,4.6vw,52px)}
-.ubic p{color:var(--muted);margin:10px 0 20px}
-.ubic .ctas{margin-top:0}
-.mapa{border-radius:32px;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(160deg,#efe4f7,#f8e2e3)}
-.mapa svg{width:100%;height:100%;display:block}
-
-footer{padding:36px 0 110px;text-align:center;color:var(--muted);font-size:14px}
-footer img{height:70px;margin-bottom:10px;opacity:.9}
-.wa-f{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.2);z-index:30}
-.wa-f svg{width:30px;height:30px}
-@media(prefers-reduced-motion:no-preference){.tel{animation:flota 7s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-8px)}}}
+footer{padding:56px 0 40px;text-align:center}
+footer img{width:min(260px,60vw);height:auto;opacity:.95}
+footer p{color:rgba(255,255,255,.5);font-size:14px;margin-top:18px}
+footer a{color:rgba(255,255,255,.8)}
+@media(prefers-reduced-motion:no-preference){.hero .logo{animation:entra 1.2s ease both}@keyframes entra{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header>
-    <div class="barra vidrio">
-      <a href="#" class="marca"><img src="img/isotipo-a.png" alt=""><span>ABARU</span></a>
-      <nav>
-        <a class="l" href="#servicios">Servicios</a>
-        <a class="l" href="#inspo">Trabajos</a>
-        <a class="l" href="#ubicacion">Ubicación</a>
-        <a class="btn btn-n" href="#agenda">Reservar turno</a>
-      </nav>
-    </div>
-  </header>
+<header id="hdr">
+  <div class="wrap">
+    <a href="#" class="marca"><img src="img/isotipo-a.png" alt=""><span>ABARU</span></a>
+    <nav>
+      <a class="l" href="#servicios">Servicios</a>
+      <a class="l" href="#trabajos">Trabajos</a>
+      <a class="l" href="#info">Horarios y ubicación</a>
+      <a class="ico-wa" href="#" data-wa aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+      <a class="btn btn-b" href="#agenda">Reservar</a>
+    </nav>
+  </div>
+</header>
 
-  <section class="hero" style="padding-top:clamp(28px,5vw,64px)">
-    <div>
-      <img class="logo" src="img/logo-abaru.png" alt="ABARU · soft beauty care &amp; design" width="993" height="479">
-      <h1>Uñas pensadas para vos, en Lomas de Solymar</h1>
-      <p class="sub">Acrílicas, soft gel, kapping, semipermanente y manicuría rusa. Elegí tu servicio y reservá tu turno en un minuto.</p>
-      <div class="ctas">
-        <a href="#agenda" class="btn btn-p">Reservar turno</a>
-        <a href="#" class="btn btn-v" data-wa>
-          <svg class="i" viewBox="0 0 24 24" fill="#25d366"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
-          WhatsApp</a>
-      </div>
-      <div class="chips">
-        <a class="pill" href="#ubicacion">📍 Lomas de Solymar · km 26</a>
-        <a class="pill" href="#horarios">Lunes a sábado</a>
+<section class="hero oscuro">
+  <div class="wrap">
+    <h1>ABARU, soft beauty care &amp; design. Manicuría en Lomas de Solymar.</h1>
+    <img class="logo" src="img/logo-abaru.png" alt="ABARU · soft beauty care &amp; design" width="993" height="479">
+    <p class="bajada">Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar.</p>
+    <div class="ctas">
+      <a href="#agenda" class="btn btn-g">Reservar turno</a>
+      <a href="#servicios" class="btn btn-l">Ver precios</a>
+    </div>
+  </div>
+  <div class="datos">
+    <div class="wrap">
+      <div class="fila">
+        <a href="#agenda" id="prox"><small>Próximo turno libre</small><b id="prox-txt">—</b></a>
+        <a href="#servicios"><small>Servicios</small><b id="desde">—</b></a>
+        <a href="#info"><small>Dónde</small><b>Lomas de Solymar, km 26</b></a>
       </div>
     </div>
-
-    <div class="escena">
-      <div class="tel">
-        <div class="marca-tel">soft beauty care</div>
-        <svg id="nails-hero" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      </div>
-      <div class="prox vidrio">
-        <div class="mini"><img src="img/destello.png" alt=""></div>
-        <div>
-          <small>Próximo turno libre</small>
-          <b id="prox-txt">—</b>
-          <div class="fila"><span class="pill" id="prox-serv">Esmaltado semipermanente</span><a href="#agenda" class="btn btn-n" id="prox-btn">Reservar</a></div>
-        </div>
-      </div>
-    </div>
-    <div class="eco" aria-hidden="true">nail studio</div>
-  </section>
-</div>
+  </div>
+</section>
 
 <section id="servicios">
-  <div class="wrap">
-    <div class="tit"><div><h2>Servicios</h2><p>Precios base. Pueden variar según el diseño y el largo.</p></div></div>
-    <div class="servs" id="servs"></div>
-    <p class="nota" data-nota></p>
-  </div>
-</section>
-
-<section id="inspo" style="padding-top:0">
-  <div class="wrap">
-    <div class="inspo vidrio">
-      <div class="cab">
-        <div><h2>Inspo</h2><p>Ideas de diseños para tu próximo turno</p></div>
-        <a class="ico-r" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-      </div>
-      <div class="filtros" id="filtros"></div>
-      <div class="grilla" id="grilla"></div>
-      <p class="nota" id="nota-galeria">Ilustraciones de muestra. Se reemplazan por fotos de trabajos reales.</p>
+  <div class="wrap carta">
+    <div class="intro">
+      <p class="kicker">Servicios y precios</p>
+      <h2 class="h2">Elegí lo que te querés hacer</h2>
+      <p data-nota></p>
+      <a href="#agenda" class="btn btn-n">Reservar turno</a>
     </div>
+    <ul class="lista" id="lista"></ul>
   </div>
 </section>
 
-<section id="agenda" style="padding-top:0">
+<section id="agenda" class="oscuro">
   <div class="wrap">
-    <div class="tit"><div><h2>Reservá tu turno</h2><p>Elegí servicio, día y hora. Te confirmamos por WhatsApp.</p></div></div>
-    <div class="agenda-g">
-      <div class="app vidrio">
-        <div class="pasos" id="pasos"><div></div><div></div><div></div></div>
-
-        <div class="paso" data-paso="1">
-          <h3>¿Qué te hacés?</h3>
-          <p class="ayuda">Podés elegir más de un servicio.</p>
-          <div class="ops" id="ops"></div>
-          <div class="pie-paso"><span id="mini-1"></span><div class="acc"><button class="btn btn-n" id="sig-1" disabled>Continuar</button></div></div>
-        </div>
-
-        <div class="paso" data-paso="2">
-          <h3>Elegí día y hora</h3>
-          <p class="ayuda" id="ayuda-2"></p>
-          <div class="cal-c"><button id="ant" aria-label="Mes anterior">‹</button><b id="mes"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
-          <div class="cal" id="cal"></div>
-          <div id="bh" hidden><p class="horas-t" id="horas-t"></p><div class="horas" id="horas"></div></div>
-          <div class="pie-paso"><span id="mini-2"></span><div class="acc"><button class="btn btn-v" data-volver="1">Atrás</button><button class="btn btn-n" id="sig-2" disabled>Continuar</button></div></div>
-        </div>
-
-        <div class="paso" data-paso="3">
-          <h3>Tus datos</h3>
-          <p class="ayuda">Los usamos solo para confirmar tu turno.</p>
-          <form class="form" id="form" novalidate>
-            <label>Nombre y apellido<input name="nombre" id="f-nombre" autocomplete="name" placeholder="Ej: Sofía Pérez"></label>
-            <label>Celular<input name="tel" id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX"></label>
-            <label>Comentario (opcional)<textarea name="nota" id="f-nota" placeholder="Diseño que te gustaría, largo, si venís con trabajo de otro lugar…"></textarea></label>
-            <div class="ticket" id="ticket"></div>
-            <a class="btn btn-p" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar por WhatsApp</a>
-            <p class="aviso" id="aviso"></p>
-            <div class="acc" style="margin:0 auto"><button type="button" class="btn btn-v" data-volver="2">Atrás</button></div>
-          </form>
-        </div>
-
-        <div class="paso" data-paso="4">
-          <div class="listo">
-            <img src="img/destello.png" alt="">
-            <h3>¡Ya casi!</h3>
-            <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno a la brevedad.</p>
-            <button class="btn btn-v" id="otra">Hacer otra reserva</button>
+    <div class="ag-cab">
+      <div><p class="kicker">Agenda online</p><h2 class="h2">Reservá tu turno</h2></div>
+      <p>Elegí servicio, día y hora. Te confirmamos por WhatsApp.</p>
+    </div>
+    <div class="ag">
+      <div class="panel">
+        <div id="flujo">
+          <div class="bloque">
+            <div class="bt"><span class="n">01</span><h3>Servicio</h3></div>
+            <div class="ops" id="ops"></div>
+          </div>
+          <div class="bloque" id="b-dia" hidden>
+            <div class="bt"><span class="n">02</span><h3>Día</h3></div>
+            <div class="cal-c"><button id="ant" aria-label="Mes anterior">‹</button><b id="mes"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
+            <div class="cal" id="cal"></div>
+          </div>
+          <div class="bloque" id="b-hora" hidden>
+            <div class="bt"><span class="n">03</span><h3 id="t-hora">Hora</h3></div>
+            <div class="horas" id="horas"></div>
+          </div>
+          <div class="bloque" id="b-datos" hidden>
+            <div class="bt"><span class="n">04</span><h3>Tus datos</h3></div>
+            <form class="campos" id="form" novalidate>
+              <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez"></label>
+              <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX"></label>
+              <label class="full">Comentario (opcional)<textarea id="f-nota" placeholder="Diseño que te gustaría, largo, si venís con trabajo de otro lugar…"></textarea></label>
+            </form>
           </div>
         </div>
+        <div class="listo" id="listo">
+          <img src="img/destello.png" alt="">
+          <h3 style="font-size:32px;margin-top:10px">¡Ya casi!</h3>
+          <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno.</p>
+          <button class="btn btn-l" id="otra">Hacer otra reserva</button>
+        </div>
       </div>
 
-      <aside class="lado vidrio" id="horarios">
-        <h3>Horarios</h3>
-        <div class="hor" id="hor"></div>
-        <p data-nota-reserva>Si no encontrás un horario que te sirva, escribinos y lo coordinamos.</p>
-        <a href="#" class="btn btn-wa" data-wa>Escribir por WhatsApp</a>
+      <aside class="ticket" id="ticket">
+        <div class="cab">
+          <img src="img/isotipo-a.png" alt="">
+          <span class="estado" id="estado">Sin confirmar</span>
+          <div class="serv" id="t-serv"></div>
+        </div>
+        <div class="fil">
+          <div><small>Día</small><b id="t-dia">—</b></div>
+          <div><small>Hora</small><b id="t-hor">—</b></div>
+        </div>
+        <div class="tot"><small>Total</small><b id="t-tot">$0</b></div>
+        <div class="pie">
+          <a class="btn btn-n" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Elegí un servicio</a>
+          <p class="aviso" id="aviso"></p>
+        </div>
       </aside>
     </div>
   </div>
 </section>
 
-<section id="ubicacion" style="padding-top:0">
+<div class="barra-m" id="barra-m"><div><small id="bm-s">Tu reserva</small><b id="bm-t">$0</b></div><a class="btn btn-g" id="bm-btn" href="#ticket">Ver resumen</a></div>
+
+<section id="trabajos">
   <div class="wrap">
-    <div class="ubic vidrio">
-      <div>
-        <h2>Dónde estamos</h2>
-        <p data-dir></p>
-        <div class="ctas"><a href="#" class="btn btn-n" data-maps target="_blank" rel="noopener">Abrir en Google Maps</a><a href="#" class="btn btn-v" data-wa>Pedir indicaciones</a></div>
-      </div>
-      <div class="mapa" aria-hidden="true">
-        <svg viewBox="0 0 400 300">
-          <g fill="none" stroke="#fff" stroke-linecap="round">
-            <path d="M-10 210 C80 190 160 230 240 200 S360 150 420 160" stroke-width="22"/>
-            <path d="M120 -10 L150 320 M260 -10 L230 320 M-10 90 L420 70 M-10 270 L420 250" stroke-width="9" opacity=".85"/>
-          </g>
-          <text x="20" y="196" font-family="Jost" font-size="12" fill="#8a7a9a">Av. Giannattasio</text>
-          <g transform="translate(196 92)">
-            <ellipse cx="0" cy="64" rx="26" ry="7" fill="rgba(110,80,150,.18)"/>
-            <path d="M0 62 C-10 44 -34 26 -34 0 A34 34 0 0 1 34 0 C34 26 10 44 0 62Z" fill="url(#gm)"/>
-            <circle r="13" fill="#fff"/>
-          </g>
-          <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f9fd8"/><stop offset=".55" stop-color="#b5abff"/><stop offset="1" stop-color="#ffbead"/></linearGradient></defs>
-        </svg>
-      </div>
+    <div class="ig">
+      <div><p class="kicker">Trabajos</p><h2 class="h2">Mirá diseños recientes</h2><p>Todos los trabajos y diseños nuevos se publican en Instagram.</p></div>
+      <a href="#" class="btn btn-n" data-ig target="_blank" rel="noopener">Ver en Instagram</a>
+    </div>
+    <div class="galeria" id="galeria" hidden></div>
+  </div>
+</section>
+
+<section id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="info">
+      <div><h3>Horarios</h3><div class="hor" id="hor"></div></div>
+      <div><h3>Ubicación</h3><p data-dir></p><a href="#" class="btn btn-l" data-maps target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+      <div><h3>Contacto</h3><p>¿Dudas con un diseño o no encontrás un horario? Escribinos y lo coordinamos.</p><a href="#" class="btn btn-n" data-wa>Escribir por WhatsApp</a></div>
     </div>
   </div>
 </section>
 
-<footer>
-  <img src="img/isotipo-a.png" alt="ABARU">
-  <p>© <span id="anio"></span> ABARU · soft beauty care &amp; design</p>
-  <p><a href="#" data-ig target="_blank" rel="noopener">Instagram</a> · <a href="#" data-wa>WhatsApp</a></p>
+<footer class="oscuro">
+  <img src="img/logo-abaru.png" alt="ABARU">
+  <p>© <span id="anio"></span> ABARU · <a href="#" data-ig target="_blank" rel="noopener">Instagram</a> · <a href="#" data-wa>WhatsApp</a></p>
 </footer>
-
-<a href="#" class="wa-f" data-wa aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
 <script>
 {
@@ -386,10 +342,8 @@ const CONFIG = {
   direccion: "Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.",
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones",
   moneda: "$",
-  notaPrecios: "Consultá por WhatsApp por diseños especiales.",
-
-  // Horario por día (0=domingo ... 6=sábado). Cada día puede tener varias franjas. [] = cerrado.
-  horario: {
+  notaPrecios: "Precios base: pueden variar según el diseño y el largo. Si tenés una idea especial, consultanos.",
+  horario: {   // 0=domingo ... 6=sábado; varias franjas por día; [] = cerrado
     0: [],
     1: [["08:00","11:00"],["18:30","21:30"]],
     2: [["18:30","21:30"]],
@@ -398,23 +352,18 @@ const CONFIG = {
     5: [["08:00","11:00"],["18:30","21:30"]],
     6: [["09:00","19:00"]],
   },
-  intervaloMin: 30,
-  anticipacionHoras: 3,
-  diasAdelante: 45,
+  intervaloMin: 30, anticipacionHoras: 3, diasAdelante: 45,
   diasCerrados: ["2026-12-25","2027-01-01"],   // "AAAA-MM-DD"
   ocupados: {},                                 // { "AAAA-MM-DD": ["10:00","15:30"] }
-
-  // ⚠️ Duraciones estimadas: confirmarlas con ella. esmalte = colores de la ilustración.
+  // ⚠️ Duraciones estimadas: confirmarlas con ella
   servicios: [
-    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico con el largo y la forma que quieras.", min:120, precio:1350, sena:0, esmalte:["#f6b3c6","#e98fae"], estilo:"largo" },
-    { nombre:"Soft gel", desc:"Extensión con tips de soft gel, liviana y natural.", min:90, precio:1100, sena:0, esmalte:["#c9bdfb","#9f8ff2"], estilo:"largo" },
-    { nombre:"Kapping", desc:"Capa de refuerzo sobre tu uña natural para que crezca fuerte.", min:90, precio:950, sena:0, esmalte:["#f9dcd6","#f1c4bd"], estilo:"french" },
-    { nombre:"Esmaltado semipermanente", desc:"Larga duración y brillo intenso.", min:60, precio:800, sena:0, esmalte:["#9cc0ee","#5f93d6"], estilo:"corto" },
-    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas y esmaltado tradicional.", min:60, precio:550, sena:0, esmalte:["#ffd0bf","#ffae96"], estilo:"corto" },
+    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico con el largo y la forma que quieras.", min:120, precio:1350, sena:0 },
+    { nombre:"Soft gel", desc:"Extensión con tips de soft gel, liviana y natural.", min:90, precio:1100, sena:0 },
+    { nombre:"Kapping", desc:"Capa de refuerzo sobre tu uña natural para que crezca fuerte.", min:90, precio:950, sena:0 },
+    { nombre:"Esmaltado semipermanente", desc:"Color de larga duración con brillo intenso.", min:60, precio:800, sena:0 },
+    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas y esmaltado tradicional.", min:60, precio:550, sena:0 },
   ],
-
-  // Fotos de trabajos: { src:"img/trabajo1.jpg", tag:"Nude" }. Mientras esté vacío se muestran ilustraciones.
-  galeria: [],
+  galeria: [],   // fotos reales: ["img/trabajo1.jpg", ...]. Vacío = se muestra solo el botón a Instagram
 };
 
 /* ---------- utilidades ---------- */
@@ -429,254 +378,161 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-$
 const waLink = t => `https://wa.me/${CONFIG.whatsapp}${t ? "?text=" + encodeURIComponent(t) : ""}`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const franjas = d => CONFIG.horario[d] || [];
-let uid = 0;
+const corta = f => `${DIAS[f.getDay()].slice(0,3)} ${f.getDate()}/${f.getMonth()+1}`;
 
-/* ---------- ilustración de uñas (SVG) ---------- */
-// Dedos con uñas almendra. colores=[claro, oscuro]; estilo: largo | corto | french | cromo
-function uñas(colores, estilo = "largo", fondo = ["#f7d9e3","#dcd0f7"], vb = [200,200]) {
-  const id = "n" + (uid++), [W,H] = vb, piel = ["#f3cbb5","#e2a98f"];
-  const n = 5, ancho = W / (n + .6), largoU = estilo === "largo" ? 1.55 : estilo === "corto" ? .95 : 1.25;
-  const alturas = [.62,.34,.26,.33,.55];
-  let g = "";
-  for (let i = 0; i < n; i++) {
-    const w = ancho * .78, x = ancho * (.5 + i) + (ancho - w)/2, top = H * alturas[i] * .9 + H*.08;
-    const nh = w * largoU, rot = (i - 2) * 4;
-    const tip = `M${x} ${top+nh} C${x} ${top+nh*.35} ${x+w*.22} ${top} ${x+w/2} ${top} C${x+w*.78} ${top} ${x+w} ${top+nh*.35} ${x+w} ${top+nh} Z`;
-    g += `<g transform="rotate(${rot} ${x+w/2} ${H})">
-      <rect x="${x-w*.14}" y="${top+nh*.55}" width="${w*1.28}" height="${H}" rx="${w*.64}" fill="url(#p${id})"/>
-      <path d="${tip}" fill="url(#e${id})"/>
-      ${estilo === "french" ? `<path d="M${x+w*.02} ${top+nh*.42} C${x+w*.3} ${top+nh*.58} ${x+w*.7} ${top+nh*.58} ${x+w*.98} ${top+nh*.42} C${x+w*.9} ${top+nh*.1} ${x+w*.65} ${top} ${x+w/2} ${top} C${x+w*.35} ${top} ${x+w*.1} ${top+nh*.1} ${x+w*.02} ${top+nh*.42}Z" fill="#fffaf8"/>` : ""}
-      <path d="M${x+w*.3} ${top+nh*.85} C${x+w*.28} ${top+nh*.5} ${x+w*.36} ${top+nh*.2} ${x+w*.46} ${top+nh*.1}" stroke="#fff" stroke-opacity=".75" stroke-width="${w*.09}" stroke-linecap="round" fill="none"/>
-    </g>`;
-  }
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="f${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fondo[0]}"/><stop offset="1" stop-color="${fondo[1]}"/></linearGradient>
-      <linearGradient id="e${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${colores[0]}"/><stop offset="1" stop-color="${colores[1]}"/></linearGradient>
-      <linearGradient id="p${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${piel[0]}"/><stop offset="1" stop-color="${piel[1]}"/></linearGradient>
-    </defs>
-    <rect width="${W}" height="${H}" fill="url(#f${id})"/>${g}</svg>`;
-}
-
-/* ---------- textos y links fijos ---------- */
+/* ---------- textos fijos ---------- */
 $$("[data-wa]").forEach(e => { e.href = waLink("¡Hola! Quería hacer una consulta 💅"); e.target = "_blank"; e.rel = "noopener"; });
 $$("[data-ig]").forEach(e => e.href = CONFIG.instagram);
 $$("[data-maps]").forEach(e => e.href = CONFIG.mapsLink);
 $$("[data-dir]").forEach(e => e.textContent = CONFIG.direccion);
 $$("[data-nota]").forEach(e => e.textContent = CONFIG.notaPrecios);
 $("#anio").textContent = new Date().getFullYear();
-$("#nails-hero").outerHTML = uñas(["#ffffff","#e7dcff"], "largo", ["rgba(0,0,0,0)","rgba(0,0,0,0)"], [400,420]).replace("<svg", '<svg id="nails-hero"');
-$("#hor").innerHTML = [1,2,3,4,5,6,0].map(d => {
-  const f = franjas(d);
-  return `<div class="${f.length ? "" : "c"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r[0] + "–" + r[1]).join(" · ") : "Cerrado"}</span></div>`;
-}).join("");
+$("#desde").textContent = `Desde ${plata(Math.min(...CONFIG.servicios.map(s => s.precio)))}`;
+$("#hor").innerHTML = [1,2,3,4,5,6,0].map(d => { const f = franjas(d);
+  return `<div class="${f.length ? "" : "c"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r.join("–")).join(" y ") : "Cerrado"}</span></div>`; }).join("");
+if (CONFIG.galeria.length) { const g = $("#galeria"); g.hidden = false; g.innerHTML = CONFIG.galeria.map(s => `<img src="${esc(s)}" alt="Trabajo de ABARU" loading="lazy">`).join(""); }
+const hdr = $("#hdr"); addEventListener("scroll", () => hdr.classList.toggle("sol", scrollY > 40), { passive:true });
 
-/* ---------- servicios ---------- */
-$("#servs").innerHTML = CONFIG.servicios.map((s,i) => `
-  <article class="serv vidrio">
-    <div class="sw">${uñas(s.esmalte, s.estilo, ["#fbe6ee","#e6ddfb"], [120,140])}</div>
-    <div>
-      <h3>${esc(s.nombre)}</h3>
-      <p class="d">${esc(s.desc)}</p>
-      <div class="pie"><div><div class="pr">${plata(s.precio)}</div><div class="dur">${dur(s.min)}${s.sena ? " · seña " + plata(s.sena) : ""}</div></div>
-      <button class="btn btn-n" data-reservar="${i}">Reservar</button></div>
-    </div>
-  </article>`).join("");
-
-/* ---------- inspo ---------- */
-const MUESTRAS = [
-  { tag:"Nude", c:["#f5d6cc","#e7b7a8"], e:"largo", f:["#f6e7e1","#ead6d6"] },
-  { tag:"French", c:["#fbe3dd","#f4cdc4"], e:"french", f:["#f3e9f6","#e1d6f2"] },
-  { tag:"Lila", c:["#d4c9ff","#a596f2"], e:"largo", f:["#f6dfe9","#dcd3fa"] },
-  { tag:"Rosa", c:["#f7a9c3","#e2729b"], e:"largo", f:["#2e2335","#4a3650"] },
-  { tag:"Durazno", c:["#ffcbb8","#ff9f86"], e:"corto", f:["#f9e8de","#f3d9e6"] },
-  { tag:"Azul", c:["#a7c6f2","#5a8fd4"], e:"corto", f:["#e8eefb","#e9dcf6"] },
-  { tag:"Nude", c:["#ecc9bd","#c99686"], e:"corto", f:["#3a2e33","#55434a"] },
-];
-const fotos = CONFIG.galeria.length ? CONFIG.galeria.map(g => ({ tag:g.tag || "Trabajos", src:g.src })) : MUESTRAS;
-if (CONFIG.galeria.length) $("#nota-galeria").remove();
-const tags = ["Todo", ...new Set(fotos.map(f => f.tag))];
-let filtro = "Todo";
-let likes; try { likes = new Set(JSON.parse(localStorage.getItem("abaru-likes") || "[]")); } catch { likes = new Set(); }
-function renderInspo() {
-  $("#filtros").innerHTML = tags.map(t => `<button class="${t === filtro ? "on" : ""}" data-f="${esc(t)}">${esc(t)}</button>`).join("");
-  const perfil = `<div class="tile perfil"><div class="av"><img src="img/isotipo-a.png" alt=""></div><b>ABARU</b><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Seguir</a></div>`;
-  $("#grilla").innerHTML = perfil + fotos.map((f,i) => ({f,i})).filter(({f}) => filtro === "Todo" || f.tag === filtro).map(({f,i}) => `
-    <div class="tile" ${f.src ? `style="background-image:url('${esc(f.src)}')"` : ""}>
-      ${f.src ? "" : uñas(f.c, f.e, f.f)}
-      <button class="cor ${likes.has(i) ? "on" : ""}" data-like="${i}" aria-label="Me gusta" aria-pressed="${likes.has(i)}"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-      <span class="et">${esc(f.tag)}</span>
-    </div>`).join("");
-}
-$("#filtros").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; renderInspo(); } });
-$("#grilla").addEventListener("click", e => {
-  const b = e.target.closest("[data-like]"); if (!b) return;
-  const i = +b.dataset.like; likes.has(i) ? likes.delete(i) : likes.add(i);
-  try { localStorage.setItem("abaru-likes", JSON.stringify([...likes])); } catch {}
-  renderInspo();
-});
-renderInspo();
+/* ---------- carta de servicios ---------- */
+$("#lista").innerHTML = CONFIG.servicios.map((s,i) => `
+  <li class="item" tabindex="0" role="button" data-reservar="${i}" aria-label="Reservar ${esc(s.nombre)}">
+    <h3>${esc(s.nombre)}</h3><span class="pr">${plata(s.precio)}</span>
+    <span class="desc">${esc(s.desc)}</span><span class="dur">${dur(s.min)}${s.sena ? " · seña " + plata(s.sena) : ""}</span>
+    <span class="ir">Reservar <span aria-hidden="true">→</span></span>
+  </li>`).join("");
 
 /* ---------- agenda ---------- */
-const est = { serv: new Set(), fecha: null, hora: null };
+const est = { serv:new Set(), fecha:null, hora:null };
 const hoy = new Date(); hoy.setHours(0,0,0,0);
 const limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
 est.mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
 const elegidos = () => [...est.serv].sort((a,b) => a-b).map(i => CONFIG.servicios[i]);
-const totMin = (lista = elegidos()) => lista.reduce((a,s) => a + s.min, 0);
+const totMin = () => elegidos().reduce((a,s) => a + s.min, 0);
 const totPr = () => elegidos().reduce((a,s) => a + s.precio, 0);
 const totSena = () => elegidos().reduce((a,s) => a + (s.sena || 0), 0);
-const fechaLarga = f => `${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`;
 
 function horarios(d, minutos = totMin()) {
   if (CONFIG.diasCerrados.includes(iso(d))) return [];
-  const largo = Math.max(minutos, CONFIG.intervaloMin);
-  const ocup = (CONFIG.ocupados[iso(d)] || []).map(aMin);
+  const largo = Math.max(minutos, CONFIG.intervaloMin), ocup = (CONFIG.ocupados[iso(d)] || []).map(aMin);
   const minimo = Date.now() + CONFIG.anticipacionHoras * 3600e3, res = [];
-  for (const [a,b] of franjas(d.getDay())) {
+  for (const [a,b] of franjas(d.getDay()))
     for (let m = aMin(a); m + largo <= aMin(b); m += CONFIG.intervaloMin) {
       const t = new Date(d); t.setHours(0, m, 0, 0);
-      if (t.getTime() < minimo) continue;
-      if (ocup.some(o => m < o + CONFIG.intervaloMin && o < m + largo)) continue;
+      if (t.getTime() < minimo || ocup.some(o => m < o + CONFIG.intervaloMin && o < m + largo)) continue;
       res.push(aHora(m));
     }
-  }
   return res;
 }
 
-function irPaso(n) {
-  $$(".paso").forEach(p => p.classList.toggle("on", +p.dataset.paso === n));
-  $$("#pasos div").forEach((p,i) => p.classList.toggle("on", i < n));
-  if (n === 2) renderCal();
-  if (n === 3) renderTicket();
-}
-
-function renderOps() {
-  $("#ops").innerHTML = CONFIG.servicios.map((s,i) => `
-    <div class="op ${est.serv.has(i) ? "sel" : ""}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${est.serv.has(i)}">
-      <span class="sw">${uñas(s.esmalte, s.estilo, ["#fbe6ee","#e6ddfb"], [80,80])}</span>
-      <span class="t"><b>${esc(s.nombre)}</b><small>${dur(s.min)}${s.sena ? " · seña " + plata(s.sena) : ""}</small></span>
-      <span class="pr">${plata(s.precio)}</span><span class="ck"></span>
-    </div>`).join("");
+function render() {
   const n = est.serv.size;
-  $("#mini-1").innerHTML = n ? `<b>${n} servicio${n>1?"s":""}</b> · ${dur(totMin())} · <b>${plata(totPr())}</b>` : "Elegí al menos uno";
-  $("#sig-1").disabled = !n;
+  $("#ops").innerHTML = CONFIG.servicios.map((s,i) => `
+    <button class="op" data-i="${i}" aria-pressed="${est.serv.has(i)}"><b>${esc(s.nombre)}</b><b class="p">${plata(s.precio)}</b><small>${dur(s.min)}</small></button>`).join("");
+  $("#b-dia").hidden = !n;
+  if (n) renderCal();
+  $("#b-hora").hidden = !(n && est.fecha);
+  if (n && est.fecha) renderHoras();
+  $("#b-datos").hidden = !(n && est.fecha && est.hora);
+  renderTicket();
 }
-function toggle(i) { est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i); est.hora = null; renderOps(); }
-$("#ops").addEventListener("click", e => { const o = e.target.closest(".op"); if (o) toggle(+o.dataset.i); });
-$("#ops").addEventListener("keydown", e => { const o = e.target.closest(".op"); if (o && (e.key === " " || e.key === "Enter")) { e.preventDefault(); toggle(+o.dataset.i); } });
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-reservar]"); if (!b) return;
-  est.serv = new Set([+b.dataset.reservar]); est.hora = null;
-  renderOps(); irPaso(2); $("#agenda").scrollIntoView({ behavior:"smooth" });
-});
 
 function renderCal() {
   const y = est.mes.getFullYear(), mo = est.mes.getMonth();
   $("#mes").textContent = `${MESES[mo]} ${y}`;
-  $("#ayuda-2").textContent = `Tu turno dura ${dur(totMin())}. Solo te mostramos horarios en los que entra completo.`;
   $("#ant").disabled = y === hoy.getFullYear() && mo === hoy.getMonth();
   $("#sig").disabled = new Date(y, mo+1, 1) > limite;
   let h = ["L","M","M","J","V","S","D"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat((new Date(y,mo,1).getDay()+6)%7);
-  for (let d = 1, n = new Date(y,mo+1,0).getDate(); d <= n; d++) {
+  for (let d = 1, t = new Date(y,mo+1,0).getDate(); d <= t; d++) {
     const f = new Date(y,mo,d), ok = f >= hoy && f <= limite && horarios(f).length > 0;
     const cls = (est.fecha && iso(f) === iso(est.fecha) ? "sel " : "") + (iso(f) === iso(hoy) ? "hoy" : "");
     h += `<button class="${cls}" data-d="${d}" ${ok ? "" : "disabled"} aria-label="${d} de ${MESES[mo]}">${d}</button>`;
   }
   $("#cal").innerHTML = h;
-  renderHoras();
 }
 function renderHoras() {
-  const f = est.fecha;
-  $("#bh").hidden = !f;
-  if (f) {
-    const hs = horarios(f);
-    if (!hs.includes(est.hora)) est.hora = null;
-    $("#horas-t").textContent = `Horarios para el ${fechaLarga(f).toLowerCase()}`;
-    $("#horas").innerHTML = hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="vacio">No quedan horarios este día.</p>`;
-  }
-  $("#mini-2").innerHTML = f && est.hora ? `<b>${DIAS[f.getDay()]} ${f.getDate()}/${f.getMonth()+1} · ${est.hora} hs</b>` : "Elegí un día";
-  $("#sig-2").disabled = !(f && est.hora);
+  const hs = horarios(est.fecha);
+  if (!hs.includes(est.hora)) est.hora = null;
+  $("#t-hora").textContent = `Hora · ${DIAS[est.fecha.getDay()].toLowerCase()} ${est.fecha.getDate()}`;
+  $("#horas").innerHTML = hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="vacio">No quedan horarios este día. Probá con otro.</p>`;
 }
-$("#cal").addEventListener("click", e => {
-  const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
-  est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +b.dataset.d);
-  renderCal(); $("#bh").scrollIntoView({ behavior:"smooth", block:"nearest" });
-});
-$("#horas").addEventListener("click", e => { const b = e.target.closest("button[data-h]"); if (b) { est.hora = b.dataset.h; renderHoras(); } });
-$("#ant").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()-1, 1); renderCal(); };
-$("#sig").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()+1, 1); renderCal(); };
 
 function renderTicket() {
-  const f = est.fecha, s = elegidos(), fin = aHora(aMin(est.hora) + totMin());
-  $("#ticket").innerHTML = `
-    <div class="top">
-      <div class="sw">${uñas(s[0].esmalte, s[0].estilo, ["#fbe6ee","#e6ddfb"], [100,100])}</div>
-      <div><span class="pill">Sin confirmar</span><b>${esc(s.map(x => x.nombre).join(" + "))}</b><small>ABARU · ${dur(totMin())}</small></div>
-    </div>
-    <div class="bot">
-      <div><small>Total</small><b>${plata(totPr())}</b></div>
-      <div><small>Fecha elegida</small><b>${DIAS[f.getDay()].slice(0,3)} ${f.getDate()}.${f.getMonth()+1}</b><small>${est.hora}–${fin} hs</small></div>
-    </div>`;
-  $("#aviso").textContent = totSena() ? `Para confirmar se pide una seña de ${plata(totSena())}. Te pasamos los datos por WhatsApp.` : "El turno queda confirmado cuando te respondemos por WhatsApp.";
-  armarLink();
-}
-function armarLink() {
+  const s = elegidos(), f = est.fecha;
   const nombre = $("#f-nombre").value.trim(), tel = $("#f-tel").value.trim(), nota = $("#f-nota").value.trim();
-  const ok = nombre.length > 1 && tel.replace(/\D/g,"").length >= 8 && est.fecha && est.hora;
+  const datosOk = nombre.length > 1 && tel.replace(/\D/g,"").length >= 8;
+  $("#t-serv").textContent = s.length ? s.map(x => x.nombre).join(" + ") : "Elegí un servicio";
+  $("#t-serv").classList.toggle("vacio-t", !s.length);
+  $("#t-dia").textContent = f ? corta(f) : "—";
+  $("#t-hor").textContent = est.hora ? `${est.hora}–${aHora(aMin(est.hora) + totMin())}` : "—";
+  $("#t-tot").textContent = plata(totPr());
+  const paso = !s.length ? "Elegí un servicio" : !f ? "Elegí un día" : !est.hora ? "Elegí un horario" : !datosOk ? "Completá tus datos" : null;
   const a = $("#enviar");
-  a.setAttribute("aria-disabled", String(!ok));
-  if (!ok) { a.href = "#"; return; }
-  const f = est.fecha;
-  a.href = waLink([
+  a.textContent = paso || "Confirmar por WhatsApp";
+  a.className = "btn " + (paso ? "btn-n" : "btn-g");
+  a.setAttribute("aria-disabled", String(!!paso));
+  $("#estado").textContent = paso ? "Sin confirmar" : "Listo para enviar";
+  $("#aviso").textContent = totSena() ? `Se pide una seña de ${plata(totSena())} para confirmar.` : s.length ? `Duración aprox. ${dur(totMin())}. El turno queda confirmado cuando te respondemos.` : "";
+  a.href = paso ? "#" : waLink([
     "¡Hola! Quiero reservar un turno 💅", "",
-    `*Servicio:* ${elegidos().map(s => s.nombre).join(" + ")}`,
-    `*Día:* ${fechaLarga(f)}`,
+    `*Servicio:* ${s.map(x => x.nombre).join(" + ")}`,
+    `*Día:* ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`,
     `*Hora:* ${est.hora} hs`,
     `*Total:* ${plata(totPr())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`, "",
-    `*Nombre:* ${nombre}`,
-    `*Celular:* ${tel}`,
-    ...(nota ? [`*Comentario:* ${nota}`] : []),
+    `*Nombre:* ${nombre}`, `*Celular:* ${tel}`, ...(nota ? [`*Comentario:* ${nota}`] : []),
   ].join("\n"));
+  $("#bm-s").textContent = s.length ? (f && est.hora ? `${corta(f)} · ${est.hora}` : `${s.length} servicio${s.length > 1 ? "s" : ""}`) : "Tu reserva";
+  $("#bm-t").textContent = plata(totPr());
 }
-$("#form").addEventListener("input", armarLink);
+
+function siguiente(sel) { const el = $(sel); if (el && !el.hidden) el.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
+$("#ops").addEventListener("click", e => {
+  const b = e.target.closest(".op"); if (!b) return;
+  const i = +b.dataset.i; est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i);
+  render();
+});
+$("#cal").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
+  est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +b.dataset.d); render(); siguiente("#b-hora");
+});
+$("#horas").addEventListener("click", e => { const b = e.target.closest("button[data-h]"); if (b) { est.hora = b.dataset.h; render(); siguiente("#b-datos"); } });
+$("#ant").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()-1, 1); renderCal(); };
+$("#sig").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()+1, 1); renderCal(); };
+$("#form").addEventListener("input", renderTicket);
 $("#form").addEventListener("submit", e => e.preventDefault());
 $("#enviar").addEventListener("click", e => {
   if ($("#enviar").getAttribute("aria-disabled") === "true") {
     e.preventDefault();
-    $("#aviso").textContent = "Completá tu nombre y un celular válido para continuar.";
-    ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus();
+    const destino = !est.serv.size ? "#ops" : !est.fecha ? "#b-dia" : !est.hora ? "#b-hora" : "#b-datos";
+    $(destino).scrollIntoView({ behavior:"smooth", block:"center" });
+    if (destino === "#b-datos") ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus({ preventScroll:true });
     return;
   }
-  setTimeout(() => irPaso(4), 300); // el link abre WhatsApp en otra pestaña
+  setTimeout(() => { $("#flujo").hidden = true; $("#listo").style.display = "block"; }, 300);
 });
-$("#sig-1").onclick = () => irPaso(2);
-$("#sig-2").onclick = () => irPaso(3);
-$$("[data-volver]").forEach(b => b.onclick = () => irPaso(+b.dataset.volver));
-$("#otra").onclick = () => { est.serv.clear(); est.fecha = est.hora = null; $("#form").reset(); renderOps(); irPaso(1); };
+$("#otra").onclick = () => { est.serv.clear(); est.fecha = est.hora = null; $("#form").reset(); $("#flujo").hidden = false; $("#listo").style.display = "none"; render(); };
 
-/* ---------- próximo turno libre (tarjeta del inicio) ---------- */
+function reservar(i) { est.serv = new Set([i]); render(); $("#agenda").scrollIntoView({ behavior:"smooth" }); }
+$("#lista").addEventListener("click", e => { const it = e.target.closest("[data-reservar]"); if (it) reservar(+it.dataset.reservar); });
+$("#lista").addEventListener("keydown", e => { const it = e.target.closest("[data-reservar]"); if (it && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); reservar(+it.dataset.reservar); } });
+
+/* barra fija en celular mientras se ve la agenda */
+const barra = $("#barra-m");
+const obs = new IntersectionObserver(([en]) => barra.classList.toggle("on", en.isIntersecting && en.intersectionRatio < 1 && !!est.serv.size), { threshold:[0,.2,1] });
+obs.observe($("#agenda .panel"));
+const obsT = new IntersectionObserver(([en]) => { if (en.isIntersecting) barra.classList.remove("on"); }, { threshold:.3 });
+obsT.observe($("#ticket"));
+
+/* próximo turno libre */
 {
-  const base = CONFIG.servicios[3] || CONFIG.servicios[0];
+  const base = CONFIG.servicios.reduce((a,s) => s.min < a.min ? s : a);
   for (let k = 0; k <= CONFIG.diasAdelante; k++) {
     const d = new Date(hoy); d.setDate(d.getDate() + k);
     const hs = horarios(d, base.min);
-    if (hs.length) {
-      $("#prox-txt").textContent = `${DIAS[d.getDay()]} ${d.getDate()}.${d.getMonth()+1} · ${hs[0]} hs`;
-      $("#prox-serv").textContent = base.nombre;
-      $("#prox-btn").onclick = e => {
-        e.preventDefault();
-        est.serv = new Set([CONFIG.servicios.indexOf(base)]); est.fecha = d; est.hora = hs[0];
-        est.mes = new Date(d.getFullYear(), d.getMonth(), 1);
-        renderOps(); irPaso(2); $("#agenda").scrollIntoView({ behavior:"smooth" });
-      };
-      break;
-    }
+    if (hs.length) { $("#prox-txt").textContent = `${k === 0 ? "Hoy" : k === 1 ? "Mañana" : corta(d)} · ${hs[0]} hs`; break; }
   }
 }
 
-renderOps();
-irPaso(1);
+render();
 }
 </script>
 </body>
