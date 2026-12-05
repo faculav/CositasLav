@@ -42,6 +42,15 @@ Barra de abajo: **Inicio · Productos · Ventas · Clientes · Más**.
   suele pagar, recordatorios y botones de WhatsApp / llamar / nueva venta.
   El estado **Al día / Le toca en N días / Atrasado** sale de cada cuánto compra (o, si compró una
   sola vez, de los kilos comprados y lo que comen sus mascotas).
+- **Mensajes por WhatsApp armados** (botón "Mensaje" en la ficha): le toca la comida, promo en lo que
+  consume, pedido en camino, gracias por la compra, pago pendiente (si compró fiado) o mensaje libre;
+  el texto se puede retocar antes de enviar.
+- **Gracias con foto:** al guardar una venta con cliente se ofrece mandarle una imagen de agradecimiento
+  (logo de Milo + su nombre + su mascota) con el menú de compartir del celular (WhatsApp → el contacto).
+  También desde el detalle de cada venta. "Solo el texto" abre directo su chat.
+- **Promos dirigidas:** cada promo con producto tiene "Avisar a clientes (N)": los clientes cuyas mascotas
+  comen ese producto o que ya lo compraron, con su WhatsApp armado y marca ✓ de enviado.
+  En Clientes hay un filtro "Con promo".
 - **Más:** promociones y ajustes (dirección, horarios, WhatsApp, distribuidora, PIN, entrar con la cara).
 - PIN: 5 errores → bloqueo de 10 minutos. Si se olvida, en Upstash (Storage → la base →
   *Data Browser*) se borra la clave `milo:pin` y la próxima vez pide crear uno nuevo.

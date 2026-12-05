@@ -190,6 +190,19 @@
   .mascota-edit input, .mascota-edit select { background: #fff; }
   .mascota-edit .ancho { grid-column: 1 / -1; }
 
+  /* mensajes de WhatsApp */
+  .plantillas { display: grid; gap: 6px; }
+  .plantilla { text-align: left; background: var(--sup); border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: 15px; border: 2px solid transparent; }
+  .plantilla small { display: block; font-weight: 500; color: var(--gris); font-size: 13px; margin-top: 2px; }
+  .plantilla.on { border-color: var(--verde-btn); background: var(--verde-suave); }
+  #textoMensaje { min-height: 130px; font-size: 16px; line-height: 1.45; }
+  .btn-wa { background: #1FA855; color: #fff; }
+  .caja-promo { background: var(--amarillo); }
+  .enviado { font-size: 12.5px; font-weight: 800; color: var(--verde-osc); }
+
+  /* gracias con foto */
+  .gracias-prev { width: 100%; max-width: 340px; aspect-ratio: 1; margin: 0 auto; border-radius: 22px; display: block; background: var(--verde); }
+
   /* menú "Más" */
   .menu-mas { display: grid; gap: 10px; }
   .menu-mas button { display: flex; align-items: center; gap: 14px; background: var(--sup); border-radius: 18px; padding: 18px; font-size: 17px; font-weight: 700; text-align: left; }
@@ -399,7 +412,7 @@
     <div class="titulo"><h2>Clientes</h2><button class="btn btn-verde btn-chico" data-nuevo-cliente>+ Cliente</button></div>
     <div class="filtros">
       <label class="buscar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="buscarCliente" placeholder="Buscar por nombre, mascota o barrio"></label>
-      <div class="chips" id="chipsClientes"><button class="chip on" data-f="">Todos</button><button class="chip" data-f="avisar">Para avisar</button><button class="chip" data-f="sin">Sin compras</button></div>
+      <div class="chips" id="chipsClientes"><button class="chip on" data-f="">Todos</button><button class="chip" data-f="avisar">Para avisar</button><button class="chip" data-f="promo">Con promo</button><button class="chip" data-f="sin">Sin compras</button></div>
     </div>
     <div class="lista" id="listaClientes"></div>
   </main>
@@ -585,6 +598,32 @@
 
 <div class="fondo" id="hojaFicha" hidden>
   <div class="hoja" id="fichaCliente"></div>
+</div>
+
+<div class="fondo" id="hojaMensaje" hidden>
+  <div class="hoja">
+    <div class="hoja-cab"><h3 id="tituloMensaje">Mensaje</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>
+    <p class="campo"><span>Elegí un mensaje</span></p>
+    <div class="plantillas" id="plantillas"></div>
+    <label class="campo"><span>Podés cambiar lo que quieras antes de enviarlo</span><textarea id="textoMensaje"></textarea></label>
+    <p class="error" id="sinTelefono" hidden>Este cliente no tiene celular cargado. Tocá «Editar» en su ficha para agregarlo.</p>
+    <a class="btn btn-wa btn-ancho" id="enviarMensaje" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>Enviar por WhatsApp</a>
+  </div>
+</div>
+
+<div class="fondo" id="hojaGracias" hidden>
+  <div class="hoja">
+    <div class="hoja-cab"><h3 id="tituloGracias">Mandar las gracias</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>
+    <img class="gracias-prev" id="graciasImg" alt="Imagen de agradecimiento de Milo">
+    <label class="campo"><span>Texto que va con la foto</span><textarea id="graciasTexto" style="min-height:90px"></textarea></label>
+    <button type="button" class="btn btn-wa btn-ancho" id="graciasEnviar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>Enviar foto y texto</button>
+    <p class="ayuda" id="graciasAyuda">Se abre el menú para compartir: elegí <b>WhatsApp</b> y después a la persona.</p>
+    <a class="btn btn-gris btn-ancho" id="graciasSoloTexto" target="_blank" rel="noopener">Mandar solo el texto (abre su chat)</a>
+  </div>
+</div>
+
+<div class="fondo" id="hojaPromoClientes" hidden>
+  <div class="hoja" id="promoClientes"></div>
 </div>
 
 <div class="fondo" id="hojaCliente" hidden>
@@ -1117,7 +1156,8 @@
             (prod ? '<span class="pill">' + esc(prod.nombre) + "</span>" : (p.productoId ? '<span class="pill gris">Producto borrado</span>' : "")) +
             (p.desde || p.hasta ? '<span class="pill">' + (p.desde ? fechaCorta(p.desde) : "…") + " → " + (p.hasta ? fechaCorta(p.hasta) : "…") + "</span>" : "") +
           "</div>" +
-          '<div class="promo-acc"><button class="btn btn-gris btn-chico" data-pr="editar">Editar</button><button class="btn btn-chico ' + (p.activa ? "btn-gris" : "btn-verde") + '" data-pr="activar">' + (p.activa ? "Pausar" : "Activar") + "</button></div>" +
+          '<div class="promo-acc" style="flex-wrap:wrap"><button class="btn btn-gris btn-chico" data-pr="editar">Editar</button><button class="btn btn-chico ' + (p.activa ? "btn-gris" : "btn-verde") + '" data-pr="activar">' + (p.activa ? "Pausar" : "Activar") + "</button>" +
+            (p.productoId && e[0] !== "Vencida" ? '<button class="btn btn-wa btn-chico" data-pr="avisar">Avisar a clientes (' + clientesDePromo(p).length + ")</button>" : "") + "</div>" +
         "</div></article>";
     }).join("");
   }
@@ -1146,6 +1186,7 @@
     var b = e.target.closest("[data-pr]"); if (!b) return;
     var p = D.promos.filter(function (x) { return x.id === b.closest(".promo").dataset.id; })[0];
     if (b.dataset.pr === "editar") return abrirPromo(p);
+    if (b.dataset.pr === "avisar") return abrirPromoClientes(p);
     var copia = JSON.parse(JSON.stringify(p)); copia.activa = !p.activa;
     conCarga(api("guardarPromo", [copia]), copia.activa ? "Promo activada" : "Promo pausada").then(cargarDatos);
   });
@@ -1281,6 +1322,180 @@
   }
   function linkWa(tel, texto) { return "https://wa.me/" + telWa(tel) + "?text=" + encodeURIComponent(texto); }
 
+  /* ═════════════ mensajes de WhatsApp armados ═════════════ */
+  function primerNombre(c) { return String(c.nombre).trim().split(" ")[0]; }
+  function promoVigente(p) { var h = hoyISO(); return p.activa && (!p.desde || p.desde <= h) && (!p.hasta || p.hasta >= h); }
+  /** Productos que consume el cliente: lo que comen sus mascotas + lo que compró. */
+  function consumeProducto(c, productoId) {
+    if (!productoId) return false;
+    if ((c.mascotas || []).some(function (m) { return m.productoId === productoId; })) return true;
+    return (c.compras || []).some(function (x) { return x.items.some(function (it) { return it.productoId === productoId; }); });
+  }
+  function clientesDePromo(p) { return (D.clientes || []).filter(function (c) { return consumeProducto(c, p.productoId); }); }
+  function promosDeCliente(c) { return (D.promos || []).filter(function (p) { return p.productoId && promoVigente(p) && consumeProducto(c, p.productoId); }); }
+  function mascotaQueCome(c, productoId) { return (c.mascotas || []).filter(function (m) { return m.productoId === productoId; })[0]; }
+  function fechaCortaTxt(iso) { var p = iso.split("-"); return +p[2] + "/" + +p[1]; }
+  function mensajePromo(c, p) {
+    var prod = productoPorId(p.productoId);
+    var m = mascotaQueCome(c, p.productoId);
+    var que = prod ? prod.nombre : p.titulo;
+    return "¡Hola " + primerNombre(c) + "! Te escribo de Milo Raciones. " +
+      (p.descuento ? "Esta semana tenemos " + p.descuento + " % de descuento en " + que : "Tenemos una promo en " + que) +
+      (m ? ", la que come " + m.nombre : "") + (p.hasta ? " (hasta el " + fechaCortaTxt(p.hasta) + ")" : "") +
+      ". ¿Querés que te la reserve y te la llevo? El envío es gratis.";
+  }
+  function plantillasDe(c) {
+    var lista = [];
+    var k = consumo(c);
+    var tieneComida = (c.mascotas || []).some(function (m) { return m.productoId; }) || (c.compras || []).some(function (x) { return x.items.some(esComida); });
+    if (tieneComida) lista.push({ id: "toca", titulo: "Le toca la comida", ayuda: k.texto && k.estado ? k.texto : "Para ofrecerle la próxima bolsa", texto: mensajeAviso(c) });
+    promosDeCliente(c).forEach(function (p) { lista.push({ id: "promo:" + p.id, titulo: "Promo: " + p.titulo, ayuda: "Hay descuento en lo que consume", texto: mensajePromo(c, p) }); });
+    lista.push({ id: "camino", titulo: "Tu pedido va en camino", ayuda: "Cuando sale el reparto", texto: "¡Hola " + primerNombre(c) + "! Ya salió tu pedido de Milo Raciones, en un rato llega. ¡Gracias!" });
+    lista.push({ id: "gracias", titulo: "Gracias por la compra", ayuda: "Después de una venta", texto: "¡Gracias por tu compra, " + primerNombre(c) + "! Cualquier cosa que necesites para " + ((c.mascotas || [])[0] ? c.mascotas[0].nombre : "tu mascota") + ", escribinos. Milo Raciones." });
+    var fiado = (c.compras || []).filter(function (x) { return x.pago === "Fiado"; });
+    if (fiado.length) {
+      var debe = fiado.reduce(function (s, x) { return s + x.total; }, 0);
+      lista.push({ id: "fiado", titulo: "Recordar pago pendiente", ayuda: "Quedó " + pesos(debe) + " en fiado", texto: "¡Hola " + primerNombre(c) + "! ¿Cómo estás? Te escribo de Milo Raciones para recordarte que quedó pendiente " + pesos(debe) + " de tu compra del " + fechaCortaTxt(fiado[0].fecha) + ". Podés pagar en efectivo, transferencia o Mercado Pago. ¡Gracias!" });
+    }
+    lista.push({ id: "libre", titulo: "Escribir otro mensaje", ayuda: "En blanco", texto: "¡Hola " + primerNombre(c) + "! " });
+    return lista;
+  }
+  var mensajeCliente = null;
+  function abrirMensaje(c, elegido) {
+    mensajeCliente = c;
+    var lista = plantillasDe(c);
+    var inicial = lista.filter(function (x) { return x.id === elegido; })[0] || lista[0];
+    $("#tituloMensaje").textContent = "Mensaje a " + c.nombre;
+    $("#plantillas").innerHTML = lista.map(function (x) {
+      return '<button type="button" class="plantilla' + (x === inicial ? " on" : "") + '" data-plantilla="' + esc(x.id) + '">' + esc(x.titulo) + "<small>" + esc(x.ayuda) + "</small></button>";
+    }).join("");
+    $("#plantillas")._lista = lista;
+    $("#textoMensaje").value = inicial.texto;
+    var tel = telWa(c.telefono);
+    $("#sinTelefono").hidden = !!tel; $("#enviarMensaje").hidden = !tel;
+    actualizarEnlaceMensaje();
+    abrir("#hojaMensaje");
+  }
+  function actualizarEnlaceMensaje() { if (mensajeCliente) $("#enviarMensaje").href = linkWa(mensajeCliente.telefono, $("#textoMensaje").value); }
+  $("#plantillas").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-plantilla]"); if (!b) return;
+    if (b.dataset.plantilla === "gracias") { cerrar(b); abrirGracias(mensajeCliente, (mensajeCliente.compras || [])[0] || null); return; }
+    var x = $("#plantillas")._lista.filter(function (p) { return p.id === b.dataset.plantilla; })[0];
+    $$(".plantilla", $("#plantillas")).forEach(function (p) { p.classList.toggle("on", p === b); });
+    $("#textoMensaje").value = x.texto; actualizarEnlaceMensaje();
+  });
+  $("#textoMensaje").addEventListener("input", actualizarEnlaceMensaje);
+
+  /* ── avisar a los clientes de una promo ── */
+  function enviadosPromo(id) { try { return JSON.parse(localStorage.getItem("milo-promo-env-" + id)) || []; } catch (e) { return []; } }
+  function marcarEnviado(id, clienteId) { var l = enviadosPromo(id); if (l.indexOf(clienteId) < 0) l.push(clienteId); try { localStorage.setItem("milo-promo-env-" + id, JSON.stringify(l)); } catch (e) {} }
+  function abrirPromoClientes(p) {
+    var lista = clientesDePromo(p);
+    var prod = productoPorId(p.productoId);
+    var env = enviadosPromo(p.id);
+    var cont = $("#promoClientes");
+    cont.innerHTML = '<div class="hoja-cab"><h3>Avisar la promo</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>' +
+      '<p class="ayuda" style="font-size:15px"><b>' + esc(p.titulo) + "</b><br>Clientes que compran " + esc(prod ? prod.nombre : "ese producto") + " o cuyas mascotas lo comen. Tocá el botón de cada uno: se abre WhatsApp con el mensaje armado.</p>" +
+      (lista.length ? '<div class="lista">' + lista.map(function (c) {
+        var m = mascotaQueCome(c, p.productoId);
+        var tel = telWa(c.telefono);
+        return '<div class="fila-lista" data-cli="' + esc(c.id) + '"><span class="avatar">' + esc(iniciales(c.nombre)) + '</span><div class="info"><b>' + esc(c.nombre) + "</b><span>" + esc(m ? m.nombre + " lo come" : "Lo compró antes") +
+          (env.indexOf(c.id) >= 0 ? ' · <span class="enviado">✓ Enviado</span>' : "") + "</span></div>" +
+          (tel ? '<a class="btn btn-wa btn-chico" target="_blank" rel="noopener" data-enviar-promo href="' + esc(linkWa(c.telefono, mensajePromo(c, p))) + '">Enviar</a>' : '<span class="estado">Sin celular</span>') + "</div>";
+      }).join("") + "</div>" : '<p class="vacio-chico">Todavía no hay clientes que consuman este producto. Se arma solo con las mascotas de cada cliente (qué comen) y con sus compras.</p>');
+    $("[data-cerrar]", cont).addEventListener("click", function () { cerrar(cont); });
+    $$("[data-enviar-promo]", cont).forEach(function (a) {
+      a.addEventListener("click", function () {
+        var fila = a.closest("[data-cli]"); marcarEnviado(p.id, fila.dataset.cli);
+        if (!$(".enviado", fila)) $(".info span", fila).insertAdjacentHTML("beforeend", ' · <span class="enviado">✓ Enviado</span>');
+      });
+    });
+    abrir("#hojaPromoClientes");
+  }
+
+  /* ═════════════ gracias con foto ═════════════ */
+  var LOGO = new Image(); LOGO.src = "img/logo-blanco.svg";
+  function textoGracias(c, compra) {
+    var m = (c.mascotas || [])[0];
+    var comida = compra && compra.items && compra.items[0] ? compra.items[0].nombre : "";
+    return "¡Gracias por tu compra, " + primerNombre(c) + "! " +
+      (m ? "Que " + m.nombre + " lo disfrute" + (comida ? " (" + comida + ")" : "") + ". " : "") +
+      "Cualquier cosa que necesites, escribinos por acá. Envío gratis siempre. Milo Raciones & Accesorios.";
+  }
+  function envolver(ctx, texto, x, y, ancho, alto) {
+    var palabras = texto.split(" "), linea = "", lineas = [];
+    palabras.forEach(function (p) { var prueba = linea ? linea + " " + p : p; if (ctx.measureText(prueba).width > ancho && linea) { lineas.push(linea); linea = p; } else linea = prueba; });
+    if (linea) lineas.push(linea);
+    lineas.forEach(function (l, i) { ctx.fillText(l, x, y + i * alto); });
+    return lineas.length;
+  }
+  function huella(ctx, x, y, t, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.ellipse(x, y + t * .35, t * .42, t * .34, 0, 0, Math.PI * 2); ctx.fill();
+    [[-.48, -.12], [-.18, -.42], [.18, -.42], [.48, -.12]].forEach(function (d) { ctx.beginPath(); ctx.ellipse(x + d[0] * t, y + d[1] * t, t * .15, t * .19, 0, 0, Math.PI * 2); ctx.fill(); });
+  }
+  /** Dibuja la imagen de agradecimiento (1080 × 1080) y devuelve una promesa con el Blob PNG. */
+  function imagenGracias(c, compra) {
+    return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+      return new Promise(function (ok) { if (LOGO.complete) ok(); else { LOGO.onload = ok; LOGO.onerror = ok; } });
+    }).then(function () {
+      var W = 1080, cv = document.createElement("canvas"); cv.width = W; cv.height = W;
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = "#00B5B6"; ctx.fillRect(0, 0, W, W);
+      // círculo naranja de la marca y huellitas
+      ctx.fillStyle = "#F29348"; ctx.beginPath(); ctx.arc(W - 120, W - 60, 300, 0, Math.PI * 2); ctx.fill();
+      huella(ctx, 150, 170, 90, "rgba(255,255,255,.16)"); huella(ctx, 930, 300, 70, "rgba(255,255,255,.16)"); huella(ctx, 210, 860, 60, "rgba(255,255,255,.16)");
+      // logo
+      if (LOGO.naturalWidth) { var lw = 430, lh = lw * 739 / 1370; ctx.drawImage(LOGO, (W - lw) / 2, 120, lw, lh); }
+      ctx.textAlign = "center"; ctx.fillStyle = "#fff";
+      ctx.font = "800 104px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("¡Gracias,", W / 2, 520);
+      ctx.fillText(primerNombre(c) + "!", W / 2, 640);
+      var m = (c.mascotas || [])[0];
+      ctx.font = "600 46px 'Plus Jakarta Sans', system-ui, sans-serif";
+      var frase = m ? "Que " + m.nombre + " disfrute su comida." : "Gracias por elegirnos.";
+      envolver(ctx, frase, W / 2, 735, 820, 58);
+      // pastilla inferior
+      ctx.fillStyle = "#151818"; var pw = 760, ph = 96, px = (W - pw) / 2, py = 900;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 48); else ctx.rect(px, py, pw, ph); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "700 36px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("Envío gratis siempre · Milo Raciones", W / 2, py + 61);
+      return new Promise(function (ok) { cv.toBlob(function (b) { ok({ blob: b, url: cv.toDataURL("image/png") }); }, "image/png"); });
+    });
+  }
+  var graciasActual = null, graciasCli = null;
+  function abrirGracias(c, compra, despuesDeVenta) {
+    if (!c) return;
+    graciasCli = c;
+    $("#tituloGracias").textContent = despuesDeVenta ? "¿Le mandás las gracias a " + primerNombre(c) + "?" : "Las gracias a " + primerNombre(c);
+    $("#graciasTexto").value = textoGracias(c, compra);
+    var tel = telWa(c.telefono);
+    $("#graciasSoloTexto").hidden = !tel;
+    $("#graciasSoloTexto").href = tel ? linkWa(c.telefono, $("#graciasTexto").value) : "#";
+    $("#graciasImg").removeAttribute("src");
+    graciasActual = null;
+    abrir("#hojaGracias");
+    imagenGracias(c, compra).then(function (r) { graciasActual = r; $("#graciasImg").src = r.url; });
+    var puedeFoto = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([""], "x.png", { type: "image/png" })] }));
+    $("#graciasAyuda").innerHTML = puedeFoto ? "Se abre el menú para compartir: elegí <b>WhatsApp</b> y después a " + esc(primerNombre(c)) + "."
+      : "En este equipo no se puede compartir la foto directo: se descarga la imagen y se abre el chat para que la adjuntes.";
+  }
+  $("#graciasTexto").addEventListener("input", function () {
+    if (graciasCli && telWa(graciasCli.telefono)) $("#graciasSoloTexto").href = linkWa(graciasCli.telefono, this.value);
+  });
+  $("#graciasEnviar").addEventListener("click", function () {
+    if (!graciasActual) { aviso("Un segundo, se está armando la imagen…"); return; }
+    var texto = $("#graciasTexto").value;
+    var archivo = new File([graciasActual.blob], "gracias-milo.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      navigator.share({ files: [archivo], text: texto }).catch(function (e) { if (e && e.name !== "AbortError") aviso("No se pudo compartir: " + e.message, true); });
+    } else {
+      var a = document.createElement("a"); a.href = graciasActual.url; a.download = "gracias-milo.png"; document.body.appendChild(a); a.click(); a.remove();
+      if (graciasCli && telWa(graciasCli.telefono)) window.open(linkWa(graciasCli.telefono, texto), "_blank");
+      aviso("Se descargó la imagen: adjuntala en el chat que se abrió.");
+    }
+  });
+
   /* ═════════════ inicio ═════════════ */
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   function pintarInicio() {
@@ -1302,7 +1517,7 @@
       .sort(function (a, b) { return a.k.dias - b.k.dias; });
     $("#listaAvisar").innerHTML = avisar.length ? avisar.map(function (x) {
       return '<div class="fila-lista"><span class="avatar">' + esc(iniciales(x.c.nombre)) + '</span><div class="info"><b>' + esc(x.c.nombre) + '</b><span><span class="estado ' + x.k.estado + '">' + x.k.texto + "</span> · compró " + haceTxt(x.k.haceDias) + "</span></div>" +
-        (x.c.telefono ? '<a class="redondo on" target="_blank" rel="noopener" href="' + esc(linkWa(x.c.telefono, mensajeAviso(x.c))) + '" aria-label="Avisar por WhatsApp a ' + esc(x.c.nombre) + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg></a>' : "") +
+        (x.c.telefono ? '<button type="button" class="redondo on" data-msj-cliente="' + esc(x.c.id) + '" aria-label="Mandarle WhatsApp a ' + esc(x.c.nombre) + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg></button>' : "") +
         '<button class="redondo" data-ficha="' + esc(x.c.id) + '" aria-label="Ver ficha">›</button></div>';
     }).join("") : '<p class="vacio-chico">Nadie por ahora. A medida que cargues ventas con cliente, acá aparecen los que se están quedando sin comida.</p>';
 
@@ -1323,6 +1538,7 @@
       : '<p class="vacio-chico">Todo bien de stock (o todavía no estás contando el stock).</p>';
   }
   document.addEventListener("click", function (e) { if (e.target.closest("[data-pedir-falta]")) pedirLoQueFalta(); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-msj-cliente]"); if (b) abrirMensaje(clientePorId(b.dataset.msjCliente), "toca"); });
   $("#listaRecordatorios").addEventListener("change", function (e) {
     var cb = e.target.closest("[data-rec]"); if (!cb) return;
     var p = cb.dataset.rec.split("|");
@@ -1383,8 +1599,10 @@
       '<div class="caja">' + m.items.map(function (it) { return '<div class="linea"><span>' + it.cant + " × " + esc(it.nombre) + " " + esc(it.etiqueta) + "</span><b>" + (it.precio ? pesos(it.precio * it.cant) : "—") + "</b></div>"; }).join("") +
       '<div class="linea" style="font-size:17px"><span>Total</span><b>' + (m.total ? pesos(m.total) : "—") + "</b></div></div>" +
       '<p class="ayuda">Si lo borrás, el stock vuelve a como estaba' + (m.clienteId ? " y sale de la ficha del cliente" : "") + ".</p>" +
+      (m.tipo === "venta" && m.clienteId && clientePorId(m.clienteId) ? '<button class="btn btn-wa btn-ancho" type="button" id="btnGraciasMov">Mandarle las gracias</button>' : "") +
       '<button class="btn btn-rojo btn-ancho" type="button" id="btnBorrarMov">Borrar este movimiento</button>';
     $("[data-cerrar]", $("#detalleMov")).addEventListener("click", function () { cerrar($("#detalleMov")); });
+    if ($("#btnGraciasMov")) $("#btnGraciasMov").addEventListener("click", function () { cerrar($("#detalleMov")); abrirGracias(clientePorId(m.clienteId), m); });
     $("#btnBorrarMov").addEventListener("click", function () {
       if (!confirm("¿Borrar esta " + (m.tipo === "venta" ? "venta" : "compra") + "?")) return;
       conCarga(api("borrarMovimiento", [m.id, m.fecha.slice(0, 7)]), "Borrado").then(function (d) { movsCache = {}; cerrar($("#detalleMov")); cargarDatos(d); });
@@ -1463,6 +1681,10 @@
       cargando(false); movsCache = {};
       cerrar(f); cargarDatos(d);
       aviso(movTipo === "venta" ? "Venta guardada ✓" : "Compra guardada ✓ (stock actualizado)");
+      if (movTipo === "venta" && d.movimiento && d.movimiento.clienteId) {
+        var cli = clientePorId(d.movimiento.clienteId);
+        if (cli) setTimeout(function () { abrirGracias(cli, d.movimiento, true); }, 250);
+      }
     }).catch(function (er) { cargando(false); aviso(er.message, true); });
   });
 
@@ -1474,6 +1696,7 @@
     var lista = (D.clientes || []).map(function (c) { return { c: c, k: consumo(c) }; }).filter(function (x) {
       if (filtroCli === "avisar" && !(x.k.dias != null && x.k.dias <= 3)) return false;
       if (filtroCli === "sin" && (x.c.compras || []).length) return false;
+      if (filtroCli === "promo" && !promosDeCliente(x.c).length) return false;
       if (!t) return true;
       return slug(x.c.nombre + " " + (x.c.barrio || "") + " " + (x.c.mascotas || []).map(function (m) { return m.nombre; }).join(" ")).indexOf(t) >= 0;
     });
@@ -1504,11 +1727,14 @@
     var ico = function (d) { return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg>"; };
     var tel = telWa(c.telefono);
     var html = '<div class="hoja-cab"><div class="ficha-cab"><span class="avatar">' + esc(iniciales(c.nombre)) + "</span><div><h3>" + esc(c.nombre) + '</h3><p class="ayuda">' + esc([c.barrio, c.direccion].filter(Boolean).join(" · ")) + '</p></div></div><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>' +
-      '<div class="ficha-acc">' +
-        (tel ? '<a class="btn btn-verde btn-chico" target="_blank" rel="noopener" href="https://wa.me/' + tel + '">' + ico('<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/>') + "WhatsApp</a>" : '<span></span>') +
-        (tel ? '<a class="btn btn-gris btn-chico" href="tel:+' + tel + '">' + ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>') + "Llamar</a>" : '<span></span>') +
-        '<button type="button" class="btn btn-gris btn-chico" id="fichaEditar">Editar</button>' +
+      '<div class="fila-campos">' +
+        '<button type="button" class="btn btn-wa" id="fichaMensaje">' + ico('<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/>') + "Mensaje</button>" +
+        '<button type="button" class="btn btn-gris" id="fichaEditar">Editar</button>' +
       "</div>" +
+      promosDeCliente(c).map(function (pr) {
+        return '<div class="caja caja-promo"><h4>Hay promo en su comida</h4><p>' + esc(pr.titulo) + "</p>" +
+          '<button type="button" class="btn btn-wa btn-chico" data-msj-promo="' + esc(pr.id) + '">Avisarle por WhatsApp</button></div>';
+      }).join("") +
       '<button type="button" class="btn btn-negro btn-ancho" id="fichaVenta">+ Nueva venta a ' + esc(c.nombre.split(" ")[0]) + "</button>" +
       '<div class="caja"><h4>Consumo</h4>' +
         '<div class="linea"><span>Última compra</span><b>' + (k.ultima ? fechaLinda(k.ultima) + " (" + haceTxt(k.haceDias) + ")" : "—") + "</b></div>" +
@@ -1516,7 +1742,7 @@
         (k.proxima ? '<div class="linea"><span>Próxima compra</span><b>' + fechaLinda(k.proxima) + ' <span class="estado ' + k.estado + '">' + k.texto + "</span></b></div>" : "") +
         (compras.length ? '<div class="linea"><span>Compró en total</span><b>' + compras.length + (compras.length === 1 ? " vez" : " veces") + " · " + pesos(gastado) + "</b></div>" : "") +
         (pagoFav ? '<div class="linea"><span>Suele pagar con</span><b>' + esc(pagoFav) + "</b></div>" : "") +
-        (k.estado === "pronto" || k.estado === "tarde" ? (tel ? '<a class="btn btn-verde btn-ancho" target="_blank" rel="noopener" href="' + esc(linkWa(c.telefono, mensajeAviso(c))) + '">Avisarle que le toca</a>' : '<p class="ayuda">Cargale el celular para poder avisarle.</p>') : "") +
+        (k.estado === "pronto" || k.estado === "tarde" ? '<button type="button" class="btn btn-wa btn-ancho" data-msj-toca>Avisarle que le toca</button>' : "") +
       "</div>" +
       '<div class="caja"><h4>Mascotas</h4>' + ((c.mascotas || []).length ? c.mascotas.map(function (m) {
         var p = m.productoId ? productoPorId(m.productoId) : null;
@@ -1542,6 +1768,9 @@
     $("[data-cerrar]", fc).addEventListener("click", function () { cerrar(fc); });
     $("#fichaEditar").addEventListener("click", function () { cerrar(fc); abrirEditorCliente(c); });
     $("#fichaVenta").addEventListener("click", function () { cerrar(fc); abrirMov("venta", c); });
+    $("#fichaMensaje").addEventListener("click", function () { abrirMensaje(c); });
+    $$("[data-msj-toca]", fc).forEach(function (b) { b.addEventListener("click", function () { abrirMensaje(c, "toca"); }); });
+    $$("[data-msj-promo]", fc).forEach(function (b) { b.addEventListener("click", function () { abrirMensaje(c, "promo:" + b.dataset.msjPromo); }); });
     $("#recAgregar").addEventListener("click", function () {
       var texto = $("#recTexto").value.trim(); if (!texto) { aviso("Escribí el recordatorio.", true); return; }
       var copia = JSON.parse(JSON.stringify(c)); copia.recordatorios = copia.recordatorios || [];
