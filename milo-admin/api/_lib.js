@@ -110,7 +110,10 @@ async function chequearPin(pin) {
 
 async function verificarPin(pin) {
   try { await chequearPin(pin); }
-  catch (e) { if (/Demasiados/.test(e.message)) throw e; throw new Error("Sesión vencida: volvé a ingresar el PIN."); }
+  catch (e) {
+    if (e.sinBase || /Demasiados|Base de datos/.test(e.message)) throw e;   // no ocultar problemas de la base
+    throw new Error("Sesión vencida: volvé a ingresar el PIN.");
+  }
 }
 
 async function cambiarPin(actual, nuevo) {
@@ -290,7 +293,15 @@ function responder(res, estado, datos, extra) {
   res.end(JSON.stringify(datos));
 }
 async function leerCuerpo(req) {
-  if (req.body !== undefined && req.body !== null) return typeof req.body === "string" ? req.body : (Buffer.isBuffer(req.body) ? req.body.toString("utf8") : JSON.stringify(req.body));
+  const b = req.body;
+  if (b !== undefined && b !== null) {
+    if (typeof b === "string") return b;
+    if (Buffer.isBuffer(b)) return b.toString("utf8");
+    // si llegó como formulario, Vercel lo convierte en {"<json>": ""}
+    const claves = Object.keys(b);
+    if (claves.length === 1 && b[claves[0]] === "" && claves[0].trim().startsWith("{")) return claves[0];
+    return JSON.stringify(b);
+  }
   return new Promise((ok, mal) => { let s = ""; req.on("data", (c) => { s += c; if (s.length > 3e6) { mal(new Error("Pedido muy grande")); req.destroy(); } }); req.on("end", () => ok(s)); req.on("error", mal); });
 }
 
