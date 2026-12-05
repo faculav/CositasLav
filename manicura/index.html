@@ -3,411 +3,421 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nails Studio · Reservá tu turno</title>
-<meta name="description" content="Manicura personalizada. Semipermanente, kapping, soft gel y pies. Reservá tu turno online.">
+<title>ABARU · Reservá tu turno</title>
+<meta name="description" content="Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar. Reservá tu turno online.">
 <link rel="icon" href="img/isotipo-a.png">
-<meta name="theme-color" content="#08070a">
+<meta name="theme-color" content="#f6eef8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* =========================================================
-     COLORES DE LA MARCA: cambiá solo estas variables
-     ========================================================= */
-  :root{
-    /* Colores sacados del logo de ABARU */
-    --azul:#4a8fca;
-    --lavanda:#b5abff;
-    --rosa:#e3b5dc;
-    --durazno:#ffbead;
-    --degrade:linear-gradient(100deg,var(--azul),var(--lavanda) 55%,var(--durazno));
-    --primario:#b5abff;      /* acento (textos destacados, bordes activos) */
-    --primario-osc:#9d90f5;
-    --suave:#1a1722;         /* fondos suaves */
-    --card:#121017;          /* tarjetas */
-    --fondo:#08070a;         /* fondo general (negro del logo) */
-    --texto:#f3eefa;
-    --texto-2:#a39cb3;
-    --borde:#2a2533;
-    --wa:#25d366;
-    --radio:18px;
-    --sombra:0 14px 40px rgba(0,0,0,.45);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Jost,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.2}
-  a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;border:0;font:600 15px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
-  .btn-p{background:var(--degrade);color:#120f18}
-  .btn-p:hover{filter:brightness(1.08);box-shadow:0 6px 24px rgba(181,171,255,.35)}
-  .btn-s{background:var(--card);color:var(--texto);border:1px solid var(--borde)}
-  .btn-s:hover{border-color:var(--primario);color:var(--primario)}
-  .btn-wa{background:var(--wa);color:#fff}
-  .btn-wa:hover{filter:brightness(.95)}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  svg.i{width:18px;height:18px;flex:none}
+/* VOICE: suave, femenino, de estudio boutique; mucho aire y detalle fino.
+   IDEA: una app de reservas de nail studio: tarjetas de vidrio esmerilado flotando sobre un cielo de atardecer pastel.
+   PICTURE: tarjeta alta con uñas almendra dibujadas en los esmaltes del logo + tarjeta de "próximo turno libre" encima.
+   COLOUR and TYPE: degradé del logo (azul #4a8fca, lavanda #b5abff, rosa #e3b5dc, durazno #ffbead) sobre blanco lila; Italiana + Jost.
+   LAYOUT: píldoras, radios de 32–40px, grillas de tarjetas tipo "inspo", todo apila en una columna en celular. */
+:root{
+  color-scheme:light;
+  --azul:#4a8fca; --lav:#b5abff; --rosa:#e3b5dc; --dur:#ffbead;
+  --degrade:linear-gradient(110deg,#6f9fd8,#b5abff 50%,#f3b8c4 80%,#ffbead);
+  --bg:#f7f0f8; --ink:#2a2135; --muted:#7a6d8a; --linea:rgba(120,90,150,.14);
+  --vidrio:rgba(255,255,255,.58); --vidrio-2:rgba(255,255,255,.78); --borde-v:rgba(255,255,255,.85);
+  --wa:#25d366; --sombra:0 20px 50px rgba(110,80,150,.16);
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:16px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60vmax 45vmax at 85% -5%,rgba(255,190,173,.55),transparent 60%),
+  radial-gradient(55vmax 45vmax at -10% 25%,rgba(181,171,255,.45),transparent 60%),
+  radial-gradient(50vmax 40vmax at 70% 75%,rgba(227,181,220,.45),transparent 60%),
+  radial-gradient(50vmax 40vmax at 5% 100%,rgba(111,159,216,.30),transparent 60%),var(--bg)}
+h1,h2,h3,.disp{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.vidrio{background:var(--vidrio);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid var(--borde-v);box-shadow:var(--sombra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:500 15px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s;white-space:nowrap}
+.btn:focus-visible,.op:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.btn-p{background:var(--degrade);color:#fff;text-shadow:0 1px 6px rgba(80,50,120,.35);box-shadow:0 10px 26px rgba(150,120,220,.35)}
+.btn-p:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn-n{background:var(--ink);color:#fff}
+.btn-v{background:var(--vidrio-2);color:var(--ink);border:1px solid var(--borde-v)}
+.btn-v:hover{background:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn[aria-disabled=true],.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+svg.i{width:18px;height:18px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#fff;font-size:13px;color:var(--ink);white-space:nowrap}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:20;background:rgba(8,7,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600}
-  .logo{width:40px;height:40px;display:grid;place-items:center;font-size:15px;flex:none}
-  .logo img{width:100%;height:100%;object-fit:contain}
-  .marca span:last-child{letter-spacing:.18em;font-size:22px}
-  nav a{text-decoration:none;color:var(--texto-2);font-size:14px;margin-left:22px}
-  nav a:hover{color:var(--primario)}
-  @media(max-width:700px){nav a:not(.btn){display:none}}
-  nav .btn{padding:9px 16px;font-size:14px;margin-left:16px}
+/* Header */
+header{position:sticky;top:12px;z-index:20;margin-top:12px}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{height:34px;width:auto}
+.marca span{font-family:Italiana,serif;font-size:24px;letter-spacing:.2em}
+nav{display:flex;align-items:center;gap:4px}
+nav a.l{text-decoration:none;font-size:15px;color:var(--muted);padding:10px 14px;border-radius:999px}
+nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+@media(max-width:760px){nav a.l{display:none}.marca span{display:none}}
 
-  /* Hero */
-  .hero{padding:56px 0 40px;text-align:center}
-  .hero{position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(closest-side,rgba(181,171,255,.16),transparent),radial-gradient(closest-side at 70% 60%,rgba(255,190,173,.10),transparent);pointer-events:none}
-  .hero .wrap{position:relative}
-  .hero h1 img{width:min(560px,92%);height:auto;display:block;margin:0 auto}
-  .hero p.tag{color:var(--texto-2);max-width:520px;margin:12px auto 0;font-size:17px}
-  .rating{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--borde);font-size:14px;text-decoration:none}
-  .rating b{color:var(--durazno);letter-spacing:1px}
-  .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-  .info-chips{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:28px;color:var(--texto-2);font-size:14px}
-  .info-chips span{display:inline-flex;align-items:center;gap:6px}
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px);position:relative}
+.hero .logo{width:min(440px,100%);height:auto;display:block;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,5.4vw,60px)}
+.hero p.sub{color:var(--muted);font-size:18px;max-width:30em;margin-top:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips .pill{background:rgba(255,255,255,.65);border:1px solid var(--borde-v);color:var(--muted);text-decoration:none}
+.eco{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);font-family:Italiana,serif;font-size:clamp(80px,17vw,230px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.95);pointer-events:none;z-index:-1;letter-spacing:.02em}
+.escena{position:relative;max-width:440px;width:100%;justify-self:center}
+.tel{border-radius:40px;aspect-ratio:4/5;overflow:hidden;position:relative;background:linear-gradient(165deg,#f6c6cf 0%,#d7c4f5 45%,#a9c3ee 100%);box-shadow:0 30px 70px rgba(110,80,150,.28)}
+.tel::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 70% 12%,rgba(255,255,255,.6),transparent 70%)}
+.tel svg{position:absolute;inset:auto 0 0 0;width:100%;height:88%}
+.tel .marca-tel{position:absolute;top:22px;left:0;right:0;text-align:center;z-index:2;color:#fff;font-family:Italiana,serif;font-size:30px;letter-spacing:.06em;text-shadow:0 2px 18px rgba(90,60,140,.35)}
+.prox{position:absolute;left:-28px;right:28px;bottom:-34px;border-radius:30px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;z-index:3}
+.prox .mini{width:74px;height:74px;border-radius:22px;background:linear-gradient(160deg,#f3c3cf,#c9bdf6);display:grid;place-items:center}
+.prox .mini img{height:56px}
+.prox small{color:var(--muted);font-size:13px}
+.prox b{display:block;font-weight:600;font-size:17px;white-space:nowrap}
+.prox .fila{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.prox .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.escena{margin-bottom:40px;max-width:380px}.prox{left:-8px;right:-8px}.hero .logo{width:min(330px,90%)}}
 
-  section{padding:56px 0}
-  .sec-tit{text-align:center;margin-bottom:32px}
-  .sec-tit h2{font-size:clamp(28px,4vw,36px)}
-  .sec-tit p{color:var(--texto-2);margin-top:6px}
+section{padding:clamp(48px,7vw,96px) 0}
+.tit{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.tit h2{font-size:clamp(36px,4.6vw,52px)}
+.tit p{color:var(--muted);margin-top:6px;max-width:34em}
 
-  /* Servicios */
-  .grid-serv{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-  .serv{background:var(--card);border:1px solid var(--borde);border-radius:var(--radio);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
-  .serv:hover{box-shadow:var(--sombra);transform:translateY(-2px)}
-  .serv h3{font-size:20px}
-  .serv .desc{color:var(--texto-2);font-size:14px;flex:1}
-  .serv .meta{display:flex;justify-content:space-between;align-items:end;gap:10px}
-  .serv .precio{font-size:24px;font-weight:600;background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
-  .serv .dur,.serv .sena{font-size:13px;color:var(--texto-2)}
-  .serv .btn{padding:10px 16px;font-size:14px}
-  .nota{text-align:center;color:var(--texto-2);font-size:14px;margin-top:20px}
+/* Servicios */
+.servs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.serv{border-radius:32px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;transition:transform .25s}
+.serv:hover{transform:translateY(-3px)}
+.serv .sw{height:110px;border-radius:24px;overflow:hidden}
+.serv .sw svg{width:100%;height:100%;display:block}
+.serv h3{font-size:24px}
+.serv .d{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.serv .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.serv .pr{font-weight:600;font-size:19px;white-space:nowrap}
+.serv .dur{font-size:13px;color:var(--muted);white-space:nowrap}
+.serv .btn{min-height:40px;padding:0 16px;font-size:14px}
+.nota{color:var(--muted);font-size:14px;margin-top:18px}
 
-  /* Galería */
-  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .galeria div{aspect-ratio:1;border-radius:14px;background:var(--suave) center/cover;display:grid;place-items:center;color:var(--texto-2);font-size:13px;border:1px solid var(--borde)}
-  .galeria div img{height:34%;opacity:.35}
+/* Inspo */
+.inspo{border-radius:40px;padding:clamp(18px,3vw,32px)}
+.inspo .cab{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.inspo h2{font-size:clamp(36px,4.6vw,52px)}
+.inspo .cab p{color:var(--muted)}
+.ico-r{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--vidrio-2);border:1px solid var(--borde-v);text-decoration:none}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:18px 0 20px;scrollbar-width:none}
+.filtros button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--borde-v);background:rgba(255,255,255,.55);font:400 14px Jost,sans-serif;color:var(--ink);cursor:pointer}
+.filtros button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}
+.tile{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#eee center/cover}
+.tile svg{width:100%;height:100%;display:block}
+.tile .cor{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 4px rgba(0,0,0,.25))}
+.tile .cor svg{width:22px;height:22px}
+.tile .cor.on svg path{fill:#fff}
+.tile .et{position:absolute;left:10px;bottom:10px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px)}
+.perfil{background:linear-gradient(160deg,#f2b9c9,#c8b5f3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:12px}
+.perfil .av{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+.perfil .av img{height:54px}
+.perfil b{font-weight:500;font-size:16px}
+.perfil a{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;padding:6px 16px;border-radius:999px}
 
-  /* Agenda */
-  #agenda{background:var(--suave)}
-  .agenda{background:var(--card);border:1px solid var(--borde);border-radius:24px;box-shadow:var(--sombra);max-width:760px;margin:0 auto;overflow:hidden}
-  .pasos{display:flex;border-bottom:1px solid var(--borde)}
-  .pasos div{flex:1;padding:14px 6px;text-align:center;font-size:13px;color:var(--texto-2);border-bottom:3px solid transparent}
-  .pasos div.act{color:var(--primario);border-color:var(--primario);font-weight:600}
-  .pasos div.ok{color:var(--texto)}
-  .paso{display:none;padding:26px}
-  .paso.act{display:block}
-  .paso h3{font-size:22px;margin-bottom:16px}
-  .opciones{display:grid;gap:10px}
-  .op{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--borde);border-radius:14px;cursor:pointer;transition:.15s}
-  .op:hover{border-color:var(--primario)}
-  .op.sel{border-color:var(--primario);background:var(--suave)}
-  .op .check{width:22px;height:22px;border-radius:50%;border:2px solid var(--borde);flex:none;display:grid;place-items:center}
-  .op.sel .check{background:var(--degrade);border-color:transparent}
-  .op.sel .check::after{content:"";width:6px;height:10px;border:solid #120f18;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-  .op .t{flex:1}
-  .op .t b{display:block;font-weight:600}
-  .op .t small{color:var(--texto-2)}
-  .op .pr{font-weight:600}
-  .resumen-mini{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--borde);flex-wrap:wrap}
-  .resumen-mini span{color:var(--texto-2);font-size:14px}
-  .resumen-mini b{color:var(--texto)}
-  .acciones{display:flex;gap:10px;margin-left:auto}
+/* Agenda */
+.agenda-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:start}
+@media(max-width:900px){.agenda-g{grid-template-columns:minmax(0,1fr)}}
+.app{border-radius:40px;overflow:hidden}
+.pasos{display:flex;gap:6px;padding:16px 16px 0}
+.pasos div{flex:1;height:5px;border-radius:9px;background:rgba(120,90,150,.15)}
+.pasos div.on{background:var(--degrade)}
+.paso{display:none;padding:22px clamp(16px,3vw,28px) 26px}
+.paso.on{display:block}
+.paso h3{font-size:32px;margin-bottom:4px}
+.paso .ayuda{color:var(--muted);font-size:14px;margin-bottom:18px}
+.ops{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:24px;background:rgba(255,255,255,.6);border:1.5px solid transparent;cursor:pointer;transition:.15s}
+.op:hover{background:#fff}
+.op.sel{border-color:var(--lav);background:#fff}
+.op .sw{width:52px;height:52px;border-radius:16px;overflow:hidden;flex:none}
+.op .sw svg{width:100%;height:100%;display:block}
+.op .t{flex:1}
+.op .t b{display:block;font-weight:500}
+.op .t small{color:var(--muted)}
+.op .pr{font-weight:600;white-space:nowrap}
+.op .ck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(120,90,150,.3);flex:none;display:grid;place-items:center}
+.op.sel .ck{background:var(--degrade);border:0}
+.op.sel .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pie-paso{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.pie-paso span{color:var(--muted);font-size:14px}
+.pie-paso b{color:var(--ink);font-weight:600}
+.acc{display:flex;gap:8px;margin-left:auto}
+.cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-c b{font-size:18px;font-weight:500;text-transform:capitalize}
+.cal-c button{width:44px;height:44px;border-radius:50%;border:1px solid var(--borde-v);background:rgba(255,255,255,.7);cursor:pointer;font-size:20px;color:var(--ink)}
+.cal-c button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal .dn{font-size:12px;color:var(--muted);padding:4px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:16px;background:rgba(255,255,255,.75);font:500 15px Jost,sans-serif;cursor:pointer;color:var(--ink)}
+.cal button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--lav)}
+.cal button:disabled{background:transparent;color:#bfb3c9;cursor:default}
+.cal button.sel{background:var(--ink);color:#fff}
+.cal button.hoy:not(.sel){box-shadow:inset 0 0 0 1.5px var(--rosa)}
+.horas-t{margin:22px 0 10px;font-weight:500}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.horas button{min-height:46px;border-radius:999px;border:1px solid var(--borde-v);background:rgba(255,255,255,.75);font:500 15px Jost,sans-serif;cursor:pointer;color:var(--ink)}
+.horas button.sel{background:var(--degrade);color:#fff;border-color:transparent}
+.vacio{color:var(--muted);font-size:14px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.form input,.form textarea{min-height:50px;padding:12px 18px;border-radius:20px;border:1px solid var(--borde-v);background:rgba(255,255,255,.85);font:16px Jost,sans-serif;color:var(--ink)}
+.form textarea{min-height:84px;resize:vertical}
+/* Tarjeta resumen estilo app */
+.ticket{border-radius:32px;overflow:hidden;background:rgba(255,255,255,.7);border:1px solid var(--borde-v)}
+.ticket .top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;background:linear-gradient(150deg,#f4c3d0,#cdbdf6)}
+.ticket .top .sw{height:96px;border-radius:24px;overflow:hidden}
+.ticket .top .sw svg{width:100%;height:100%;display:block}
+.ticket .top b{display:block;font-weight:500;margin-top:8px}
+.ticket .top small{color:rgba(42,33,53,.7)}
+.ticket .bot{display:grid;grid-template-columns:1fr 1fr;padding:14px 18px}
+.ticket .bot>div+div{border-left:1px solid var(--linea);padding-left:16px}
+.ticket .bot small{color:var(--muted);font-size:13px}
+.ticket .bot b{display:block;font-weight:600;font-size:17px;white-space:nowrap}
+.aviso{font-size:13px;color:var(--muted);text-align:center}
+.listo{text-align:center;padding:16px 0}
+.listo img{height:110px;margin-bottom:8px}
+.listo p{color:var(--muted);max-width:26em;margin:8px auto 20px}
+.lado{border-radius:40px;padding:26px;display:grid;gap:14px}
+.lado h3{font-size:30px}
+.lado p{color:var(--muted);font-size:15px}
+.hor{display:grid;gap:2px;font-size:15px}
+.hor div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--linea)}
+.hor div:last-child{border:0}
+.hor .c{color:var(--muted)}
+.hor span:last-child{text-align:right}
 
-  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .cal-head b{font-size:17px;text-transform:capitalize}
-  .cal-head button{width:38px;height:38px;border-radius:50%;border:1px solid var(--borde);background:var(--card);color:var(--texto);cursor:pointer;font-size:18px}
-  .cal-head button:disabled{opacity:.3;cursor:default}
-  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
-  .cal .dn{font-size:12px;color:var(--texto-2);padding:4px 0;font-weight:600}
-  .cal button{aspect-ratio:1;border:0;border-radius:12px;background:var(--suave);font:500 15px Jost,sans-serif;cursor:pointer;color:var(--texto)}
-  .cal button:hover:not(:disabled){outline:2px solid var(--primario)}
-  .cal button:disabled{background:transparent;color:#4a4456;cursor:default;text-decoration:line-through}
-  .cal button.sel{background:var(--degrade);color:#120f18;font-weight:600}
-  .cal button.hoy{font-weight:700}
-  .horas-tit{margin:22px 0 10px;font-weight:600}
-  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-  .horas button{padding:11px 0;border-radius:10px;border:1.5px solid var(--borde);background:var(--card);color:var(--texto);font:500 14px Jost,sans-serif;cursor:pointer}
-  .horas button:hover{border-color:var(--primario)}
-  .horas button.sel{background:var(--degrade);border-color:transparent;color:#120f18;font-weight:600}
-  .vacio{color:var(--texto-2);font-size:14px}
+/* Ubicación */
+.ubic{border-radius:40px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.ubic{grid-template-columns:minmax(0,1fr)}}
+.ubic h2{font-size:clamp(36px,4.6vw,52px)}
+.ubic p{color:var(--muted);margin:10px 0 20px}
+.ubic .ctas{margin-top:0}
+.mapa{border-radius:32px;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(160deg,#efe4f7,#f8e2e3)}
+.mapa svg{width:100%;height:100%;display:block}
 
-  .form{display:grid;gap:14px}
-  .form label{display:grid;gap:6px;font-size:14px;font-weight:500}
-  .form input,.form textarea{padding:13px 14px;border:1.5px solid var(--borde);border-radius:12px;font:15px Jost,sans-serif;background:var(--card);color:var(--texto)}
-  .form input:focus,.form textarea:focus{outline:none;border-color:var(--primario)}
-  .form textarea{min-height:80px;resize:vertical}
-  .resumen{background:var(--suave);border-radius:14px;padding:16px 18px;font-size:14px;display:grid;gap:6px}
-  .resumen div{display:flex;justify-content:space-between;gap:12px}
-  .resumen .tot{border-top:1px dashed var(--borde);padding-top:8px;margin-top:4px;font-weight:600;font-size:15px}
-  .aviso{font-size:13px;color:var(--texto-2)}
-
-  .listo{text-align:center;padding:20px 0}
-  .listo .ico{width:90px;height:90px;margin:0 auto 10px}
-  .listo .ico img{height:100%}
-  .sec-tit h2::before{content:"";display:block;width:26px;height:26px;margin:0 auto 6px;background:url(img/destello.png) center/contain no-repeat}
-  .sec-tit h2{font-size:clamp(32px,4.5vw,42px)!important;font-weight:600}
-  .listo p{color:var(--texto-2);max-width:420px;margin:8px auto 20px}
-
-  /* Reseñas */
-  .resenas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-  .resena{background:var(--card);border:1px solid var(--borde);border-radius:var(--radio);padding:20px}
-  .resena .est{color:var(--durazno);letter-spacing:2px}
-  .resena p{margin:8px 0 12px;font-size:15px}
-  .resena small{color:var(--texto-2)}
-
-  /* Ubicación */
-  .ubic{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:stretch}
-  @media(max-width:760px){.ubic{grid-template-columns:1fr}}
-  .ubic .card{background:var(--card);border:1px solid var(--borde);border-radius:var(--radio);padding:24px;display:grid;gap:16px;align-content:start}
-  .ubic .card h3{font-size:18px;font-family:Jost,sans-serif}
-  .horario{font-size:14px;display:grid;gap:4px}
-  .horario div{display:flex;justify-content:space-between}
-  .horario .cerrado{color:var(--texto-2)}
-  .ubic iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var(--radio);filter:invert(.9) hue-rotate(200deg) saturate(.6)}
-
-  footer{padding:30px 0 90px;text-align:center;color:var(--texto-2);font-size:13px;border-top:1px solid var(--borde)}
-  footer .redes{display:flex;gap:12px;justify-content:center;margin-bottom:12px}
-  footer .redes a{width:42px;height:42px;border-radius:50%;border:1px solid var(--borde);display:grid;place-items:center;background:var(--card)}
-  footer .redes a:hover{color:var(--primario);border-color:var(--primario)}
-
-  .wa-flot{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30;transition:.2s}
-  .wa-flot:hover{transform:scale(1.07)}
-  .wa-flot svg{width:30px;height:30px}
+footer{padding:36px 0 110px;text-align:center;color:var(--muted);font-size:14px}
+footer img{height:70px;margin-bottom:10px;opacity:.9}
+.wa-f{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.2);z-index:30}
+.wa-f svg{width:30px;height:30px}
+@media(prefers-reduced-motion:no-preference){.tel{animation:flota 7s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-8px)}}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a href="#" class="marca"><span class="logo" data-logo></span><span data-nombre></span></a>
-    <nav>
-      <a href="#servicios">Servicios</a>
-      <a href="#trabajos">Trabajos</a>
-      <a href="#ubicacion">Ubicación</a>
-      <a href="#agenda" class="btn btn-p">Reservar</a>
-    </nav>
-  </div>
-</header>
+<div class="wrap">
+  <header>
+    <div class="barra vidrio">
+      <a href="#" class="marca"><img src="img/isotipo-a.png" alt=""><span>ABARU</span></a>
+      <nav>
+        <a class="l" href="#servicios">Servicios</a>
+        <a class="l" href="#inspo">Trabajos</a>
+        <a class="l" href="#ubicacion">Ubicación</a>
+        <a class="btn btn-n" href="#agenda">Reservar turno</a>
+      </nav>
+    </div>
+  </header>
 
-<main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <h1><img src="img/logo-abaru.png" alt="ABARU · soft beauty care &amp; design" width="1075" height="550"></h1>
-      <p class="tag" data-slogan></p>
-      <a href="#resenas" class="rating" id="rating"></a>
+  <section class="hero" style="padding-top:clamp(28px,5vw,64px)">
+    <div>
+      <img class="logo" src="img/logo-abaru.png" alt="ABARU · soft beauty care &amp; design" width="993" height="479">
+      <h1>Uñas pensadas para vos, en Lomas de Solymar</h1>
+      <p class="sub">Acrílicas, soft gel, kapping, semipermanente y manicuría rusa. Elegí tu servicio y reservá tu turno en un minuto.</p>
       <div class="ctas">
-        <a href="#agenda" class="btn btn-p">
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          Reservar un turno</a>
-        <a href="#servicios" class="btn btn-s">Ver servicios</a>
-        <a href="#" class="btn btn-wa" data-wa>
-          <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+        <a href="#agenda" class="btn btn-p">Reservar turno</a>
+        <a href="#" class="btn btn-v" data-wa>
+          <svg class="i" viewBox="0 0 24 24" fill="#25d366"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
           WhatsApp</a>
       </div>
-      <div class="info-chips">
-        <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-zona></span></span>
-        <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="chip-horario"></span></span>
+      <div class="chips">
+        <a class="pill" href="#ubicacion">📍 Lomas de Solymar · km 26</a>
+        <a class="pill" href="#horarios">Lunes a sábado</a>
       </div>
     </div>
-  </section>
 
-  <!-- SERVICIOS -->
-  <section id="servicios">
-    <div class="wrap">
-      <div class="sec-tit"><h2>Servicios</h2><p>Elegí el tuyo y reservá en un minuto</p></div>
-      <div class="grid-serv" id="lista-servicios"></div>
-      <p class="nota" data-nota-precios></p>
-    </div>
-  </section>
-
-  <!-- TRABAJOS -->
-  <section id="trabajos" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-tit"><h2>Trabajos</h2><p>Mirá más en <a href="#" data-ig target="_blank" rel="noopener">Instagram</a></p></div>
-      <div class="galeria" id="galeria"></div>
-    </div>
-  </section>
-
-  <!-- AGENDA -->
-  <section id="agenda">
-    <div class="wrap">
-      <div class="sec-tit"><h2>Reservá tu turno</h2><p>Elegí servicio, día y hora. Te confirmamos por WhatsApp.</p></div>
-      <div class="agenda">
-        <div class="pasos" id="pasos">
-          <div data-p="1">1 · Servicio</div><div data-p="2">2 · Fecha y hora</div><div data-p="3">3 · Tus datos</div>
+    <div class="escena">
+      <div class="tel">
+        <div class="marca-tel">soft beauty care</div>
+        <svg id="nails-hero" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      </div>
+      <div class="prox vidrio">
+        <div class="mini"><img src="img/destello.png" alt=""></div>
+        <div>
+          <small>Próximo turno libre</small>
+          <b id="prox-txt">—</b>
+          <div class="fila"><span class="pill" id="prox-serv">Esmaltado semipermanente</span><a href="#agenda" class="btn btn-n" id="prox-btn">Reservar</a></div>
         </div>
+      </div>
+    </div>
+    <div class="eco" aria-hidden="true">nail studio</div>
+  </section>
+</div>
 
-        <!-- Paso 1 -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="tit"><div><h2>Servicios</h2><p>Precios base. Pueden variar según el diseño y el largo.</p></div></div>
+    <div class="servs" id="servs"></div>
+    <p class="nota" data-nota></p>
+  </div>
+</section>
+
+<section id="inspo" style="padding-top:0">
+  <div class="wrap">
+    <div class="inspo vidrio">
+      <div class="cab">
+        <div><h2>Inspo</h2><p>Ideas de diseños para tu próximo turno</p></div>
+        <a class="ico-r" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      </div>
+      <div class="filtros" id="filtros"></div>
+      <div class="grilla" id="grilla"></div>
+      <p class="nota" id="nota-galeria">Ilustraciones de muestra. Se reemplazan por fotos de trabajos reales.</p>
+    </div>
+  </div>
+</section>
+
+<section id="agenda" style="padding-top:0">
+  <div class="wrap">
+    <div class="tit"><div><h2>Reservá tu turno</h2><p>Elegí servicio, día y hora. Te confirmamos por WhatsApp.</p></div></div>
+    <div class="agenda-g">
+      <div class="app vidrio">
+        <div class="pasos" id="pasos"><div></div><div></div><div></div></div>
+
         <div class="paso" data-paso="1">
-          <h3>¿Qué te querés hacer?</h3>
-          <div class="opciones" id="op-servicios"></div>
-          <div class="resumen-mini">
-            <span id="mini-1">Podés elegir más de uno</span>
-            <div class="acciones"><button class="btn btn-p" id="sig-1" disabled>Continuar</button></div>
-          </div>
+          <h3>¿Qué te hacés?</h3>
+          <p class="ayuda">Podés elegir más de un servicio.</p>
+          <div class="ops" id="ops"></div>
+          <div class="pie-paso"><span id="mini-1"></span><div class="acc"><button class="btn btn-n" id="sig-1" disabled>Continuar</button></div></div>
         </div>
 
-        <!-- Paso 2 -->
         <div class="paso" data-paso="2">
-          <h3>Elegí el día</h3>
-          <div class="cal-head">
-            <button id="mes-ant" aria-label="Mes anterior">‹</button>
-            <b id="mes-tit"></b>
-            <button id="mes-sig" aria-label="Mes siguiente">›</button>
-          </div>
+          <h3>Elegí día y hora</h3>
+          <p class="ayuda" id="ayuda-2"></p>
+          <div class="cal-c"><button id="ant" aria-label="Mes anterior">‹</button><b id="mes"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
           <div class="cal" id="cal"></div>
-          <div id="bloque-horas" hidden>
-            <p class="horas-tit" id="horas-tit"></p>
-            <div class="horas" id="horas"></div>
-          </div>
-          <div class="resumen-mini">
-            <span id="mini-2"></span>
-            <div class="acciones">
-              <button class="btn btn-s" data-volver="1">Atrás</button>
-              <button class="btn btn-p" id="sig-2" disabled>Continuar</button>
-            </div>
-          </div>
+          <div id="bh" hidden><p class="horas-t" id="horas-t"></p><div class="horas" id="horas"></div></div>
+          <div class="pie-paso"><span id="mini-2"></span><div class="acc"><button class="btn btn-v" data-volver="1">Atrás</button><button class="btn btn-n" id="sig-2" disabled>Continuar</button></div></div>
         </div>
 
-        <!-- Paso 3 -->
         <div class="paso" data-paso="3">
           <h3>Tus datos</h3>
-          <form class="form" id="form">
-            <label>Nombre y apellido<input name="nombre" required autocomplete="name" placeholder="Ej: Sofía Pérez"></label>
-            <label>Celular<input name="tel" required type="tel" autocomplete="tel" placeholder="09X XXX XXX"></label>
-            <label>Comentario (opcional)<textarea name="nota" placeholder="Diseño que te gustaría, largo, si venís de otro lugar..."></textarea></label>
-            <div class="resumen" id="resumen"></div>
-            <p class="aviso" id="aviso-sena"></p>
-            <div class="resumen-mini" style="margin-top:0">
-              <div class="acciones">
-                <button type="button" class="btn btn-s" data-volver="2">Atrás</button>
-                <button type="submit" class="btn btn-wa">
-                  <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
-                  Confirmar por WhatsApp</button>
-              </div>
-            </div>
+          <p class="ayuda">Los usamos solo para confirmar tu turno.</p>
+          <form class="form" id="form" novalidate>
+            <label>Nombre y apellido<input name="nombre" id="f-nombre" autocomplete="name" placeholder="Ej: Sofía Pérez"></label>
+            <label>Celular<input name="tel" id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX"></label>
+            <label>Comentario (opcional)<textarea name="nota" id="f-nota" placeholder="Diseño que te gustaría, largo, si venís con trabajo de otro lugar…"></textarea></label>
+            <div class="ticket" id="ticket"></div>
+            <a class="btn btn-p" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar por WhatsApp</a>
+            <p class="aviso" id="aviso"></p>
+            <div class="acc" style="margin:0 auto"><button type="button" class="btn btn-v" data-volver="2">Atrás</button></div>
           </form>
         </div>
 
-        <!-- Listo -->
         <div class="paso" data-paso="4">
           <div class="listo">
-            <div class="ico"><img src="img/destello.png" alt=""></div>
-            <h3>¡Casi listo!</h3>
+            <img src="img/destello.png" alt="">
+            <h3>¡Ya casi!</h3>
             <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno a la brevedad.</p>
-            <button class="btn btn-s" id="otra">Hacer otra reserva</button>
+            <button class="btn btn-v" id="otra">Hacer otra reserva</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- RESEÑAS -->
-  <section id="resenas" hidden>
-    <div class="wrap">
-      <div class="sec-tit"><h2>Lo que dicen las clientas</h2></div>
-      <div class="resenas" id="lista-resenas"></div>
+      <aside class="lado vidrio" id="horarios">
+        <h3>Horarios</h3>
+        <div class="hor" id="hor"></div>
+        <p data-nota-reserva>Si no encontrás un horario que te sirva, escribinos y lo coordinamos.</p>
+        <a href="#" class="btn btn-wa" data-wa>Escribir por WhatsApp</a>
+      </aside>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- UBICACIÓN -->
-  <section id="ubicacion" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-tit"><h2>Dónde estamos</h2></div>
-      <div class="ubic">
-        <div class="card">
-          <div><h3>Dirección</h3><p data-direccion style="color:var(--texto-2);font-size:14px;margin-top:4px"></p></div>
-          <div><h3>Horarios</h3><div class="horario" id="horario" style="margin-top:6px"></div></div>
-          <a href="#" class="btn btn-s" data-maps target="_blank" rel="noopener">Cómo llegar</a>
-          <a href="#" class="btn btn-wa" data-wa>Escribinos por WhatsApp</a>
-        </div>
-        <iframe id="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe>
+<section id="ubicacion" style="padding-top:0">
+  <div class="wrap">
+    <div class="ubic vidrio">
+      <div>
+        <h2>Dónde estamos</h2>
+        <p data-dir></p>
+        <div class="ctas"><a href="#" class="btn btn-n" data-maps target="_blank" rel="noopener">Abrir en Google Maps</a><a href="#" class="btn btn-v" data-wa>Pedir indicaciones</a></div>
+      </div>
+      <div class="mapa" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <g fill="none" stroke="#fff" stroke-linecap="round">
+            <path d="M-10 210 C80 190 160 230 240 200 S360 150 420 160" stroke-width="22"/>
+            <path d="M120 -10 L150 320 M260 -10 L230 320 M-10 90 L420 70 M-10 270 L420 250" stroke-width="9" opacity=".85"/>
+          </g>
+          <text x="20" y="196" font-family="Jost" font-size="12" fill="#8a7a9a">Av. Giannattasio</text>
+          <g transform="translate(196 92)">
+            <ellipse cx="0" cy="64" rx="26" ry="7" fill="rgba(110,80,150,.18)"/>
+            <path d="M0 62 C-10 44 -34 26 -34 0 A34 34 0 0 1 34 0 C34 26 10 44 0 62Z" fill="url(#gm)"/>
+            <circle r="13" fill="#fff"/>
+          </g>
+          <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f9fd8"/><stop offset=".55" stop-color="#b5abff"/><stop offset="1" stop-color="#ffbead"/></linearGradient></defs>
+        </svg>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap">
-    <div class="redes">
-      <a href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-      <a href="#" data-wa aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg></a>
-    </div>
-    <p>© <span id="anio"></span> <span data-nombre></span></p>
-  </div>
+  <img src="img/isotipo-a.png" alt="ABARU">
+  <p>© <span id="anio"></span> ABARU · soft beauty care &amp; design</p>
+  <p><a href="#" data-ig target="_blank" rel="noopener">Instagram</a> · <a href="#" data-wa>WhatsApp</a></p>
 </footer>
 
-<a href="#" class="wa-flot" data-wa aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
-</a>
+<a href="#" class="wa-f" data-wa aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
 <script>
+{
 /* =========================================================
    CONFIGURACIÓN: todo lo del negocio se edita acá
    ========================================================= */
 const CONFIG = {
-  nombre: "ABARU",
-  iniciales: "A",
-  logo: "img/isotipo-a.png",       // ícono chico del encabezado
-  slogan: "Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar.",
-  whatsapp: "59899000000",         // ⚠️ PENDIENTE: código de país + número, sin + ni espacios
+  whatsapp: "59899000000",             // ⚠️ PENDIENTE: código de país + número, sin + ni espacios
   instagram: "https://instagram.com/", // ⚠️ PENDIENTE
-  zona: "Lomas de Solymar, Canelones",
-  direccion: "Lomas de Solymar, km 26 sobre Giannattasio (Manzana 305, Solar 7)",
+  direccion: "Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.",
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones",
-  mapaEmbed: "Lomas de Solymar, Ciudad de la Costa, Canelones, Uruguay",
   moneda: "$",
-  notaPrecios: "Los precios pueden variar según diseño y largo. Consultá por WhatsApp.",
-  rating: null,                    // ej: { puntaje: "5.0", cantidad: 17 } cuando haya reseñas reales
+  notaPrecios: "Consultá por WhatsApp por diseños especiales.",
 
   // Horario por día (0=domingo ... 6=sábado). Cada día puede tener varias franjas. [] = cerrado.
   horario: {
     0: [],
-    1: [["08:00", "11:00"], ["18:30", "21:30"]],
-    2: [["18:30", "21:30"]],
-    3: [["18:30", "21:30"]],
-    4: [["18:30", "21:30"]],
-    5: [["08:00", "11:00"], ["18:30", "21:30"]],
-    6: [["09:00", "19:00"]],
+    1: [["08:00","11:00"],["18:30","21:30"]],
+    2: [["18:30","21:30"]],
+    3: [["18:30","21:30"]],
+    4: [["18:30","21:30"]],
+    5: [["08:00","11:00"],["18:30","21:30"]],
+    6: [["09:00","19:00"]],
   },
-  intervaloMin: 30,            // cada cuántos minutos se ofrece un turno
-  anticipacionHoras: 3,        // no se puede reservar con menos de X horas
-  diasAdelante: 45,            // hasta cuántos días hacia adelante se puede reservar
+  intervaloMin: 30,
+  anticipacionHoras: 3,
+  diasAdelante: 45,
+  diasCerrados: ["2026-12-25","2027-01-01"],   // "AAAA-MM-DD"
+  ocupados: {},                                 // { "AAAA-MM-DD": ["10:00","15:30"] }
 
-  // Días cerrados puntuales (feriados, vacaciones): "AAAA-MM-DD"
-  diasCerrados: ["2026-12-25", "2027-01-01"],
-  // Turnos ya ocupados (opcional): { "AAAA-MM-DD": ["10:00", "15:30"] }
-  ocupados: {},
-
-  // ⚠️ Duraciones estimadas: ajustarlas con ella (min = minutos que ocupa el turno)
+  // ⚠️ Duraciones estimadas: confirmarlas con ella. esmalte = colores de la ilustración.
   servicios: [
-    { nombre: "Uñas acrílicas", desc: "Extensión en acrílico con el largo y la forma que quieras.", min: 120, precio: 1350, sena: 0 },
-    { nombre: "Soft gel", desc: "Extensión con tips de soft gel, liviana y natural.", min: 90, precio: 1100, sena: 0 },
-    { nombre: "Kapping", desc: "Capa de refuerzo sobre tu uña natural para que crezca fuerte.", min: 90, precio: 950, sena: 0 },
-    { nombre: "Esmaltado semipermanente", desc: "Esmaltado de larga duración con brillo intenso.", min: 60, precio: 800, sena: 0 },
-    { nombre: "Manicuría rusa + esmaltado común", desc: "Limpieza profunda de cutículas y esmaltado tradicional.", min: 60, precio: 550, sena: 0 },
+    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico con el largo y la forma que quieras.", min:120, precio:1350, sena:0, esmalte:["#f6b3c6","#e98fae"], estilo:"largo" },
+    { nombre:"Soft gel", desc:"Extensión con tips de soft gel, liviana y natural.", min:90, precio:1100, sena:0, esmalte:["#c9bdfb","#9f8ff2"], estilo:"largo" },
+    { nombre:"Kapping", desc:"Capa de refuerzo sobre tu uña natural para que crezca fuerte.", min:90, precio:950, sena:0, esmalte:["#f9dcd6","#f1c4bd"], estilo:"french" },
+    { nombre:"Esmaltado semipermanente", desc:"Larga duración y brillo intenso.", min:60, precio:800, sena:0, esmalte:["#9cc0ee","#5f93d6"], estilo:"corto" },
+    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas y esmaltado tradicional.", min:60, precio:550, sena:0, esmalte:["#ffd0bf","#ffae96"], estilo:"corto" },
   ],
 
-  // Fotos de trabajos (ej: "img/trabajo1.jpg"). Si está vacío se muestran recuadros de ejemplo.
+  // Fotos de trabajos: { src:"img/trabajo1.jpg", tag:"Nude" }. Mientras esté vacío se muestran ilustraciones.
   galeria: [],
-
-  // Reseñas reales de clientas. Si está vacío, la sección no se muestra.
-  resenas: [],
 };
 
-/* =========================================================
-   A partir de acá no hace falta tocar nada
-   ========================================================= */
+/* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -416,208 +426,258 @@ const dur = m => m < 60 ? `${m} min` : `${Math.floor(m/60)} h${m%60 ? " " + m%60
 const aMin = h => { const [a,b] = h.split(":").map(Number); return a*60+b; };
 const aHora = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const waLink = txt => `https://wa.me/${CONFIG.whatsapp}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const waLink = t => `https://wa.me/${CONFIG.whatsapp}${t ? "?text=" + encodeURIComponent(t) : ""}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const franjas = d => CONFIG.horario[d] || [];
+let uid = 0;
 
-/* ---- Datos fijos de la página ---- */
-document.title = `${CONFIG.nombre} · Reservá tu turno`;
-$$("[data-nombre]").forEach(e => e.textContent = CONFIG.nombre);
-$$("[data-slogan]").forEach(e => e.textContent = CONFIG.slogan);
-$$("[data-zona]").forEach(e => e.textContent = CONFIG.zona);
-$$("[data-direccion]").forEach(e => e.textContent = CONFIG.direccion);
-$$("[data-nota-precios]").forEach(e => e.textContent = CONFIG.notaPrecios);
-$$("[data-logo]").forEach(e => e.innerHTML = CONFIG.logo ? `<img src="${esc(CONFIG.logo)}" alt="${esc(CONFIG.nombre)}">` : esc(CONFIG.iniciales));
-$$("[data-wa]").forEach(e => { e.href = waLink(`¡Hola! Quería hacer una consulta 💅`); e.target = "_blank"; e.rel = "noopener"; });
+/* ---------- ilustración de uñas (SVG) ---------- */
+// Dedos con uñas almendra. colores=[claro, oscuro]; estilo: largo | corto | french | cromo
+function uñas(colores, estilo = "largo", fondo = ["#f7d9e3","#dcd0f7"], vb = [200,200]) {
+  const id = "n" + (uid++), [W,H] = vb, piel = ["#f3cbb5","#e2a98f"];
+  const n = 5, ancho = W / (n + .6), largoU = estilo === "largo" ? 1.55 : estilo === "corto" ? .95 : 1.25;
+  const alturas = [.62,.34,.26,.33,.55];
+  let g = "";
+  for (let i = 0; i < n; i++) {
+    const w = ancho * .78, x = ancho * (.5 + i) + (ancho - w)/2, top = H * alturas[i] * .9 + H*.08;
+    const nh = w * largoU, rot = (i - 2) * 4;
+    const tip = `M${x} ${top+nh} C${x} ${top+nh*.35} ${x+w*.22} ${top} ${x+w/2} ${top} C${x+w*.78} ${top} ${x+w} ${top+nh*.35} ${x+w} ${top+nh} Z`;
+    g += `<g transform="rotate(${rot} ${x+w/2} ${H})">
+      <rect x="${x-w*.14}" y="${top+nh*.55}" width="${w*1.28}" height="${H}" rx="${w*.64}" fill="url(#p${id})"/>
+      <path d="${tip}" fill="url(#e${id})"/>
+      ${estilo === "french" ? `<path d="M${x+w*.02} ${top+nh*.42} C${x+w*.3} ${top+nh*.58} ${x+w*.7} ${top+nh*.58} ${x+w*.98} ${top+nh*.42} C${x+w*.9} ${top+nh*.1} ${x+w*.65} ${top} ${x+w/2} ${top} C${x+w*.35} ${top} ${x+w*.1} ${top+nh*.1} ${x+w*.02} ${top+nh*.42}Z" fill="#fffaf8"/>` : ""}
+      <path d="M${x+w*.3} ${top+nh*.85} C${x+w*.28} ${top+nh*.5} ${x+w*.36} ${top+nh*.2} ${x+w*.46} ${top+nh*.1}" stroke="#fff" stroke-opacity=".75" stroke-width="${w*.09}" stroke-linecap="round" fill="none"/>
+    </g>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="f${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fondo[0]}"/><stop offset="1" stop-color="${fondo[1]}"/></linearGradient>
+      <linearGradient id="e${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${colores[0]}"/><stop offset="1" stop-color="${colores[1]}"/></linearGradient>
+      <linearGradient id="p${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${piel[0]}"/><stop offset="1" stop-color="${piel[1]}"/></linearGradient>
+    </defs>
+    <rect width="${W}" height="${H}" fill="url(#f${id})"/>${g}</svg>`;
+}
+
+/* ---------- textos y links fijos ---------- */
+$$("[data-wa]").forEach(e => { e.href = waLink("¡Hola! Quería hacer una consulta 💅"); e.target = "_blank"; e.rel = "noopener"; });
 $$("[data-ig]").forEach(e => e.href = CONFIG.instagram);
 $$("[data-maps]").forEach(e => e.href = CONFIG.mapsLink);
-$("#mapa").src = "https://maps.google.com/maps?q=" + encodeURIComponent(CONFIG.mapaEmbed) + "&z=15&output=embed";
+$$("[data-dir]").forEach(e => e.textContent = CONFIG.direccion);
+$$("[data-nota]").forEach(e => e.textContent = CONFIG.notaPrecios);
 $("#anio").textContent = new Date().getFullYear();
-if (CONFIG.rating) $("#rating").innerHTML = `<b>★★★★★</b> ${CONFIG.rating.puntaje} · ${CONFIG.rating.cantidad} reseñas`;
-else $("#rating").remove();
-$("#resenas").hidden = !CONFIG.resenas.length;
-
-// Horario
-const franjas = d => CONFIG.horario[d] || [];
-const abiertos = [1,2,3,4,5,6,0].filter(d => franjas(d).length);
-$("#chip-horario").textContent = abiertos.length ? `${DIAS[abiertos[0]]} a ${DIAS[abiertos.at(-1)].toLowerCase()} · ver horarios` : "";
-$("#chip-horario").parentElement.outerHTML = `<a href="#ubicacion" style="display:inline-flex;align-items:center;gap:6px">${$("#chip-horario").parentElement.innerHTML}</a>`;
-$("#horario").innerHTML = [1,2,3,4,5,6,0].map(d => {
+$("#nails-hero").outerHTML = uñas(["#ffffff","#e7dcff"], "largo", ["rgba(0,0,0,0)","rgba(0,0,0,0)"], [400,420]).replace("<svg", '<svg id="nails-hero"');
+$("#hor").innerHTML = [1,2,3,4,5,6,0].map(d => {
   const f = franjas(d);
-  return `<div class="${f.length ? "" : "cerrado"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r[0] + " – " + r[1]).join(" y ") : "Cerrado"}</span></div>`;
+  return `<div class="${f.length ? "" : "c"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r[0] + "–" + r[1]).join(" · ") : "Cerrado"}</span></div>`;
 }).join("");
 
-// Servicios
-$("#lista-servicios").innerHTML = CONFIG.servicios.map((s,i) => `
-  <div class="serv">
-    <h3>${esc(s.nombre)}</h3>
-    <p class="desc">${esc(s.desc || "")}</p>
-    <div class="meta">
-      <div>
-        <div class="precio">${plata(s.precio)}</div>
-        <div class="dur">⏱ ${dur(s.min)}${s.sena ? ` · Seña ${plata(s.sena)}` : ""}</div>
-      </div>
-      <button class="btn btn-p" data-reservar="${i}">Reservar</button>
+/* ---------- servicios ---------- */
+$("#servs").innerHTML = CONFIG.servicios.map((s,i) => `
+  <article class="serv vidrio">
+    <div class="sw">${uñas(s.esmalte, s.estilo, ["#fbe6ee","#e6ddfb"], [120,140])}</div>
+    <div>
+      <h3>${esc(s.nombre)}</h3>
+      <p class="d">${esc(s.desc)}</p>
+      <div class="pie"><div><div class="pr">${plata(s.precio)}</div><div class="dur">${dur(s.min)}${s.sena ? " · seña " + plata(s.sena) : ""}</div></div>
+      <button class="btn btn-n" data-reservar="${i}">Reservar</button></div>
     </div>
-  </div>`).join("");
+  </article>`).join("");
 
-// Galería
-$("#galeria").innerHTML = (CONFIG.galeria.length ? CONFIG.galeria : Array(8).fill(""))
-  .map(src => src ? `<div style="background-image:url('${esc(src)}')"></div>` : `<div><img src="img/destello.png" alt=""></div>`).join("");
+/* ---------- inspo ---------- */
+const MUESTRAS = [
+  { tag:"Nude", c:["#f5d6cc","#e7b7a8"], e:"largo", f:["#f6e7e1","#ead6d6"] },
+  { tag:"French", c:["#fbe3dd","#f4cdc4"], e:"french", f:["#f3e9f6","#e1d6f2"] },
+  { tag:"Lila", c:["#d4c9ff","#a596f2"], e:"largo", f:["#f6dfe9","#dcd3fa"] },
+  { tag:"Rosa", c:["#f7a9c3","#e2729b"], e:"largo", f:["#2e2335","#4a3650"] },
+  { tag:"Durazno", c:["#ffcbb8","#ff9f86"], e:"corto", f:["#f9e8de","#f3d9e6"] },
+  { tag:"Azul", c:["#a7c6f2","#5a8fd4"], e:"corto", f:["#e8eefb","#e9dcf6"] },
+  { tag:"Nude", c:["#ecc9bd","#c99686"], e:"corto", f:["#3a2e33","#55434a"] },
+];
+const fotos = CONFIG.galeria.length ? CONFIG.galeria.map(g => ({ tag:g.tag || "Trabajos", src:g.src })) : MUESTRAS;
+if (CONFIG.galeria.length) $("#nota-galeria").remove();
+const tags = ["Todo", ...new Set(fotos.map(f => f.tag))];
+let filtro = "Todo";
+let likes; try { likes = new Set(JSON.parse(localStorage.getItem("abaru-likes") || "[]")); } catch { likes = new Set(); }
+function renderInspo() {
+  $("#filtros").innerHTML = tags.map(t => `<button class="${t === filtro ? "on" : ""}" data-f="${esc(t)}">${esc(t)}</button>`).join("");
+  const perfil = `<div class="tile perfil"><div class="av"><img src="img/isotipo-a.png" alt=""></div><b>ABARU</b><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Seguir</a></div>`;
+  $("#grilla").innerHTML = perfil + fotos.map((f,i) => ({f,i})).filter(({f}) => filtro === "Todo" || f.tag === filtro).map(({f,i}) => `
+    <div class="tile" ${f.src ? `style="background-image:url('${esc(f.src)}')"` : ""}>
+      ${f.src ? "" : uñas(f.c, f.e, f.f)}
+      <button class="cor ${likes.has(i) ? "on" : ""}" data-like="${i}" aria-label="Me gusta" aria-pressed="${likes.has(i)}"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <span class="et">${esc(f.tag)}</span>
+    </div>`).join("");
+}
+$("#filtros").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; renderInspo(); } });
+$("#grilla").addEventListener("click", e => {
+  const b = e.target.closest("[data-like]"); if (!b) return;
+  const i = +b.dataset.like; likes.has(i) ? likes.delete(i) : likes.add(i);
+  try { localStorage.setItem("abaru-likes", JSON.stringify([...likes])); } catch {}
+  renderInspo();
+});
+renderInspo();
 
-// Reseñas
-$("#lista-resenas").innerHTML = CONFIG.resenas.map(r => `
-  <div class="resena"><div class="est">★★★★★</div><p>“${esc(r.texto)}”</p><small>${esc(r.nombre)} · ${esc(r.fecha)}</small></div>`).join("");
-
-/* ---- Agenda ---- */
-const estado = { servicios: new Set(), fecha: null, hora: null, mes: null };
+/* ---------- agenda ---------- */
+const est = { serv: new Set(), fecha: null, hora: null };
 const hoy = new Date(); hoy.setHours(0,0,0,0);
 const limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
-estado.mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-
-const elegidos = () => [...estado.servicios].sort().map(i => CONFIG.servicios[i]);
-const totMin = () => elegidos().reduce((a,s) => a + s.min, 0);
-const totPrecio = () => elegidos().reduce((a,s) => a + s.precio, 0);
+est.mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+const elegidos = () => [...est.serv].sort((a,b) => a-b).map(i => CONFIG.servicios[i]);
+const totMin = (lista = elegidos()) => lista.reduce((a,s) => a + s.min, 0);
+const totPr = () => elegidos().reduce((a,s) => a + s.precio, 0);
 const totSena = () => elegidos().reduce((a,s) => a + (s.sena || 0), 0);
+const fechaLarga = f => `${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`;
 
-function irPaso(n){
-  $$(".paso").forEach(p => p.classList.toggle("act", +p.dataset.paso === n));
-  $$("#pasos div").forEach(p => {
-    p.classList.toggle("act", +p.dataset.p === n);
-    p.classList.toggle("ok", +p.dataset.p < n);
-  });
-  $("#pasos").hidden = n === 4;
-  if (n === 2) renderCal();
-  if (n === 3) renderResumen();
-}
-
-function renderServicios(){
-  $("#op-servicios").innerHTML = CONFIG.servicios.map((s,i) => `
-    <div class="op ${estado.servicios.has(i) ? "sel" : ""}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${estado.servicios.has(i)}">
-      <span class="check"></span>
-      <span class="t"><b>${esc(s.nombre)}</b><small>${dur(s.min)}${s.sena ? ` · seña ${plata(s.sena)}` : ""}</small></span>
-      <span class="pr">${plata(s.precio)}</span>
-    </div>`).join("");
-  const n = estado.servicios.size;
-  $("#mini-1").innerHTML = n ? `<b>${n} servicio${n>1?"s":""}</b> · ${dur(totMin())} · <b>${plata(totPrecio())}</b>` : "Podés elegir más de uno";
-  $("#sig-1").disabled = !n;
-}
-function toggleServicio(i){
-  estado.servicios.has(i) ? estado.servicios.delete(i) : estado.servicios.add(i);
-  estado.hora = null; // cambia la duración, se recalculan horarios
-  renderServicios();
-}
-$("#op-servicios").addEventListener("click", e => { const o = e.target.closest(".op"); if (o) toggleServicio(+o.dataset.i); });
-$("#op-servicios").addEventListener("keydown", e => { const o = e.target.closest(".op"); if (o && (e.key===" "||e.key==="Enter")) { e.preventDefault(); toggleServicio(+o.dataset.i); } });
-
-// Botón "Reservar" en cada servicio
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-reservar]"); if (!b) return;
-  estado.servicios = new Set([+b.dataset.reservar]); estado.hora = null;
-  renderServicios(); irPaso(2);
-  $("#agenda").scrollIntoView({behavior:"smooth"});
-});
-
-function horariosDelDia(d){
+function horarios(d, minutos = totMin()) {
   if (CONFIG.diasCerrados.includes(iso(d))) return [];
-  const largo = Math.max(totMin(), CONFIG.intervaloMin);
-  const ocupados = (CONFIG.ocupados[iso(d)] || []).map(aMin);
-  const ahora = new Date(), minimo = ahora.getTime() + CONFIG.anticipacionHoras * 3600e3;
-  const res = [];
-  for (const [hi, hf] of franjas(d.getDay())) {
-  const [ini, fin] = [aMin(hi), aMin(hf)];
-  for (let m = ini; m + largo <= fin; m += CONFIG.intervaloMin) {
-    const t = new Date(d); t.setHours(0, m, 0, 0);
-    if (t.getTime() < minimo) continue;
-    // descartar si se superpone con un turno ocupado (se asume bloque de "intervaloMin")
-    if (ocupados.some(o => m < o + CONFIG.intervaloMin && o < m + largo)) continue;
-    res.push(aHora(m));
-  }
+  const largo = Math.max(minutos, CONFIG.intervaloMin);
+  const ocup = (CONFIG.ocupados[iso(d)] || []).map(aMin);
+  const minimo = Date.now() + CONFIG.anticipacionHoras * 3600e3, res = [];
+  for (const [a,b] of franjas(d.getDay())) {
+    for (let m = aMin(a); m + largo <= aMin(b); m += CONFIG.intervaloMin) {
+      const t = new Date(d); t.setHours(0, m, 0, 0);
+      if (t.getTime() < minimo) continue;
+      if (ocup.some(o => m < o + CONFIG.intervaloMin && o < m + largo)) continue;
+      res.push(aHora(m));
+    }
   }
   return res;
 }
 
-function renderCal(){
-  const m = estado.mes, y = m.getFullYear(), mo = m.getMonth();
-  $("#mes-tit").textContent = `${MESES[mo]} ${y}`;
-  $("#mes-ant").disabled = y === hoy.getFullYear() && mo === hoy.getMonth();
-  $("#mes-sig").disabled = new Date(y, mo+1, 1) > limite;
-  let html = ["L","M","M","J","V","S","D"].map(d => `<div class="dn">${d}</div>`).join("");
-  const offset = (new Date(y, mo, 1).getDay() + 6) % 7;
-  html += "<div></div>".repeat(offset);
-  const dias = new Date(y, mo+1, 0).getDate();
-  for (let d = 1; d <= dias; d++) {
-    const f = new Date(y, mo, d);
-    const ok = f >= hoy && f <= limite && horariosDelDia(f).length > 0;
-    const cls = [estado.fecha && iso(f) === iso(estado.fecha) ? "sel" : "", iso(f) === iso(hoy) ? "hoy" : ""].join(" ");
-    html += `<button class="${cls}" data-d="${d}" ${ok ? "" : "disabled"}>${d}</button>`;
+function irPaso(n) {
+  $$(".paso").forEach(p => p.classList.toggle("on", +p.dataset.paso === n));
+  $$("#pasos div").forEach((p,i) => p.classList.toggle("on", i < n));
+  if (n === 2) renderCal();
+  if (n === 3) renderTicket();
+}
+
+function renderOps() {
+  $("#ops").innerHTML = CONFIG.servicios.map((s,i) => `
+    <div class="op ${est.serv.has(i) ? "sel" : ""}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${est.serv.has(i)}">
+      <span class="sw">${uñas(s.esmalte, s.estilo, ["#fbe6ee","#e6ddfb"], [80,80])}</span>
+      <span class="t"><b>${esc(s.nombre)}</b><small>${dur(s.min)}${s.sena ? " · seña " + plata(s.sena) : ""}</small></span>
+      <span class="pr">${plata(s.precio)}</span><span class="ck"></span>
+    </div>`).join("");
+  const n = est.serv.size;
+  $("#mini-1").innerHTML = n ? `<b>${n} servicio${n>1?"s":""}</b> · ${dur(totMin())} · <b>${plata(totPr())}</b>` : "Elegí al menos uno";
+  $("#sig-1").disabled = !n;
+}
+function toggle(i) { est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i); est.hora = null; renderOps(); }
+$("#ops").addEventListener("click", e => { const o = e.target.closest(".op"); if (o) toggle(+o.dataset.i); });
+$("#ops").addEventListener("keydown", e => { const o = e.target.closest(".op"); if (o && (e.key === " " || e.key === "Enter")) { e.preventDefault(); toggle(+o.dataset.i); } });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-reservar]"); if (!b) return;
+  est.serv = new Set([+b.dataset.reservar]); est.hora = null;
+  renderOps(); irPaso(2); $("#agenda").scrollIntoView({ behavior:"smooth" });
+});
+
+function renderCal() {
+  const y = est.mes.getFullYear(), mo = est.mes.getMonth();
+  $("#mes").textContent = `${MESES[mo]} ${y}`;
+  $("#ayuda-2").textContent = `Tu turno dura ${dur(totMin())}. Solo te mostramos horarios en los que entra completo.`;
+  $("#ant").disabled = y === hoy.getFullYear() && mo === hoy.getMonth();
+  $("#sig").disabled = new Date(y, mo+1, 1) > limite;
+  let h = ["L","M","M","J","V","S","D"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat((new Date(y,mo,1).getDay()+6)%7);
+  for (let d = 1, n = new Date(y,mo+1,0).getDate(); d <= n; d++) {
+    const f = new Date(y,mo,d), ok = f >= hoy && f <= limite && horarios(f).length > 0;
+    const cls = (est.fecha && iso(f) === iso(est.fecha) ? "sel " : "") + (iso(f) === iso(hoy) ? "hoy" : "");
+    h += `<button class="${cls}" data-d="${d}" ${ok ? "" : "disabled"} aria-label="${d} de ${MESES[mo]}">${d}</button>`;
   }
-  $("#cal").innerHTML = html;
+  $("#cal").innerHTML = h;
   renderHoras();
 }
-function renderHoras(){
-  const f = estado.fecha;
-  $("#bloque-horas").hidden = !f;
+function renderHoras() {
+  const f = est.fecha;
+  $("#bh").hidden = !f;
   if (f) {
-    const hs = horariosDelDia(f);
-    if (!hs.includes(estado.hora)) estado.hora = null;
-    $("#horas-tit").textContent = `Horarios para el ${DIAS[f.getDay()].toLowerCase()} ${f.getDate()} de ${MESES[f.getMonth()]}`;
-    $("#horas").innerHTML = hs.length ? hs.map(h => `<button class="${h === estado.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("")
-      : `<p class="vacio">No quedan horarios este día.</p>`;
+    const hs = horarios(f);
+    if (!hs.includes(est.hora)) est.hora = null;
+    $("#horas-t").textContent = `Horarios para el ${fechaLarga(f).toLowerCase()}`;
+    $("#horas").innerHTML = hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="vacio">No quedan horarios este día.</p>`;
   }
-  $("#mini-2").innerHTML = f && estado.hora ? `<b>${DIAS[f.getDay()]} ${f.getDate()}/${f.getMonth()+1} · ${estado.hora} hs</b>` : `Duración: ${dur(totMin())}`;
-  $("#sig-2").disabled = !(f && estado.hora);
+  $("#mini-2").innerHTML = f && est.hora ? `<b>${DIAS[f.getDay()]} ${f.getDate()}/${f.getMonth()+1} · ${est.hora} hs</b>` : "Elegí un día";
+  $("#sig-2").disabled = !(f && est.hora);
 }
 $("#cal").addEventListener("click", e => {
   const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
-  estado.fecha = new Date(estado.mes.getFullYear(), estado.mes.getMonth(), +b.dataset.d);
-  renderCal();
-  $("#bloque-horas").scrollIntoView({behavior:"smooth", block:"nearest"});
+  est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +b.dataset.d);
+  renderCal(); $("#bh").scrollIntoView({ behavior:"smooth", block:"nearest" });
 });
-$("#horas").addEventListener("click", e => {
-  const b = e.target.closest("button[data-h]"); if (!b) return;
-  estado.hora = b.dataset.h; renderHoras();
-});
-$("#mes-ant").onclick = () => { estado.mes = new Date(estado.mes.getFullYear(), estado.mes.getMonth()-1, 1); renderCal(); };
-$("#mes-sig").onclick = () => { estado.mes = new Date(estado.mes.getFullYear(), estado.mes.getMonth()+1, 1); renderCal(); };
+$("#horas").addEventListener("click", e => { const b = e.target.closest("button[data-h]"); if (b) { est.hora = b.dataset.h; renderHoras(); } });
+$("#ant").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()-1, 1); renderCal(); };
+$("#sig").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()+1, 1); renderCal(); };
 
-function renderResumen(){
-  const f = estado.fecha;
-  $("#resumen").innerHTML =
-    elegidos().map(s => `<div><span>${esc(s.nombre)}</span><span>${plata(s.precio)}</span></div>`).join("") +
-    `<div><span>📅 ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}</span><span>${estado.hora} hs</span></div>` +
-    `<div class="tot"><span>Total (${dur(totMin())})</span><span>${plata(totPrecio())}</span></div>`;
-  $("#aviso-sena").textContent = totSena()
-    ? `Para confirmar el turno se pide una seña de ${plata(totSena())}. Te pasamos los datos por WhatsApp.`
-    : "Te confirmamos el turno por WhatsApp.";
+function renderTicket() {
+  const f = est.fecha, s = elegidos(), fin = aHora(aMin(est.hora) + totMin());
+  $("#ticket").innerHTML = `
+    <div class="top">
+      <div class="sw">${uñas(s[0].esmalte, s[0].estilo, ["#fbe6ee","#e6ddfb"], [100,100])}</div>
+      <div><span class="pill">Sin confirmar</span><b>${esc(s.map(x => x.nombre).join(" + "))}</b><small>ABARU · ${dur(totMin())}</small></div>
+    </div>
+    <div class="bot">
+      <div><small>Total</small><b>${plata(totPr())}</b></div>
+      <div><small>Fecha elegida</small><b>${DIAS[f.getDay()].slice(0,3)} ${f.getDate()}.${f.getMonth()+1}</b><small>${est.hora}–${fin} hs</small></div>
+    </div>`;
+  $("#aviso").textContent = totSena() ? `Para confirmar se pide una seña de ${plata(totSena())}. Te pasamos los datos por WhatsApp.` : "El turno queda confirmado cuando te respondemos por WhatsApp.";
+  armarLink();
 }
-
+function armarLink() {
+  const nombre = $("#f-nombre").value.trim(), tel = $("#f-tel").value.trim(), nota = $("#f-nota").value.trim();
+  const ok = nombre.length > 1 && tel.replace(/\D/g,"").length >= 8 && est.fecha && est.hora;
+  const a = $("#enviar");
+  a.setAttribute("aria-disabled", String(!ok));
+  if (!ok) { a.href = "#"; return; }
+  const f = est.fecha;
+  a.href = waLink([
+    "¡Hola! Quiero reservar un turno 💅", "",
+    `*Servicio:* ${elegidos().map(s => s.nombre).join(" + ")}`,
+    `*Día:* ${fechaLarga(f)}`,
+    `*Hora:* ${est.hora} hs`,
+    `*Total:* ${plata(totPr())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`, "",
+    `*Nombre:* ${nombre}`,
+    `*Celular:* ${tel}`,
+    ...(nota ? [`*Comentario:* ${nota}`] : []),
+  ].join("\n"));
+}
+$("#form").addEventListener("input", armarLink);
+$("#form").addEventListener("submit", e => e.preventDefault());
+$("#enviar").addEventListener("click", e => {
+  if ($("#enviar").getAttribute("aria-disabled") === "true") {
+    e.preventDefault();
+    $("#aviso").textContent = "Completá tu nombre y un celular válido para continuar.";
+    ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus();
+    return;
+  }
+  setTimeout(() => irPaso(4), 300); // el link abre WhatsApp en otra pestaña
+});
 $("#sig-1").onclick = () => irPaso(2);
 $("#sig-2").onclick = () => irPaso(3);
 $$("[data-volver]").forEach(b => b.onclick = () => irPaso(+b.dataset.volver));
-$("#otra").onclick = () => { estado.servicios.clear(); estado.fecha = estado.hora = null; $("#form").reset(); renderServicios(); irPaso(1); };
+$("#otra").onclick = () => { est.serv.clear(); est.fecha = est.hora = null; $("#form").reset(); renderOps(); irPaso(1); };
 
-$("#form").addEventListener("submit", e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  const f = estado.fecha;
-  const txt = [
-    `¡Hola! Quiero reservar un turno 💅`,
-    ``,
-    `*Servicio:* ${elegidos().map(s => s.nombre).join(" + ")}`,
-    `*Día:* ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`,
-    `*Hora:* ${estado.hora} hs`,
-    `*Total:* ${plata(totPrecio())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`,
-    ``,
-    `*Nombre:* ${d.nombre.trim()}`,
-    `*Celular:* ${d.tel.trim()}`,
-    d.nota.trim() ? `*Comentario:* ${d.nota.trim()}` : "",
-  ].filter((l,i,a) => l !== "" || a[i-1] !== "").join("\n").trim();
-  window.open(waLink(txt), "_blank");
-  irPaso(4);
-});
+/* ---------- próximo turno libre (tarjeta del inicio) ---------- */
+{
+  const base = CONFIG.servicios[3] || CONFIG.servicios[0];
+  for (let k = 0; k <= CONFIG.diasAdelante; k++) {
+    const d = new Date(hoy); d.setDate(d.getDate() + k);
+    const hs = horarios(d, base.min);
+    if (hs.length) {
+      $("#prox-txt").textContent = `${DIAS[d.getDay()]} ${d.getDate()}.${d.getMonth()+1} · ${hs[0]} hs`;
+      $("#prox-serv").textContent = base.nombre;
+      $("#prox-btn").onclick = e => {
+        e.preventDefault();
+        est.serv = new Set([CONFIG.servicios.indexOf(base)]); est.fecha = d; est.hora = hs[0];
+        est.mes = new Date(d.getFullYear(), d.getMonth(), 1);
+        renderOps(); irPaso(2); $("#agenda").scrollIntoView({ behavior:"smooth" });
+      };
+      break;
+    }
+  }
+}
 
-renderServicios();
+renderOps();
 irPaso(1);
+}
 </script>
 </body>
 </html>
