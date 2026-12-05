@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<base target="_top">
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151818">
 <title>Milo — Administración</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151818'/%3E%3Cg fill='%2300B5B6'%3E%3Cellipse cx='32' cy='40' rx='12' ry='10'/%3E%3Ccircle cx='18' cy='26' r='5'/%3E%3Ccircle cx='27' cy='18' r='5'/%3E%3Ccircle cx='37' cy='18' r='5'/%3E%3Ccircle cx='46' cy='26' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -171,6 +175,7 @@
     </div>
     <h1 id="loginTitulo">Ingresá tu PIN</h1>
     <p id="loginTexto">Para cambiar precios, stock, promos y ajustes de la web.</p>
+    <label class="campo" id="campoApi" hidden style="text-align:left"><span>Dirección de los datos (URL de Google Apps Script que termina en /exec)</span><input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
     <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" required>
     <input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Repetí el PIN" hidden>
     <p class="error" id="loginError" hidden></p>
@@ -255,6 +260,7 @@
       <div class="enlaces">
         <a class="enlace" id="lnkWeb" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Ver la web</a>
         <a class="enlace" id="lnkPlanilla" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Abrir la planilla (respaldo e historial)</a>
+        <button class="enlace" id="btnConexion" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Cambiar la dirección de los datos</button>
         <button class="enlace" id="btnSalir" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Salir</button>
       </div>
     </div>
@@ -390,18 +396,25 @@
     return base ? base.replace(/\/?$/, "/") + src : "";
   }
 
-  /** Llama al servidor (Apps Script). */
+  /* ---------- conexión con los datos (Google Apps Script) ---------- */
+  function apiUrl() {
+    var guardada = ""; try { guardada = localStorage.getItem("milo-api") || ""; } catch (e) {}
+    return (window.MILO_API || guardada || "").trim();
+  }
+  /** Llama al servidor: POST en texto plano (evita la consulta previa de CORS). */
   function api(fn, args) {
-    return new Promise(function (ok, mal) {
-      google.script.run
-        .withSuccessHandler(ok)
-        .withFailureHandler(function (e) {
-          var m = (e && e.message) || String(e);
-          if (/Sesión vencida/.test(m)) salir(true);
-          mal(new Error(m.replace(/^Error:\s*/, "")));
-        })
-        .apiCall(fn, args || [], PIN);
-    });
+    var url = apiUrl();
+    if (!url) return Promise.reject(new Error("Falta la dirección de los datos."));
+    return fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: fn, args: args || [], pin: PIN }) })
+      .then(function (r) { if (!r.ok) throw new Error("El servidor respondió " + r.status); return r.json(); })
+      .catch(function (e) { if (e instanceof SyntaxError || /Failed to fetch|NetworkError|Load failed/i.test(e.message)) throw new Error("No se pudo conectar con los datos. Revisá internet o la dirección."); throw e; })
+      .then(function (r) {
+        if (r.error) {
+          if (/Sesión vencida/.test(r.error)) salir(true);
+          throw new Error(r.error.replace(/^Error:\s*/, ""));
+        }
+        return r.ok;
+      });
   }
   function conCarga(promesa, okTxt) {
     cargando(true);
@@ -412,6 +425,14 @@
   /* ---------- login ---------- */
   var creandoPin = false;
   function prepararLogin() {
+    $("#campoApi").hidden = !!window.MILO_API;
+    $("#apiUrl").value = apiUrl();
+    if (!apiUrl()) {
+      $("#loginTitulo").textContent = "Conectá el panel";
+      $("#loginTexto").textContent = "Pegá la dirección de los datos (te la da Google al publicar el Apps Script) y tu PIN.";
+      $("#pin2").hidden = true;
+      return;
+    }
     api("estadoAcceso").then(function (r) {
       creandoPin = !r.tienePin;
       $("#loginTitulo").textContent = creandoPin ? "Creá tu PIN" : "Ingresá tu PIN";
@@ -425,6 +446,14 @@
     var pin = $("#pin").value.trim();
     var err = $("#loginError");
     err.hidden = true;
+    if (!window.MILO_API) {
+      var nueva = $("#apiUrl").value.trim();
+      if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(nueva)) { err.textContent = "La dirección tiene que ser la de Google Apps Script (https://script.google.com/…/exec)."; err.hidden = false; return; }
+      if (nueva !== apiUrl()) {
+        try { localStorage.setItem("milo-api", nueva); } catch (x) {}
+        prepararLogin(); return;      // vuelve a consultar si ya hay PIN creado
+      }
+    }
     if (creandoPin && pin !== $("#pin2").value.trim()) { err.textContent = "Los PIN no coinciden."; err.hidden = false; return; }
     $("#btnEntrar").disabled = true;
     api("login", [pin]).then(function () {
@@ -447,6 +476,12 @@
     prepararLogin();
   }
   $("#btnSalir").addEventListener("click", function () { salir(false); });
+  $("#btnConexion").hidden = !!window.MILO_API;
+  $("#btnConexion").addEventListener("click", function () {
+    if (!confirm("¿Desconectar este navegador de los datos? Vas a tener que pegar la dirección de nuevo.")) return;
+    try { localStorage.removeItem("milo-api"); } catch (x) {}
+    salir(false);
+  });
 
   /* ---------- datos ---------- */
   function cargarDatos(d) {

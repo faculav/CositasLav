@@ -9,8 +9,10 @@
  *   Promos    → id | titulo | texto | imagen | productoId | descuento | desde | hasta | activa
  *   Ajustes   → clave | valor
  *
- * La web pública lee los datos desde  <URL de la app>?api=catalogo
- * El panel (la misma URL sin parámetros) pide un PIN para entrar.
+ * Es solo el "backend" (la base de datos). Las páginas viven aparte:
+ *   - la web pública (carpeta milo/) lee  GET  <URL /exec>?api=catalogo
+ *   - el panel admin (carpeta milo-admin/) llama  POST <URL /exec>  con {fn, args, pin}
+ * Las dos se pueden publicar donde quieras (Vercel, Netlify, etc.).
  *
  * No hace falta tocar nada acá. Ver INSTRUCCIONES.md.
  */
@@ -42,14 +44,27 @@ var CARPETA_FOTOS = 'Milo — Fotos de la web';
 function doGet(e) {
   asegurarHojas();
   var p = (e && e.parameter) || {};
-  if (p.api === 'catalogo') {
-    return ContentService.createTextOutput(JSON.stringify(catalogoPublico()))
-      .setMimeType(ContentService.MimeType.JSON);
+  if (p.api === 'catalogo') return json(catalogoPublico());
+  return json({ ok: true, app: 'Milo — datos de la web', ayuda: 'Usá ?api=catalogo (web) o POST (panel admin).' });
+}
+
+/**
+ * El panel admin manda POST con el cuerpo en texto: {"fn": "...", "args": [...], "pin": "..."}
+ * (texto plano para que el navegador no haga la consulta previa de CORS).
+ * Siempre responde 200 con {ok: resultado} o {error: "mensaje"}.
+ */
+function doPost(e) {
+  try {
+    asegurarHojas();
+    var pedido = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    return json({ ok: apiCall(pedido.fn, pedido.args || [], pedido.pin) });
+  } catch (err) {
+    return json({ error: String((err && err.message) || err) });
   }
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Milo — Administración')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
+}
+
+function json(datos) {
+  return ContentService.createTextOutput(JSON.stringify(datos)).setMimeType(ContentService.MimeType.JSON);
 }
 
 /**

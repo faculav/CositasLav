@@ -45,9 +45,13 @@ Referencia de estructura: altoqueraciones.com (diseño y textos propios).
 - La dirección se carga en `CONFIG.tienda.direccion` (productos.js). Vacía = mapa de Ciudad de la Costa y "Dirección a confirmar".
 - No se pudo leer el Instagram (bloquea el acceso automático): falta la dirección real.
 
-## Panel de administración (`milo/admin/`)
-- Google Sheets + Apps Script (como el panel de Un Amargo). Instalación en `milo/admin/INSTRUCCIONES.md`.
-- `Code.gs` (backend), `Index.html` (panel), `Semilla.gs` (catálogo inicial, generado con `herramientas/generar_semilla.js`).
+## Estructura para publicar (dos links separados)
+- `milo/` → la web (Vercel proyecto 1). `milo-admin/` → el panel (Vercel proyecto 2, noindex). `milo-backend/` → datos en Google.
+- Instalación completa (Google + Vercel + conexión) en `milo-backend/INSTRUCCIONES.md`.
+
+## Panel de administración (`milo-admin/` + `milo-backend/`)
+- `milo-backend/Code.gs` (API: GET ?api=catalogo para la web, POST {fn,args,pin} para el admin) y `Semilla.gs` (catálogo inicial, generado con `milo/herramientas/generar_semilla.js`).
+- `milo-admin/index.html` + `config.js` (`window.MILO_API` = URL /exec; si está vacía la pide y la guarda en el navegador).
 - Panel con PIN (hash en Script Properties; 5 errores → bloqueo 10 min): precios, stock, visible/destacado,
   alta/edición de productos con foto (Drive), ajuste % por marca/categoría, promos con imagen/fechas/descuento, ajustes.
 - La web lee `<URL /exec>?api=catalogo` vía `catalogo-remoto.js` (CONFIG.panelUrl en productos.js).
@@ -55,7 +59,8 @@ Referencia de estructura: altoqueraciones.com (diseño y textos propios).
 - Stock vacío = sin control · 0 = "Sin stock" · ≤ 3 = "Últimas unidades". Promo con producto + % baja el precio.
 
 ## Pendientes
-- [ ] Instalar el panel (ver `milo/admin/INSTRUCCIONES.md`) y poner la URL /exec en `CONFIG.panelUrl`.
+- [ ] Instalar los datos en Google y publicar `milo/` y `milo-admin/` en Vercel (ver `milo-backend/INSTRUCCIONES.md`).
+- [ ] Poner la URL /exec en `milo/productos.js` (`panelUrl`) y en `milo-admin/config.js` (`MILO_API`).
 - [ ] Dirección de la tienda en `CONFIG.tienda.direccion`.
 - [ ] Foto de un perro (ideal: Milo) con la chapita: `images/plaquit-perro.jpg` (cuadrada, ~900 px).
 - [ ] Precio de Plaquit (en `productos.js`).

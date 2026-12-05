@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Genera milo/admin/Semilla.gs con el catálogo actual de la web
+ * Genera milo-backend/Semilla.gs con el catálogo actual de la web
  * (alimentos.js + productos.js). La planilla lo carga sola la primera vez.
  *
  * Uso (desde la carpeta milo/):  node herramientas/generar_semilla.js
@@ -41,5 +41,5 @@ const salida =
   filas.map((f) => "  " + JSON.stringify(f)).join(",\n") +
   "\n];\n";
 
-fs.writeFileSync(path.join(MILO, "admin", "Semilla.gs"), salida);
-console.log(`${ctx.PRODUCTOS.length} productos, ${filas.length} filas -> admin/Semilla.gs`);
+fs.writeFileSync(path.join(MILO, "..", "milo-backend", "Semilla.gs"), salida);
+console.log(`${ctx.PRODUCTOS.length} productos, ${filas.length} filas -> milo-backend/Semilla.gs`);
