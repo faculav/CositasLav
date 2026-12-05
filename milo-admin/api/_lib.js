@@ -15,6 +15,7 @@ const CLAVE_DATOS = "milo:datos";
 const CATEGORIAS = ["perros", "gatos", "snacks", "antipulgas", "arena", "accesorios"];
 const AJUSTES_INICIALES = {
   whatsapp: "59897051833",
+  proveedor: "Distribuidora López",
   whatsappProveedor: "",
   horaCorte: "14 h",
   direccion: "",
@@ -269,6 +270,176 @@ const acciones = {
   },
 };
 
+
+/* ── clientes y movimientos (ventas / compras) ─────────────────── */
+/*
+ * milo:clientes        → [{id, nombre, telefono, barrio, direccion, notas, creado,
+ *                          mascotas: [{id, nombre, especie, peso, actividad, productoId, etiqueta}],
+ *                          recordatorios: [{id, fecha, texto, hecho}],
+ *                          compras: [{movId, mes, fecha, total, pago, items}]}]   ← lo arma el servidor
+ * milo:movs:AAAA-MM    → [{id, tipo: "venta"|"compra", fecha, clienteId, clienteNombre, proveedor,
+ *                          items: [{productoId, nombre, etiqueta, kg, cant, precio}], pago, total, nota, creado}]
+ */
+const PAGOS = ["Efectivo", "Transferencia", "Mercado Pago", "Tarjeta", "Fiado"];
+
+async function leerJSON(clave, porDefecto) { const c = await redis("GET", clave); return c ? JSON.parse(c) : porDefecto; }
+async function guardarJSON(clave, v) { await redis("SET", clave, JSON.stringify(v)); }
+const leerClientes = () => leerJSON("milo:clientes", []);
+const guardarClientes = (c) => guardarJSON("milo:clientes", c);
+const claveMes = (mes) => "milo:movs:" + mes;
+function mesDe(fecha) { return String(fecha || hoyISO()).slice(0, 7); }
+function mesAnterior(mes) { const [a, m] = mes.split("-").map(Number); const d = new Date(Date.UTC(a, m - 2, 1)); return d.toISOString().slice(0, 7); }
+
+/** Candado simple para que dos guardados a la vez no se pisen. */
+async function conCandado(fn) {
+  for (let i = 0; i < 25; i++) {
+    if ((await redis("SET", "milo:candado", "1", "NX", "EX", 15)) === "OK") {
+      try { return await fn(); } finally { await redis("DEL", "milo:candado"); }
+    }
+    await new Promise((ok) => setTimeout(ok, 200));
+  }
+  throw new Error("El sistema está ocupado. Probá de nuevo en unos segundos.");
+}
+
+function limpiarItems(items) {
+  return (items || []).map((it) => ({
+    productoId: String(it.productoId || ""), nombre: String(it.nombre || "").trim(), etiqueta: String(it.etiqueta || "").trim(),
+    kg: numero(it.kg), cant: Math.max(1, Math.round(numero(it.cant) || 1)), precio: numero(it.precio) || 0,
+  })).filter((it) => it.nombre);
+}
+
+/** Suma o resta stock en el catálogo. Venta: resta (si se cuenta). Compra: suma (y empieza a contar). */
+function moverStock(d, items, signo) {
+  items.forEach((it) => {
+    const p = d.productos.find((x) => x.id === it.productoId);
+    const o = p && p.opciones.find((x) => x.etiqueta === it.etiqueta);
+    if (!o) return;
+    if (o.stock == null) { if (signo > 0) o.stock = it.cant; return; }
+    o.stock = Math.max(0, o.stock + signo * it.cant);
+  });
+}
+
+async function vistaCompleta(d) {
+  const mes = mesDe(hoyISO());
+  const [clientes, movs, previos] = await Promise.all([leerClientes(), leerJSON(claveMes(mes), []), leerJSON(claveMes(mesAnterior(mes)), [])]);
+  return Object.assign(vistaAdmin(d || (await leerDatos())), { clientes, movimientos: movs.concat(previos), mesActual: mes, pagos: PAGOS });
+}
+
+Object.assign(acciones, {
+  async getTodo() { return vistaCompleta(); },
+
+  async getMovimientos(mes) {
+    if (!/^\d{4}-\d{2}$/.test(String(mes))) throw new Error("Mes inválido.");
+    return { mes, movimientos: await leerJSON(claveMes(mes), []) };
+  },
+
+  /** Registra una venta o una compra, mueve el stock y (si es venta con cliente) la suma a su ficha. */
+  async registrarMovimiento(m) {
+    return conCandado(async () => {
+      const tipo = m.tipo === "compra" ? "compra" : "venta";
+      const items = limpiarItems(m.items);
+      if (!items.length) throw new Error("Agregá al menos un producto.");
+      const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(m.fecha)) ? m.fecha : hoyISO();
+      const mov = {
+        id: nuevoId(tipo === "venta" ? "v" : "c"), tipo, fecha,
+        clienteId: tipo === "venta" ? String(m.clienteId || "") : "", clienteNombre: "",
+        proveedor: tipo === "compra" ? String(m.proveedor || "").trim() : "",
+        items, pago: PAGOS.includes(m.pago) ? m.pago : (tipo === "venta" ? "Efectivo" : ""),
+        total: items.reduce((s, it) => s + it.cant * it.precio, 0), nota: String(m.nota || "").trim(), creado: new Date().toISOString(),
+      };
+      const d = await leerDatos();
+      const clientes = await leerClientes();
+      if (mov.clienteId) {
+        const c = clientes.find((x) => x.id === mov.clienteId);
+        if (!c) throw new Error("Ese cliente ya no existe.");
+        mov.clienteNombre = c.nombre;
+        c.compras = c.compras || [];
+        c.compras.unshift({ movId: mov.id, mes: mesDe(fecha), fecha, total: mov.total, pago: mov.pago, items });
+        c.compras.sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+        await guardarClientes(clientes);
+      }
+      const clave = claveMes(mesDe(fecha));
+      const lista = await leerJSON(clave, []);
+      lista.unshift(mov);
+      lista.sort((a, b) => (a.fecha === b.fecha ? (a.creado < b.creado ? 1 : -1) : (a.fecha < b.fecha ? 1 : -1)));
+      await guardarJSON(clave, lista);
+      moverStock(d, items, tipo === "venta" ? -1 : 1);
+      await guardarDatos(d);
+      const v = await vistaCompleta(d);
+      v.movimiento = mov;
+      return v;
+    });
+  },
+
+  /** Borra un movimiento y deshace su efecto en el stock y en la ficha del cliente. */
+  async borrarMovimiento(id, mes) {
+    return conCandado(async () => {
+      const clave = claveMes(mes);
+      const lista = await leerJSON(clave, []);
+      const mov = lista.find((x) => x.id === id);
+      if (!mov) throw new Error("Ese movimiento ya no existe.");
+      await guardarJSON(clave, lista.filter((x) => x.id !== id));
+      const d = await leerDatos();
+      moverStock(d, mov.items, mov.tipo === "venta" ? 1 : -1);
+      await guardarDatos(d);
+      if (mov.clienteId) {
+        const clientes = await leerClientes();
+        const c = clientes.find((x) => x.id === mov.clienteId);
+        if (c) { c.compras = (c.compras || []).filter((x) => x.movId !== id); await guardarClientes(clientes); }
+      }
+      return vistaCompleta(d);
+    });
+  },
+
+  /** Alta o edición de cliente. El historial de compras lo maneja el servidor (no se pisa). */
+  async guardarCliente(c) {
+    if (!String((c && c.nombre) || "").trim()) throw new Error("Falta el nombre del cliente.");
+    return conCandado(async () => {
+      const clientes = await leerClientes();
+      const id = c.id || nuevoId("cl");
+      const previo = clientes.find((x) => x.id === id);
+      const cliente = {
+        id, nombre: String(c.nombre).trim(), telefono: String(c.telefono || "").replace(/[^\d+]/g, ""),
+        barrio: String(c.barrio || "").trim(), direccion: String(c.direccion || "").trim(), notas: String(c.notas || "").trim(),
+        creado: previo ? previo.creado : hoyISO(),
+        mascotas: (c.mascotas || []).filter((m) => String(m.nombre || "").trim()).map((m) => ({
+          id: m.id || nuevoId("m"), nombre: String(m.nombre).trim(), especie: m.especie === "gato" ? "gato" : "perro",
+          peso: numero(m.peso), actividad: numero(m.actividad) || 1, productoId: String(m.productoId || ""), etiqueta: String(m.etiqueta || ""),
+        })),
+        recordatorios: (c.recordatorios || []).filter((r) => String(r.texto || "").trim()).map((r) => ({
+          id: r.id || nuevoId("r"), fecha: /^\d{4}-\d{2}-\d{2}$/.test(String(r.fecha)) ? r.fecha : hoyISO(), texto: String(r.texto).trim(), hecho: !!r.hecho,
+        })),
+        compras: previo ? previo.compras || [] : [],
+      };
+      if (previo) clientes[clientes.indexOf(previo)] = cliente; else clientes.unshift(cliente);
+      await guardarClientes(clientes);
+      const v = await vistaCompleta();
+      v.cliente = cliente;
+      return v;
+    });
+  },
+
+  async borrarCliente(id) {
+    return conCandado(async () => {
+      await guardarClientes((await leerClientes()).filter((x) => x.id !== id));
+      return vistaCompleta();
+    });
+  },
+
+  /** Botones − / + del stock. */
+  async ajustarStock(id, etiqueta, delta) {
+    return conCandado(async () => {
+      const d = await leerDatos();
+      const p = d.productos.find((x) => x.id === id);
+      const o = p && p.opciones.find((x) => x.etiqueta === etiqueta);
+      if (!o) throw new Error("Ese producto cambió. Tocá ↻ para actualizar.");
+      o.stock = Math.max(0, (o.stock == null ? 0 : o.stock) + Math.round(Number(delta) || 0));
+      await guardarDatos(d);
+      return { id, etiqueta, stock: o.stock };
+    });
+  },
+});
+
 async function apiCall(fn, args, pin, ctx) {
   if (fn === "estadoAcceso") return estadoAcceso();
   if (fn === "login") return login((args || [])[0]);
@@ -276,6 +447,9 @@ async function apiCall(fn, args, pin, ctx) {
   if (!acciones[fn]) throw new Error("Función desconocida: " + fn);
   const a = (args || []).slice();
   if (fn === "subirImagen") a[3] = ctx;
+  // las que escriben el catálogo pasan por el candado (las de clientes/movimientos ya lo usan adentro)
+  const conCandadoAfuera = ["guardarCambios", "guardarProducto", "borrarProducto", "ajustarPrecios", "guardarPromo", "borrarPromo", "guardarAjustes"];
+  if (conCandadoAfuera.includes(fn)) return conCandado(() => acciones[fn].apply(null, a));
   return acciones[fn].apply(null, a);
 }
 

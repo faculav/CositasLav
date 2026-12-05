@@ -53,7 +53,9 @@ Referencia de estructura: altoqueraciones.com (diseño y textos propios).
 - Funciones de Vercel en `milo-admin/api/` + base Upstash Redis creada desde Vercel (Storage). Sin Google.
 - La web lee `https://milo-admin-nine.vercel.app/api/catalogo` (CONFIG.panelUrl); si falla usa copia local o el catálogo incluido.
 - Pensado para la mamá: PIN recordado + "Entrar con mi cara" (WebAuthn), guardado automático, letra grande,
-  "Hay / No hay" por tamaño (No hay = "Sin stock" en la web), botón "Pedir lo que falta a la distribuidora" (WhatsApp).
+  stock con − / + (baja con ventas, sube con compras), botón "Pedir lo que falta a la distribuidora" (WhatsApp).
+- Secciones: Inicio (resumen, para avisar, recordatorios, stock bajo) · Productos · Ventas (movimientos: ventas y compras
+  por mes) · Clientes (fichas con mascotas, consumo estimado, historial, pagos, recordatorios) · Más (promos y ajustes).
 - PIN con sal en Redis, 5 errores → bloqueo 10 min. Fotos subidas guardadas en Redis y servidas por `/api/foto`.
 
 ## Pendientes

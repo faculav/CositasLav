@@ -27,11 +27,27 @@ la web (miloraciones.vercel.app) empieza a tomar precios, "hay / no hay", promos
 
 ## Cómo lo usa la dueña
 
-- Abre el link, pone el PIN (o entra con la cara si lo activó) y está todo ahí.
-- **Precio:** lo cambia y se guarda solo.
-- **Hay / No hay:** un toque. "No hay" = en la web aparece "Sin stock".
-- **Pedir lo que falta a la distribuidora:** arma un WhatsApp con todo lo marcado "No hay"
-  (el número de la distribuidora se carga en Ajustes).
-- **Promos, productos nuevos con foto, ajustes de la tienda**, todo desde el mismo panel.
+Barra de abajo: **Inicio · Productos · Ventas · Clientes · Más**.
+
+- **Inicio:** vendido hoy y en el mes, botones grandes "+ Nueva venta / + Compra / + Cliente",
+  clientes **para avisar** (se les está terminando la comida, con botón de WhatsApp),
+  recordatorios del día y **stock bajo** (con "Pedir lo que falta a la distribuidora").
+- **Productos:** precio (se guarda solo) y **stock con − / +** (tocando el número se escribe;
+  "—" = no se cuenta). El stock **baja solo con cada venta y sube con cada compra**.
+- **Ventas (movimientos):** registrar ventas (cliente, productos, cómo pagó) y compras a la
+  distribuidora; lista por mes con totales; tocando uno se ve el detalle y se puede borrar
+  (el stock y la ficha del cliente vuelven a como estaban).
+- **Clientes:** ficha con celular, barrio, mascotas (especie, peso, qué come), consumo estimado
+  (g/día, cuánto le dura la bolsa, próxima compra), historial de compras, cuánto gastó, con qué
+  suele pagar, recordatorios y botones de WhatsApp / llamar / nueva venta.
+  El estado **Al día / Le toca en N días / Atrasado** sale de cada cuánto compra (o, si compró una
+  sola vez, de los kilos comprados y lo que comen sus mascotas).
+- **Más:** promociones y ajustes (dirección, horarios, WhatsApp, distribuidora, PIN, entrar con la cara).
 - PIN: 5 errores → bloqueo de 10 minutos. Si se olvida, en Upstash (Storage → la base →
   *Data Browser*) se borra la clave `milo:pin` y la próxima vez pide crear uno nuevo.
+
+## Datos guardados (Upstash Redis)
+
+- `milo:datos` → catálogo, promos y ajustes · `milo:clientes` → clientes con su historial
+- `milo:movs:AAAA-MM` → ventas y compras de cada mes · `milo:foto:<id>` → fotos subidas
+- `milo:pin`, `milo:fallos`, `milo:bloqueo`, `milo:candado` → acceso y control de escrituras
