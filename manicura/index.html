@@ -5,35 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nails Studio · Reservá tu turno</title>
 <meta name="description" content="Manicura personalizada. Semipermanente, kapping, soft gel y pies. Reservá tu turno online.">
+<link rel="icon" href="img/isotipo-a.png">
+<meta name="theme-color" content="#08070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
      COLORES DE LA MARCA: cambiá solo estas variables
      ========================================================= */
   :root{
-    --primario:#c76b8a;      /* color principal (botones, acentos) */
-    --primario-osc:#a4506d;  /* hover de botones */
-    --suave:#f8e9ee;         /* fondos suaves */
-    --fondo:#fffaf9;         /* fondo general */
-    --texto:#2e2329;
-    --texto-2:#6f5f67;
-    --borde:#ecdde3;
+    /* Colores sacados del logo de ABARU */
+    --azul:#4a8fca;
+    --lavanda:#b5abff;
+    --rosa:#e3b5dc;
+    --durazno:#ffbead;
+    --degrade:linear-gradient(100deg,var(--azul),var(--lavanda) 55%,var(--durazno));
+    --primario:#b5abff;      /* acento (textos destacados, bordes activos) */
+    --primario-osc:#9d90f5;
+    --suave:#1a1722;         /* fondos suaves */
+    --card:#121017;          /* tarjetas */
+    --fondo:#08070a;         /* fondo general (negro del logo) */
+    --texto:#f3eefa;
+    --texto-2:#a39cb3;
+    --borde:#2a2533;
     --wa:#25d366;
     --radio:18px;
-    --sombra:0 10px 30px rgba(120,60,80,.10);
+    --sombra:0 14px 40px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.2}
+  body{font-family:Jost,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.2}
   a{color:inherit}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
-  .btn-p{background:var(--primario);color:#fff}
-  .btn-p:hover{background:var(--primario-osc)}
-  .btn-s{background:#fff;color:var(--texto);border:1px solid var(--borde)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;border:0;font:600 15px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+  .btn-p{background:var(--degrade);color:#120f18}
+  .btn-p:hover{filter:brightness(1.08);box-shadow:0 6px 24px rgba(181,171,255,.35)}
+  .btn-s{background:var(--card);color:var(--texto);border:1px solid var(--borde)}
   .btn-s:hover{border-color:var(--primario);color:var(--primario)}
   .btn-wa{background:var(--wa);color:#fff}
   .btn-wa:hover{filter:brightness(.95)}
@@ -41,11 +50,12 @@
   svg.i{width:18px;height:18px;flex:none}
 
   /* Header */
-  header{position:sticky;top:0;z-index:20;background:rgba(255,250,249,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
+  header{position:sticky;top:0;z-index:20;background:rgba(8,7,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Playfair Display",serif;font-size:20px;font-weight:600}
-  .logo{width:40px;height:40px;border-radius:50%;background:var(--primario);color:#fff;display:grid;place-items:center;font-size:15px;overflow:hidden;flex:none}
-  .logo img{width:100%;height:100%;object-fit:cover}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600}
+  .logo{width:40px;height:40px;display:grid;place-items:center;font-size:15px;flex:none}
+  .logo img{width:100%;height:100%;object-fit:contain}
+  .marca span:last-child{letter-spacing:.18em;font-size:22px}
   nav a{text-decoration:none;color:var(--texto-2);font-size:14px;margin-left:22px}
   nav a:hover{color:var(--primario)}
   @media(max-width:700px){nav a:not(.btn){display:none}}
@@ -53,11 +63,13 @@
 
   /* Hero */
   .hero{padding:56px 0 40px;text-align:center}
-  .hero .logo{width:108px;height:108px;font-size:34px;margin:0 auto 18px;box-shadow:var(--sombra);border:4px solid #fff}
-  .hero h1{font-size:clamp(34px,6vw,52px)}
+  .hero{position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(closest-side,rgba(181,171,255,.16),transparent),radial-gradient(closest-side at 70% 60%,rgba(255,190,173,.10),transparent);pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero h1 img{width:min(560px,92%);height:auto;display:block;margin:0 auto}
   .hero p.tag{color:var(--texto-2);max-width:520px;margin:12px auto 0;font-size:17px}
-  .rating{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--borde);font-size:14px;text-decoration:none}
-  .rating b{color:#e0a100;letter-spacing:1px}
+  .rating{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--borde);font-size:14px;text-decoration:none}
+  .rating b{color:var(--durazno);letter-spacing:1px}
   .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
   .info-chips{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:28px;color:var(--texto-2);font-size:14px}
   .info-chips span{display:inline-flex;align-items:center;gap:6px}
@@ -69,23 +81,24 @@
 
   /* Servicios */
   .grid-serv{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-  .serv{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+  .serv{background:var(--card);border:1px solid var(--borde);border-radius:var(--radio);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
   .serv:hover{box-shadow:var(--sombra);transform:translateY(-2px)}
   .serv h3{font-size:20px}
   .serv .desc{color:var(--texto-2);font-size:14px;flex:1}
   .serv .meta{display:flex;justify-content:space-between;align-items:end;gap:10px}
-  .serv .precio{font-size:22px;font-weight:600;color:var(--primario)}
+  .serv .precio{font-size:24px;font-weight:600;background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
   .serv .dur,.serv .sena{font-size:13px;color:var(--texto-2)}
   .serv .btn{padding:10px 16px;font-size:14px}
   .nota{text-align:center;color:var(--texto-2);font-size:14px;margin-top:20px}
 
   /* Galería */
-  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-  .galeria div{aspect-ratio:1;border-radius:14px;background:var(--suave) center/cover;display:grid;place-items:center;color:var(--primario);font-size:13px}
+  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .galeria div{aspect-ratio:1;border-radius:14px;background:var(--suave) center/cover;display:grid;place-items:center;color:var(--texto-2);font-size:13px;border:1px solid var(--borde)}
+  .galeria div img{height:34%;opacity:.35}
 
   /* Agenda */
   #agenda{background:var(--suave)}
-  .agenda{background:#fff;border-radius:24px;box-shadow:var(--sombra);max-width:760px;margin:0 auto;overflow:hidden}
+  .agenda{background:var(--card);border:1px solid var(--borde);border-radius:24px;box-shadow:var(--sombra);max-width:760px;margin:0 auto;overflow:hidden}
   .pasos{display:flex;border-bottom:1px solid var(--borde)}
   .pasos div{flex:1;padding:14px 6px;text-align:center;font-size:13px;color:var(--texto-2);border-bottom:3px solid transparent}
   .pasos div.act{color:var(--primario);border-color:var(--primario);font-weight:600}
@@ -98,8 +111,8 @@
   .op:hover{border-color:var(--primario)}
   .op.sel{border-color:var(--primario);background:var(--suave)}
   .op .check{width:22px;height:22px;border-radius:50%;border:2px solid var(--borde);flex:none;display:grid;place-items:center}
-  .op.sel .check{background:var(--primario);border-color:var(--primario)}
-  .op.sel .check::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .op.sel .check{background:var(--degrade);border-color:transparent}
+  .op.sel .check::after{content:"";width:6px;height:10px;border:solid #120f18;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
   .op .t{flex:1}
   .op .t b{display:block;font-weight:600}
   .op .t small{color:var(--texto-2)}
@@ -111,25 +124,25 @@
 
   .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
   .cal-head b{font-size:17px;text-transform:capitalize}
-  .cal-head button{width:38px;height:38px;border-radius:50%;border:1px solid var(--borde);background:#fff;cursor:pointer;font-size:18px}
+  .cal-head button{width:38px;height:38px;border-radius:50%;border:1px solid var(--borde);background:var(--card);color:var(--texto);cursor:pointer;font-size:18px}
   .cal-head button:disabled{opacity:.3;cursor:default}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
   .cal .dn{font-size:12px;color:var(--texto-2);padding:4px 0;font-weight:600}
-  .cal button{aspect-ratio:1;border:0;border-radius:12px;background:var(--suave);font:500 15px Inter,sans-serif;cursor:pointer;color:var(--texto)}
+  .cal button{aspect-ratio:1;border:0;border-radius:12px;background:var(--suave);font:500 15px Jost,sans-serif;cursor:pointer;color:var(--texto)}
   .cal button:hover:not(:disabled){outline:2px solid var(--primario)}
-  .cal button:disabled{background:transparent;color:#cbbcc3;cursor:default;text-decoration:line-through}
-  .cal button.sel{background:var(--primario);color:#fff}
+  .cal button:disabled{background:transparent;color:#4a4456;cursor:default;text-decoration:line-through}
+  .cal button.sel{background:var(--degrade);color:#120f18;font-weight:600}
   .cal button.hoy{font-weight:700}
   .horas-tit{margin:22px 0 10px;font-weight:600}
   .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-  .horas button{padding:11px 0;border-radius:10px;border:1.5px solid var(--borde);background:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+  .horas button{padding:11px 0;border-radius:10px;border:1.5px solid var(--borde);background:var(--card);color:var(--texto);font:500 14px Jost,sans-serif;cursor:pointer}
   .horas button:hover{border-color:var(--primario)}
-  .horas button.sel{background:var(--primario);border-color:var(--primario);color:#fff}
+  .horas button.sel{background:var(--degrade);border-color:transparent;color:#120f18;font-weight:600}
   .vacio{color:var(--texto-2);font-size:14px}
 
   .form{display:grid;gap:14px}
   .form label{display:grid;gap:6px;font-size:14px;font-weight:500}
-  .form input,.form textarea{padding:13px 14px;border:1.5px solid var(--borde);border-radius:12px;font:15px Inter,sans-serif;background:#fff;color:var(--texto)}
+  .form input,.form textarea{padding:13px 14px;border:1.5px solid var(--borde);border-radius:12px;font:15px Jost,sans-serif;background:var(--card);color:var(--texto)}
   .form input:focus,.form textarea:focus{outline:none;border-color:var(--primario)}
   .form textarea{min-height:80px;resize:vertical}
   .resumen{background:var(--suave);border-radius:14px;padding:16px 18px;font-size:14px;display:grid;gap:6px}
@@ -138,29 +151,32 @@
   .aviso{font-size:13px;color:var(--texto-2)}
 
   .listo{text-align:center;padding:20px 0}
-  .listo .ico{width:70px;height:70px;border-radius:50%;background:var(--suave);color:var(--primario);display:grid;place-items:center;margin:0 auto 14px;font-size:32px}
+  .listo .ico{width:90px;height:90px;margin:0 auto 10px}
+  .listo .ico img{height:100%}
+  .sec-tit h2::before{content:"";display:block;width:26px;height:26px;margin:0 auto 6px;background:url(img/destello.png) center/contain no-repeat}
+  .sec-tit h2{font-size:clamp(32px,4.5vw,42px)!important;font-weight:600}
   .listo p{color:var(--texto-2);max-width:420px;margin:8px auto 20px}
 
   /* Reseñas */
   .resenas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-  .resena{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:20px}
-  .resena .est{color:#e0a100;letter-spacing:2px}
+  .resena{background:var(--card);border:1px solid var(--borde);border-radius:var(--radio);padding:20px}
+  .resena .est{color:var(--durazno);letter-spacing:2px}
   .resena p{margin:8px 0 12px;font-size:15px}
   .resena small{color:var(--texto-2)}
 
   /* Ubicación */
   .ubic{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:stretch}
   @media(max-width:760px){.ubic{grid-template-columns:1fr}}
-  .ubic .card{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:24px;display:grid;gap:16px;align-content:start}
-  .ubic .card h3{font-size:18px;font-family:Inter,sans-serif}
+  .ubic .card{background:var(--card);border:1px solid var(--borde);border-radius:var(--radio);padding:24px;display:grid;gap:16px;align-content:start}
+  .ubic .card h3{font-size:18px;font-family:Jost,sans-serif}
   .horario{font-size:14px;display:grid;gap:4px}
   .horario div{display:flex;justify-content:space-between}
   .horario .cerrado{color:var(--texto-2)}
-  .ubic iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var(--radio)}
+  .ubic iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var(--radio);filter:invert(.9) hue-rotate(200deg) saturate(.6)}
 
   footer{padding:30px 0 90px;text-align:center;color:var(--texto-2);font-size:13px;border-top:1px solid var(--borde)}
   footer .redes{display:flex;gap:12px;justify-content:center;margin-bottom:12px}
-  footer .redes a{width:42px;height:42px;border-radius:50%;border:1px solid var(--borde);display:grid;place-items:center;background:#fff}
+  footer .redes a{width:42px;height:42px;border-radius:50%;border:1px solid var(--borde);display:grid;place-items:center;background:var(--card)}
   footer .redes a:hover{color:var(--primario);border-color:var(--primario)}
 
   .wa-flot{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30;transition:.2s}
@@ -186,8 +202,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="logo" data-logo></div>
-      <h1 data-nombre></h1>
+      <h1><img src="img/logo-abaru.png" alt="ABARU · soft beauty care &amp; design" width="1075" height="550"></h1>
       <p class="tag" data-slogan></p>
       <a href="#resenas" class="rating" id="rating"></a>
       <div class="ctas">
@@ -287,7 +302,7 @@
         <!-- Listo -->
         <div class="paso" data-paso="4">
           <div class="listo">
-            <div class="ico">✓</div>
+            <div class="ico"><img src="img/destello.png" alt=""></div>
             <h3>¡Casi listo!</h3>
             <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno a la brevedad.</p>
             <button class="btn btn-s" id="otra">Hacer otra reserva</button>
@@ -298,7 +313,7 @@
   </section>
 
   <!-- RESEÑAS -->
-  <section id="resenas">
+  <section id="resenas" hidden>
     <div class="wrap">
       <div class="sec-tit"><h2>Lo que dicen las clientas</h2></div>
       <div class="resenas" id="lista-resenas"></div>
@@ -341,29 +356,29 @@
    CONFIGURACIÓN: todo lo del negocio se edita acá
    ========================================================= */
 const CONFIG = {
-  nombre: "Nails Studio",
-  iniciales: "NS",                 // se muestran si no hay logo
-  logo: "",                        // ej: "img/logo.png" (dejar "" para usar iniciales)
-  slogan: "Manicura personalizada. Cada diseño hecho a tu medida.",
-  whatsapp: "59899000000",         // código de país + número, sin + ni espacios
-  instagram: "https://instagram.com/",
-  zona: "Ciudad de la Costa, Canelones",
-  direccion: "Calle y número, Ciudad de la Costa, Canelones",
-  mapsLink: "https://maps.google.com/?q=Ciudad+de+la+Costa",
-  mapaEmbed: "Ciudad de la Costa, Canelones, Uruguay", // texto que se busca en el mapa
+  nombre: "ABARU",
+  iniciales: "A",
+  logo: "img/isotipo-a.png",       // ícono chico del encabezado
+  slogan: "Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar.",
+  whatsapp: "59899000000",         // ⚠️ PENDIENTE: código de país + número, sin + ni espacios
+  instagram: "https://instagram.com/", // ⚠️ PENDIENTE
+  zona: "Lomas de Solymar, Canelones",
+  direccion: "Lomas de Solymar, km 26 sobre Giannattasio (Manzana 305, Solar 7)",
+  mapsLink: "https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones",
+  mapaEmbed: "Lomas de Solymar, Ciudad de la Costa, Canelones, Uruguay",
   moneda: "$",
   notaPrecios: "Los precios pueden variar según diseño y largo. Consultá por WhatsApp.",
-  rating: { puntaje: "5.0", cantidad: 17 },
+  rating: null,                    // ej: { puntaje: "5.0", cantidad: 17 } cuando haya reseñas reales
 
-  // Horario de atención por día (0=domingo ... 6=sábado). null = cerrado.
+  // Horario por día (0=domingo ... 6=sábado). Cada día puede tener varias franjas. [] = cerrado.
   horario: {
-    0: null,
-    1: ["08:30", "19:00"],
-    2: ["08:30", "19:00"],
-    3: ["08:30", "19:00"],
-    4: ["08:30", "19:00"],
-    5: ["08:30", "19:00"],
-    6: null,
+    0: [],
+    1: [["08:00", "11:00"], ["18:30", "21:30"]],
+    2: [["18:30", "21:30"]],
+    3: [["18:30", "21:30"]],
+    4: [["18:30", "21:30"]],
+    5: [["08:00", "11:00"], ["18:30", "21:30"]],
+    6: [["09:00", "19:00"]],
   },
   intervaloMin: 30,            // cada cuántos minutos se ofrece un turno
   anticipacionHoras: 3,        // no se puede reservar con menos de X horas
@@ -374,23 +389,20 @@ const CONFIG = {
   // Turnos ya ocupados (opcional): { "AAAA-MM-DD": ["10:00", "15:30"] }
   ocupados: {},
 
+  // ⚠️ Duraciones estimadas: ajustarlas con ella (min = minutos que ocupa el turno)
   servicios: [
-    { nombre: "Esmaltado semipermanente", desc: "Esmaltado de larga duración con brillo intenso.", min: 30, precio: 900, sena: 200 },
-    { nombre: "Kapping", desc: "Capa de refuerzo sobre la uña natural para que crezca fuerte.", min: 90, precio: 1000, sena: 400 },
-    { nombre: "Esculpidas soft gel", desc: "Extensión con tips de soft gel, liviana y natural.", min: 90, precio: 1100, sena: 500 },
-    { nombre: "Semipermanente en pies", desc: "Esmaltado semipermanente para pies.", min: 60, precio: 1100, sena: 400 },
-    { nombre: "Extensión en pies", desc: "Reconstrucción y extensión de uñas de los pies.", min: 90, precio: 1400, sena: 0 },
-    { nombre: "Retiro de otro lugar", desc: "Retiro prolijo de trabajos hechos en otro salón.", min: 30, precio: 400, sena: 0 },
+    { nombre: "Uñas acrílicas", desc: "Extensión en acrílico con el largo y la forma que quieras.", min: 120, precio: 1350, sena: 0 },
+    { nombre: "Soft gel", desc: "Extensión con tips de soft gel, liviana y natural.", min: 90, precio: 1100, sena: 0 },
+    { nombre: "Kapping", desc: "Capa de refuerzo sobre tu uña natural para que crezca fuerte.", min: 90, precio: 950, sena: 0 },
+    { nombre: "Esmaltado semipermanente", desc: "Esmaltado de larga duración con brillo intenso.", min: 60, precio: 800, sena: 0 },
+    { nombre: "Manicuría rusa + esmaltado común", desc: "Limpieza profunda de cutículas y esmaltado tradicional.", min: 60, precio: 550, sena: 0 },
   ],
 
-  // Fotos de trabajos (rutas o URLs). Si está vacío se muestran recuadros de ejemplo.
+  // Fotos de trabajos (ej: "img/trabajo1.jpg"). Si está vacío se muestran recuadros de ejemplo.
   galeria: [],
 
-  resenas: [
-    { nombre: "Clienta", texto: "Hermoso trabajo, súper prolija y atenta. ¡Volveré!", fecha: "Nov 2026" },
-    { nombre: "Clienta", texto: "Me duraron un montón, el diseño quedó tal cual lo pedí.", fecha: "Nov 2026" },
-    { nombre: "Clienta", texto: "Muy buena atención y el lugar re lindo. Recomendadísima.", fecha: "Dic 2026" },
-  ],
+  // Reseñas reales de clientas. Si está vacío, la sección no se muestra.
+  resenas: [],
 };
 
 /* =========================================================
@@ -420,14 +432,18 @@ $$("[data-ig]").forEach(e => e.href = CONFIG.instagram);
 $$("[data-maps]").forEach(e => e.href = CONFIG.mapsLink);
 $("#mapa").src = "https://maps.google.com/maps?q=" + encodeURIComponent(CONFIG.mapaEmbed) + "&z=15&output=embed";
 $("#anio").textContent = new Date().getFullYear();
-$("#rating").innerHTML = `<b>★★★★★</b> ${CONFIG.rating.puntaje} · ${CONFIG.rating.cantidad} reseñas`;
+if (CONFIG.rating) $("#rating").innerHTML = `<b>★★★★★</b> ${CONFIG.rating.puntaje} · ${CONFIG.rating.cantidad} reseñas`;
+else $("#rating").remove();
+$("#resenas").hidden = !CONFIG.resenas.length;
 
 // Horario
-const abiertos = Object.entries(CONFIG.horario).filter(([,h]) => h);
-$("#chip-horario").textContent = abiertos.length ? `${DIAS[abiertos[0][0]]} a ${DIAS[abiertos.at(-1)[0]]} · ${abiertos[0][1][0]} a ${abiertos[0][1][1]}` : "";
+const franjas = d => CONFIG.horario[d] || [];
+const abiertos = [1,2,3,4,5,6,0].filter(d => franjas(d).length);
+$("#chip-horario").textContent = abiertos.length ? `${DIAS[abiertos[0]]} a ${DIAS[abiertos.at(-1)].toLowerCase()} · ver horarios` : "";
+$("#chip-horario").parentElement.outerHTML = `<a href="#ubicacion" style="display:inline-flex;align-items:center;gap:6px">${$("#chip-horario").parentElement.innerHTML}</a>`;
 $("#horario").innerHTML = [1,2,3,4,5,6,0].map(d => {
-  const h = CONFIG.horario[d];
-  return `<div class="${h ? "" : "cerrado"}"><span>${DIAS[d]}</span><span>${h ? h[0] + " – " + h[1] : "Cerrado"}</span></div>`;
+  const f = franjas(d);
+  return `<div class="${f.length ? "" : "cerrado"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r[0] + " – " + r[1]).join(" y ") : "Cerrado"}</span></div>`;
 }).join("");
 
 // Servicios
@@ -446,7 +462,7 @@ $("#lista-servicios").innerHTML = CONFIG.servicios.map((s,i) => `
 
 // Galería
 $("#galeria").innerHTML = (CONFIG.galeria.length ? CONFIG.galeria : Array(8).fill(""))
-  .map(src => src ? `<div style="background-image:url('${esc(src)}')"></div>` : `<div>Foto</div>`).join("");
+  .map(src => src ? `<div style="background-image:url('${esc(src)}')"></div>` : `<div><img src="img/destello.png" alt=""></div>`).join("");
 
 // Reseñas
 $("#lista-resenas").innerHTML = CONFIG.resenas.map(r => `
@@ -502,18 +518,20 @@ document.addEventListener("click", e => {
 });
 
 function horariosDelDia(d){
-  const h = CONFIG.horario[d.getDay()];
-  if (!h || CONFIG.diasCerrados.includes(iso(d))) return [];
-  const [ini, fin] = [aMin(h[0]), aMin(h[1])], largo = Math.max(totMin(), CONFIG.intervaloMin);
+  if (CONFIG.diasCerrados.includes(iso(d))) return [];
+  const largo = Math.max(totMin(), CONFIG.intervaloMin);
   const ocupados = (CONFIG.ocupados[iso(d)] || []).map(aMin);
   const ahora = new Date(), minimo = ahora.getTime() + CONFIG.anticipacionHoras * 3600e3;
   const res = [];
+  for (const [hi, hf] of franjas(d.getDay())) {
+  const [ini, fin] = [aMin(hi), aMin(hf)];
   for (let m = ini; m + largo <= fin; m += CONFIG.intervaloMin) {
     const t = new Date(d); t.setHours(0, m, 0, 0);
     if (t.getTime() < minimo) continue;
     // descartar si se superpone con un turno ocupado (se asume bloque de "intervaloMin")
     if (ocupados.some(o => m < o + CONFIG.intervaloMin && o < m + largo)) continue;
     res.push(aHora(m));
+  }
   }
   return res;
 }
