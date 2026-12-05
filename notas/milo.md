@@ -52,6 +52,9 @@ Referencia de estructura: altoqueraciones.com (diseño y textos propios).
 ## Panel de administración (`milo-admin/` + `milo-backend/`)
 - `milo-backend/Code.gs` (API: GET ?api=catalogo para la web, POST {fn,args,pin} para el admin) y `Semilla.gs` (catálogo inicial, generado con `milo/herramientas/generar_semilla.js`).
 - `milo-admin/index.html` + `config.js` (`window.MILO_API` = URL /exec; si está vacía la pide y la guarda en el navegador).
+- Pensado para la mamá: guardado automático (sin botón Guardar), PIN recordado en el celular, letra grande y
+  "Entrar con mi cara" (WebAuthn: Face ID / huella del celular; desbloquea el PIN guardado en ese celular).
+- Links: web https://miloraciones.vercel.app · admin https://milo-admin-nine.vercel.app (Vercel, desde `main`).
 - Panel con PIN (hash en Script Properties; 5 errores → bloqueo 10 min): precios, stock, visible/destacado,
   alta/edición de productos con foto (Drive), ajuste % por marca/categoría, promos con imagen/fechas/descuento, ajustes.
 - La web lee `<URL /exec>?api=catalogo` vía `catalogo-remoto.js` (CONFIG.panelUrl en productos.js).

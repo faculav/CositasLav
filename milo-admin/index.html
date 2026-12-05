@@ -21,7 +21,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   html, body { background: #fff; }
-  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--negro); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--negro); font-size: 16.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; border: 0; background: none; }
   img { display: block; max-width: 100%; }
@@ -29,17 +29,17 @@
   .envoltura { max-width: 860px; margin: 0 auto; padding: 0 16px; }
 
   /* botones y campos */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap; }
   .btn-verde { background: var(--verde-btn); color: #fff; }
   .btn-negro { background: var(--negro); color: #fff; }
   .btn-gris { background: var(--sup); color: var(--negro); }
   .btn-rojo { background: var(--rojo-suave); color: var(--rojo); }
-  .btn-chico { min-height: 38px; padding: 0 14px; font-size: 13.5px; }
+  .btn-chico { min-height: 44px; padding: 0 16px; font-size: 15px; }
   .btn-ancho { width: 100%; }
   .btn:disabled { opacity: .5; cursor: default; }
-  .redondo { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sup); flex: none; }
+  .redondo { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--sup); flex: none; }
   .redondo.on { background: var(--verde-btn); color: #fff; }
-  input, select, textarea { width: 100%; background: var(--sup); border: 1px solid transparent; border-radius: 12px; padding: 11px 14px; }
+  input, select, textarea { width: 100%; background: var(--sup); border: 2px solid transparent; border-radius: 14px; padding: 13px 15px; font-size: 16px; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--verde); background: #fff; }
   textarea { resize: vertical; min-height: 70px; }
   label.campo { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gris); }
@@ -65,6 +65,11 @@
   .pin { text-align: center; font-size: 26px; letter-spacing: .4em; font-weight: 800; padding: 14px; }
   .error { color: var(--rojo); font-weight: 700; font-size: 13.5px; }
 
+  /* entrar con la cara */
+  .cara-ico { width: 96px; height: 96px; margin: 4px auto 0; border-radius: 28px; background: var(--verde-suave); color: var(--verde-osc); display: grid; place-items: center; }
+  .cara-ico svg { width: 60px; height: 60px; }
+  .link { color: var(--gris); font-weight: 700; text-decoration: underline; font-size: 15px; }
+
   /* vistas */
   .vista { padding-top: 18px; }
   .titulo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
@@ -76,7 +81,7 @@
   .buscar input { padding-left: 42px; border-radius: 999px; }
   .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--sup); font-size: 13px; font-weight: 600; }
+  .chip { flex: none; min-height: 42px; padding: 0 16px; border-radius: 999px; background: var(--sup); font-size: 15px; font-weight: 600; }
   .chip.on { background: var(--negro); color: #fff; }
   .resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
   .dato { background: var(--sup); border-radius: 14px; padding: 10px 12px; }
@@ -90,20 +95,25 @@
   .prod.oculto { opacity: .55; }
   .prod-cab { display: flex; gap: 12px; align-items: center; }
   .prod-foto { width: 56px; height: 56px; border-radius: 12px; background: #fff; object-fit: contain; flex: none; }
-  .prod-nombre { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
-  .prod-sub { font-size: 12.5px; color: var(--gris); }
+  .prod-nombre { font-weight: 700; font-size: 16.5px; line-height: 1.25; }
+  .prod-sub { font-size: 14px; color: var(--gris); }
   .prod-info { flex: 1; min-width: 0; }
   .prod-botones { display: flex; gap: 6px; }
   .opts { display: grid; gap: 6px; }
-  .opt { display: grid; grid-template-columns: 1fr 110px 92px; gap: 8px; align-items: center; background: #fff; border-radius: 12px; padding: 6px 6px 6px 12px; }
-  .opt-nombre { font-weight: 600; font-size: 13.5px; }
-  .opt input { padding: 8px 10px; font-size: 14px; background: var(--sup); }
-  .opt input.cambiado { border-color: var(--verde); background: var(--verde-suave); }
+  .opt { display: grid; grid-template-columns: 1fr 118px 104px; gap: 8px; align-items: center; background: #fff; border-radius: 12px; padding: 6px 6px 6px 12px; }
+  .opt-nombre { font-weight: 700; font-size: 15.5px; }
+  .opt input { padding: 11px 12px; font-size: 17px; font-weight: 700; background: var(--sup); }
+  .opt input.cambiado { border-color: #E3B341; background: #FFF8E6; }
+  .opt input.guardado { border-color: var(--verde); background: var(--verde-suave); }
   .opt input.sin-stock { border-color: var(--rojo); background: var(--rojo-suave); }
-  .opt-cab { display: grid; grid-template-columns: 1fr 110px 92px; gap: 8px; padding: 0 6px 0 12px; font-size: 11.5px; font-weight: 700; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+  .opt-cab { display: grid; grid-template-columns: 1fr 118px 104px; gap: 8px; padding: 0 6px 0 12px; font-size: 13px; font-weight: 700; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
   .mas { display: flex; justify-content: center; margin: 16px 0; }
   .vacio { text-align: center; color: var(--gris); padding: 30px 10px; }
 
+  /* indicador de guardado automático */
+  .estado-guardado { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); z-index: 30; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--negro); color: #fff; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); white-space: nowrap; }
+  .estado-guardado.ok { background: var(--verde-btn); }
+  .estado-guardado.mal { background: var(--rojo); white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 32px); }
   /* barra de guardar */
   .guardar { position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 30; max-width: 836px; margin: 0 auto; display: flex; align-items: center; gap: 12px; background: var(--negro); color: #fff; border-radius: 999px; padding: 8px 8px 8px 20px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
   .guardar span { flex: 1; font-weight: 600; font-size: 14px; }
@@ -157,7 +167,7 @@
   @keyframes girar { to { transform: rotate(360deg); } }
 
   @media (max-width: 520px) {
-    .opt, .opt-cab { grid-template-columns: 1fr 96px 76px; }
+    .opt, .opt-cab { grid-template-columns: 1fr 104px 88px; }
     .promo { grid-template-columns: 96px 1fr; }
     .pres { grid-template-columns: 1fr .7fr .9fr .7fr 36px; }
     .resumen .dato b { font-size: 17px; }
@@ -176,12 +186,35 @@
     <h1 id="loginTitulo">Ingresá tu PIN</h1>
     <p id="loginTexto">Para cambiar precios, stock, promos y ajustes de la web.</p>
     <label class="campo" id="campoApi" hidden style="text-align:left"><span>Dirección de los datos (URL de Google Apps Script que termina en /exec)</span><input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
-    <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" required>
+    <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]*" maxlength="8" placeholder="••••" required>
     <input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Repetí el PIN" hidden>
     <p class="error" id="loginError" hidden></p>
     <button class="btn btn-negro btn-ancho" id="btnEntrar">Entrar</button>
   </form>
 </section>
+
+<!-- ── Entrar con la cara (Face ID / huella del celular) ── -->
+<section class="login" id="pantallaCara" hidden>
+  <div class="login-caja">
+    <div class="cara-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1"/><path d="M9 15.5a4 4 0 0 0 6 0"/></svg></div>
+    <h1>¡Hola!</h1>
+    <p>Tocá el botón y mirá el celular para entrar.</p>
+    <p class="error" id="caraError" hidden></p>
+    <button class="btn btn-verde btn-ancho" id="btnCara" type="button">Entrar con mi cara</button>
+    <button class="link" id="btnUsarPin" type="button">Prefiero poner el PIN</button>
+  </div>
+</section>
+
+<!-- ── Ofrecer activar la cara después del PIN ── -->
+<div class="fondo" id="hojaOfrecerCara" hidden>
+  <div class="hoja" style="text-align:center">
+    <div class="cara-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1"/><path d="M9 15.5a4 4 0 0 0 6 0"/></svg></div>
+    <h3>¿Entrar con tu cara la próxima vez?</h3>
+    <p class="ayuda" style="font-size:15px">Así no tenés que acordarte del PIN: tocás un botón, mirás el celular y listo. (En algunos celulares se usa la huella.)</p>
+    <button class="btn btn-verde btn-ancho" id="btnActivarCara" type="button">Sí, activar</button>
+    <button class="link" id="btnNoCara" type="button">Ahora no</button>
+  </div>
+</div>
 
 <!-- ── App ─────────────────────────────────────────── -->
 <div id="app" hidden>
@@ -215,10 +248,10 @@
       <label class="buscar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="buscar" placeholder="Buscar por nombre o marca"></label>
       <div class="chips" id="chipsCat"></div>
     </div>
-    <div class="opt-cab" aria-hidden="true"><span>Presentación</span><span>Precio $</span><span>Stock</span></div>
+    <div class="opt-cab" aria-hidden="true"><span>Tamaño</span><span>Precio $</span><span>Cantidad</span></div>
     <div class="lista" id="listaProductos"></div>
     <div class="mas"><button class="btn btn-gris" id="btnMas" hidden>Ver más</button></div>
-    <p class="ayuda" style="text-align:center;margin-bottom:12px">Stock vacío = sin control (siempre disponible). Stock 0 = "Sin stock" en la web.</p>
+    <p class="ayuda" style="text-align:center;margin-bottom:12px;font-size:14px">Los cambios se guardan solos. Cantidad: dejala vacía si no querés contar; si ponés 0, en la web aparece "Sin stock".</p>
   </main>
 
   <!-- Promos -->
@@ -247,6 +280,11 @@
       <label class="campo"><span>Dirección de la web</span><input name="sitio" placeholder="https://…"><span class="ayuda">Sirve para ver las fotos de los productos acá en el panel.</span></label>
       <button class="btn btn-verde">Guardar ajustes</button>
     </form>
+    <div class="bloque" id="bloqueCara" hidden>
+      <h3>Entrar con la cara</h3>
+      <p class="ayuda" id="txtCara"></p>
+      <button class="btn btn-verde" id="btnCaraAjustes" type="button"></button>
+    </div>
     <form class="bloque" id="formPin">
       <h3>Cambiar PIN</h3>
       <div class="fila-campos">
@@ -266,11 +304,7 @@
     </div>
   </main>
 
-  <div class="guardar" id="barraGuardar" hidden>
-    <span id="txtCambios">0 cambios sin guardar</span>
-    <button class="btn btn-gris btn-chico" id="btnDescartar">Descartar</button>
-    <button class="btn btn-verde btn-chico" id="btnGuardar">Guardar</button>
-  </div>
+  <div class="estado-guardado" id="estadoGuardado" role="status" aria-live="polite" hidden></div>
 
   <nav class="nav">
     <button class="on" data-vista="vProductos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 8h13l-1 12h-11Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Productos</span></button>
@@ -291,7 +325,7 @@
     <label class="campo"><span>Descripción <b>(opcional)</b></span><input name="desc" placeholder="Ej.: Pollo y arroz, alta digestibilidad"></label>
     <div>
       <p class="campo" style="margin-bottom:6px"><span>Presentaciones</span></p>
-      <div class="pres pres-cab"><span>Nombre</span><span>Kg</span><span>Precio $</span><span>Stock</span><span></span></div>
+      <div class="pres pres-cab"><span>Tamaño</span><span>Kg</span><span>Precio $</span><span>Cantidad</span><span></span></div>
       <div id="listaPres" style="display:grid;gap:6px;margin-top:6px"></div>
       <button type="button" class="btn btn-gris btn-chico" id="btnAgregarPres" style="margin-top:8px">+ Presentación</button>
     </div>
@@ -379,7 +413,7 @@
   var PIN = "";
   var pendientes = { opciones: {}, productos: {} };
   var filtro = { texto: "", cat: "", mostrar: 30 };
-  try { PIN = sessionStorage.getItem("milo-pin") || ""; } catch (e) {}
+  try { PIN = localStorage.getItem("milo-pin") || ""; } catch (e) {}
 
   /* ---------- utilidades ---------- */
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -458,19 +492,21 @@
     $("#btnEntrar").disabled = true;
     api("login", [pin]).then(function () {
       PIN = pin;
-      try { sessionStorage.setItem("milo-pin", pin); } catch (x) {}
+      try { localStorage.setItem("milo-pin", pin); } catch (x) {}
       entrar();
     }).catch(function (x) { err.textContent = x.message; err.hidden = false; })
       .then(function () { $("#btnEntrar").disabled = false; });
   });
   function entrar() {
     conCarga(api("getAdmin")).then(function (d) {
-      $("#login").hidden = true; $("#app").hidden = false;
+      $("#login").hidden = true; $("#pantallaCara").hidden = true; $("#app").hidden = false;
       cargarDatos(d);
+      pintarBloqueCara();
+      ofrecerCara();
     }).catch(function () { salir(true); });
   }
   function salir(vencida) {
-    PIN = ""; try { sessionStorage.removeItem("milo-pin"); } catch (x) {}
+    PIN = ""; try { localStorage.removeItem("milo-pin"); } catch (x) {}
     $("#app").hidden = true; $("#login").hidden = false; $("#pin").value = ""; $("#pin2").value = "";
     if (vencida) { $("#loginError").textContent = "Volvé a ingresar el PIN."; $("#loginError").hidden = false; }
     prepararLogin();
@@ -552,7 +588,7 @@
           var stock = po.stock !== undefined ? po.stock : o.stock;
           return '<div class="opt"><span class="opt-nombre">' + esc(o.etiqueta) + "</span>" +
             '<input type="number" inputmode="numeric" min="0" step="1" data-campo="precio" data-k="' + esc(k) + '" value="' + (precio == null ? "" : precio) + '" class="' + (po.precio !== undefined ? "cambiado" : "") + '" aria-label="Precio de ' + esc(o.etiqueta) + '">' +
-            '<input type="number" inputmode="numeric" min="0" step="1" data-campo="stock" data-k="' + esc(k) + '" value="' + (stock == null ? "" : stock) + '" placeholder="∞" class="' + (po.stock !== undefined ? "cambiado" : (stock === 0 ? "sin-stock" : "")) + '" aria-label="Stock de ' + esc(o.etiqueta) + '">' +
+            '<input type="number" inputmode="numeric" min="0" step="1" data-campo="stock" data-k="' + esc(k) + '" value="' + (stock == null ? "" : stock) + '" placeholder="—" class="' + (po.stock !== undefined ? "cambiado" : (stock === 0 ? "sin-stock" : "")) + '" aria-label="Cantidad de ' + esc(o.etiqueta) + '">' +
             "</div>";
         }).join("") + "</div>" +
       "</article>";
@@ -582,7 +618,7 @@
     var nuevo = !actual;
     if (nuevo === p[acc]) delete pend[acc]; else pend[acc] = nuevo;
     if (Object.keys(pend).length) pendientes.productos[id] = pend; else delete pendientes.productos[id];
-    actualizarBarra(); pintarProductos();
+    pintarProductos(); guardarAhora();
   });
   function cantidadPendientes() {
     var n = 0;
@@ -590,30 +626,68 @@
     Object.keys(pendientes.productos).forEach(function (k) { n += Object.keys(pendientes.productos[k]).length; });
     return n;
   }
-  function actualizarBarra() {
-    var n = cantidadPendientes();
-    $("#barraGuardar").hidden = n === 0;
-    $("#txtCambios").textContent = n + (n === 1 ? " cambio sin guardar" : " cambios sin guardar");
+
+  /* Guardado automático: al dejar de escribir 1 segundo (o al tocar ojo/estrella) se guarda solo. */
+  var tGuardar = null, guardando = false, tEstado = null;
+  function mostrarEstado(txt, tipo) {
+    var e = $("#estadoGuardado");
+    e.textContent = txt; e.className = "estado-guardado" + (tipo ? " " + tipo : ""); e.hidden = false;
+    clearTimeout(tEstado);
+    if (tipo === "ok") tEstado = setTimeout(function () { e.hidden = true; }, 1800);
   }
-  $("#btnDescartar").addEventListener("click", function () { pendientes = { opciones: {}, productos: {} }; actualizarBarra(); pintarProductos(); });
-  $("#btnGuardar").addEventListener("click", function () {
+  function actualizarBarra() {
+    clearTimeout(tGuardar);
+    if (cantidadPendientes()) tGuardar = setTimeout(guardarAhora, 1000);
+  }
+  function guardarAhora() {
+    clearTimeout(tGuardar);
+    if (guardando || !cantidadPendientes()) return;
+    var lote = pendientes;
+    pendientes = { opciones: {}, productos: {} };
     var cambios = { opciones: [], productos: [] };
-    Object.keys(pendientes.opciones).forEach(function (k) {
+    Object.keys(lote.opciones).forEach(function (k) {
       var partes = k.split("|"); var c = { id: partes[0], etiqueta: partes.slice(1).join("|") };
-      Object.keys(pendientes.opciones[k]).forEach(function (campo) { c[campo] = pendientes.opciones[k][campo]; });
+      Object.keys(lote.opciones[k]).forEach(function (campo) { c[campo] = lote.opciones[k][campo]; });
       cambios.opciones.push(c);
     });
-    Object.keys(pendientes.productos).forEach(function (id) {
-      var c = { id: id }; Object.keys(pendientes.productos[id]).forEach(function (campo) { c[campo] = pendientes.productos[id][campo]; });
+    Object.keys(lote.productos).forEach(function (id) {
+      var c = { id: id }; Object.keys(lote.productos[id]).forEach(function (campo) { c[campo] = lote.productos[id][campo]; });
       cambios.productos.push(c);
     });
-    var n = cantidadPendientes();
-    conCarga(api("guardarCambios", [cambios]), n + (n === 1 ? " cambio guardado" : " cambios guardados")).then(function (d) {
-      cargarDatos(d);
-      if (d.noEncontrados) aviso(d.noEncontrados + " cambio(s) no se aplicaron porque el producto cambió. Revisalos.", true);
+    guardando = true;
+    mostrarEstado("Guardando…");
+    api("guardarCambios", [cambios]).then(function (d) {
+      guardando = false;
+      D.productos = d.productos;
+      $("#nSinStock").textContent = d.productos.filter(sinStock).length;
+      $("#nOcultos").textContent = d.productos.filter(function (p) { return !p.visible; }).length;
+      // marcar en verde lo guardado sin redibujar (así no se pierde lo que se está escribiendo)
+      Object.keys(lote.opciones).forEach(function (k) {
+        $$('[data-k="' + k.replace(/"/g, '\\"') + '"]').forEach(function (inp) {
+          if (pendientes.opciones[k] && pendientes.opciones[k][inp.dataset.campo] !== undefined) return;
+          inp.classList.remove("cambiado"); inp.classList.add("guardado");
+          setTimeout(function () { inp.classList.remove("guardado"); }, 1500);
+        });
+      });
+      if (cambios.productos.length) pintarProductos();
+      mostrarEstado("✓ Guardado", "ok");
+      if (d.noEncontrados) aviso("Algún cambio no se pudo guardar porque el producto cambió. Tocá ↻ para actualizar.", true);
+      if (cantidadPendientes()) actualizarBarra();
+    }).catch(function (e) {
+      guardando = false;
+      // devolver lo que no se guardó, para reintentar
+      Object.keys(lote.opciones).forEach(function (k) {
+        pendientes.opciones[k] = Object.assign({}, lote.opciones[k], pendientes.opciones[k] || {});
+      });
+      Object.keys(lote.productos).forEach(function (id) {
+        pendientes.productos[id] = Object.assign({}, lote.productos[id], pendientes.productos[id] || {});
+      });
+      mostrarEstado("No se pudo guardar: " + e.message + " Se va a reintentar.", "mal");
+      tGuardar = setTimeout(guardarAhora, 6000);
     });
-  });
-  window.addEventListener("beforeunload", function (e) { if (cantidadPendientes()) { e.preventDefault(); e.returnValue = ""; } });
+  }
+  window.addEventListener("beforeunload", function (e) { if (cantidadPendientes() || guardando) { guardarAhora(); e.preventDefault(); e.returnValue = ""; } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") guardarAhora(); });
 
   $("#buscar").addEventListener("input", function (e) { filtro.texto = e.target.value; filtro.mostrar = 30; pintarProductos(); });
   $("#chipsCat").addEventListener("click", function (e) {
@@ -624,7 +698,7 @@
   });
   $("#btnMas").addEventListener("click", function () { filtro.mostrar += 30; pintarProductos(); });
   $("#btnRefrescar").addEventListener("click", function () {
-    if (cantidadPendientes() && !confirm("Tenés cambios sin guardar. ¿Descartarlos y actualizar?")) return;
+    if (cantidadPendientes() || guardando) { guardarAhora(); aviso("Guardando tus cambios… probá de nuevo en un segundo."); return; }
     conCarga(api("getAdmin"), "Actualizado").then(cargarDatos);
   });
 
@@ -666,7 +740,7 @@
     d.innerHTML = '<input placeholder="Ej.: 15 kg" data-p="etiqueta" value="' + esc(o.etiqueta || "") + '">' +
       '<input type="number" step="0.1" min="0" placeholder="kg" data-p="kg" value="' + (o.kg == null ? "" : o.kg) + '">' +
       '<input type="number" step="1" min="0" placeholder="$" data-p="precio" value="' + (o.precio == null ? "" : o.precio) + '">' +
-      '<input type="number" step="1" min="0" placeholder="∞" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '">' +
+      '<input type="number" step="1" min="0" placeholder="—" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '">' +
       '<button type="button" class="redondo" aria-label="Quitar presentación" data-quitar>✕</button>';
     $("[data-quitar]", d).addEventListener("click", function () { if ($$(".pres", $("#listaPres")).length > 1) d.remove(); });
     $("#listaPres").appendChild(d);
@@ -722,7 +796,7 @@
   $("#formAjuste").addEventListener("input", resumenAjuste);
   $("#formAjuste").addEventListener("submit", function (e) {
     e.preventDefault();
-    if (cantidadPendientes() && !confirm("Tenés cambios sin guardar que se van a perder. ¿Seguir?")) return;
+    if (cantidadPendientes() || guardando) { guardarAhora(); aviso("Guardando tus cambios… probá de nuevo en un segundo."); return; }
     var f = e.target;
     var opts = { cat: f.cat.value, marca: f.marca.value, porcentaje: num(f.porcentaje.value), redondeo: num(f.redondeo.value) };
     if (!confirm($("#ajusteResumen").textContent + " ¿Confirmás?")) return;
@@ -815,7 +889,7 @@
     e.preventDefault();
     var f = e.target;
     conCarga(api("cambiarPin", [f.actual.value.trim(), f.nuevo.value.trim()]), "PIN cambiado").then(function () {
-      PIN = f.nuevo.value.trim(); try { sessionStorage.setItem("milo-pin", PIN); } catch (x) {}
+      PIN = f.nuevo.value.trim(); try { localStorage.setItem("milo-pin", PIN); } catch (x) {}
       f.reset();
     });
   });
@@ -825,13 +899,92 @@
     b.addEventListener("click", function () {
       $$(".nav button").forEach(function (x) { x.classList.toggle("on", x === b); });
       ["vProductos", "vPromos", "vAjustes"].forEach(function (v) { $("#" + v).hidden = v !== b.dataset.vista; });
-      $("#barraGuardar").style.display = b.dataset.vista === "vProductos" ? "" : "none";
+      guardarAhora();
       window.scrollTo(0, 0);
     });
   });
 
+  /* ---------- entrar con la cara (WebAuthn: Face ID / huella del celular) ----------
+     El celular reconoce la cara (o la huella) y recién ahí se usa el PIN guardado en
+     ese mismo celular. La cara nunca sale del teléfono: ni la web ni Google la ven. */
+  var CLAVE_CARA = "milo-cara";
+  function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function desdeB64(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var bin = atob(t); var u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  function azar(n) { var u = new Uint8Array(n); crypto.getRandomValues(u); return u; }
+  function caraGuardada() { try { return localStorage.getItem(CLAVE_CARA) || ""; } catch (e) { return ""; } }
+  function caraDisponible() {
+    if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
+    return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
+  }
+  function activarCara() {
+    return navigator.credentials.create({ publicKey: {
+      challenge: azar(32),
+      rp: { name: "Milo Administración" },
+      user: { id: azar(16), name: "milo-admin", displayName: "Milo — Administración" },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+      timeout: 60000,
+    } }).then(function (cred) {
+      try { localStorage.setItem(CLAVE_CARA, b64(cred.rawId)); } catch (e) {}
+      return true;
+    });
+  }
+  function verificarCara() {
+    return navigator.credentials.get({ publicKey: {
+      challenge: azar(32),
+      allowCredentials: [{ type: "public-key", id: desdeB64(caraGuardada()) }],
+      userVerification: "required",
+      timeout: 60000,
+    } });
+  }
+  function desactivarCara() { try { localStorage.removeItem(CLAVE_CARA); localStorage.removeItem("milo-cara-no"); } catch (e) {} }
+
+  function mostrarPantallaCara() {
+    $("#login").hidden = true; $("#app").hidden = true; $("#pantallaCara").hidden = false; $("#caraError").hidden = true;
+  }
+  $("#btnCara").addEventListener("click", function () {
+    $("#caraError").hidden = true;
+    verificarCara().then(function () {
+      return api("login", [PIN]).then(function () { $("#pantallaCara").hidden = true; entrar(); });
+    }).catch(function (e) {
+      var msg = e && e.name === "NotAllowedError" ? "No te reconoció o se canceló. Probá de nuevo." : (e && e.message) || "No se pudo usar la cara.";
+      if (/PIN|Sesión|intentos/.test(msg)) { $("#pantallaCara").hidden = true; salir(true); return; }
+      $("#caraError").textContent = msg; $("#caraError").hidden = false;
+    });
+  });
+  $("#btnUsarPin").addEventListener("click", function () { $("#pantallaCara").hidden = true; salir(false); });
+
+  // después de entrar con PIN, ofrecer la cara una vez (si el celular puede)
+  function ofrecerCara() {
+    var dijoQueNo = false; try { dijoQueNo = localStorage.getItem("milo-cara-no") === "1"; } catch (e) {}
+    if (caraGuardada() || dijoQueNo) return;
+    caraDisponible().then(function (si) { if (si) abrir("#hojaOfrecerCara"); });
+  }
+  $("#btnActivarCara").addEventListener("click", function () {
+    activarCara().then(function () { cerrar($("#btnActivarCara")); aviso("¡Listo! La próxima vez entrás con tu cara"); pintarBloqueCara(); })
+      .catch(function () { aviso("No se pudo activar. Podés probar de nuevo desde Ajustes.", true); });
+  });
+  $("#btnNoCara").addEventListener("click", function () { try { localStorage.setItem("milo-cara-no", "1"); } catch (e) {} cerrar($("#btnNoCara")); });
+
+  function pintarBloqueCara() {
+    caraDisponible().then(function (si) {
+      $("#bloqueCara").hidden = !si;
+      var activa = !!caraGuardada();
+      $("#txtCara").textContent = activa ? "Activado: en este celular se entra mirando la pantalla (o con la huella)." : "Entrá sin escribir el PIN: el celular te reconoce la cara (o la huella).";
+      $("#btnCaraAjustes").textContent = activa ? "Desactivar" : "Activar";
+      $("#btnCaraAjustes").className = "btn " + (activa ? "btn-gris" : "btn-verde");
+    });
+  }
+  $("#btnCaraAjustes").addEventListener("click", function () {
+    if (caraGuardada()) { desactivarCara(); aviso("Desactivado: vas a entrar con el PIN"); pintarBloqueCara(); return; }
+    activarCara().then(function () { aviso("¡Listo! La próxima vez entrás con tu cara"); pintarBloqueCara(); })
+      .catch(function () { aviso("No se pudo activar en este celular.", true); });
+  });
+
   /* ---------- arranque ---------- */
-  if (PIN) {
+  if (PIN && caraGuardada()) {
+    mostrarPantallaCara();                       // PIN guardado + cara activada → pide la cara
+  } else if (PIN) {
     api("login", [PIN]).then(entrar).catch(function () { salir(true); });
   } else {
     prepararLogin();

@@ -82,8 +82,9 @@ Abrí el link del admin y agregalo a la pantalla de inicio para que quede como u
 
 - **Los cambios se ven en la web en 1 o 2 minutos** (la web guarda una copia corta para cargar
   rápido). Quien ya tenía la web abierta los ve al volver a entrar.
-- **Cambios en la lista:** al tocar precios o stock aparece abajo "N cambios sin guardar".
-  No se guarda nada hasta tocar **Guardar**.
+- **Los cambios se guardan solos** un segundo después de escribir (aparece "✓ Guardado").
+- **Entrar con la cara:** después de poner el PIN la primera vez, el panel ofrece activarlo. Usa el
+  Face ID o la huella del celular; la cara nunca sale del teléfono. Se activa o desactiva en Ajustes.
 - **PIN:** después de 5 intentos fallidos, el acceso se bloquea 10 minutos. Se cambia en
   Ajustes. Si lo olvidás: en Apps Script → ⚙ Configuración del proyecto → Propiedades de la
   secuencia de comandos → borrá `PIN_HASH`, y la próxima vez que entres pide crear uno nuevo.
