@@ -6,330 +6,305 @@
 <title>ABARU · Reservá tu turno</title>
 <meta name="description" content="Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar. Reservá tu turno online.">
 <link rel="icon" href="img/isotipo-a.png">
-<meta name="theme-color" content="#0b0a0e">
+<meta name="theme-color" content="#f3c9da">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: estudio boutique, sobrio y femenino. Pocas cosas, cada una con su peso.
-   IDEA: la marca sobre negro (como el logo) → carta de precios de salón → app de reservas con ticket.
-   PICTURE: el logo ABARU enorme con su brillo; luego la tarjeta-ticket rosada de la reserva.
-   COLOUR and TYPE: negro #0b0a0e y blanco lila #f7f3f9, acento = degradé del logo. Bodoni Moda (como el logo) + Jost.
-   LAYOUT: bandas alternadas oscuro/claro, una acción principal por pantalla, apila en celular. */
+/* VOICE: app de nail studio, femenina y suave, como la referencia.
+   IDEA: pantallas de app de vidrio esmerilado flotando sobre una foto: "estudio + reserva" e "Inspo".
+   PICTURE: las dos pantallas lado a lado sobre una foto real del estudio, desenfocada y teñida de rosa.
+   COLOUR and TYPE: rosa #f27fb2 (botones), rosa suave #f5b6cf (tarjetas), vidrio blanco; Italiana fina + Poppins.
+   LAYOUT: radios de 44px, píldoras, grillas de fotos de 2 columnas; en celular las pantallas se apilan. */
 :root{
   color-scheme:light;
-  --negro:#0b0a0e; --negro-2:#16131c; --claro:#f7f3f9; --ink:#1d1724; --muted:#6f647c;
-  --azul:#4a8fca; --lav:#b5abff; --rosa:#e3b5dc; --dur:#ffbead;
-  --degrade:linear-gradient(100deg,#5b98d6 0%,#b5abff 50%,#f0b6c8 78%,#ffbead 100%);
-  --linea:rgba(29,23,36,.12); --linea-o:rgba(255,255,255,.12);
+  --rosa:#f27fb2; --rosa-o:#e5659d; --rosa-s:#f5b6cf; --rosa-xs:#fbe3ee; --lila:#cbbdf3;
+  --ink:#2b2230; --gris:#857a8c; --vidrio:rgba(255,255,255,.46); --vidrio-f:rgba(255,255,255,.72);
+  --borde:rgba(255,255,255,.65); --sombra:0 30px 70px rgba(120,50,90,.22);
 }
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font:17px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:var(--claro);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.serif{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:15px/1.5 Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(70vmax 50vmax at 100% 40%,rgba(203,189,243,.55),transparent 60%),radial-gradient(60vmax 50vmax at 0% 70%,rgba(245,182,207,.7),transparent 60%),#f7e6ee}
+h1,h2,h3,.fina{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
 a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
-.oscuro{background:var(--negro);color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;font:500 16px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s,opacity .2s;white-space:nowrap}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rosa-o);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.vidrio{background:var(--vidrio);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1px solid var(--borde);box-shadow:var(--sombra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;font:500 15px Poppins,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-1px)}
-.btn-g{background:var(--degrade);color:var(--negro)}
-.btn-g:hover{filter:brightness(1.06)}
-.btn-n{background:var(--negro);color:#fff}
-.btn-b{background:#fff;color:var(--negro)}
-.btn-l{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn[aria-disabled=true]{opacity:.4;cursor:not-allowed;transform:none}
-:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
-svg.i{width:20px;height:20px;flex:none}
+.btn-r{background:var(--rosa);color:#fff;box-shadow:0 10px 24px rgba(242,127,178,.45)}
+.btn-r:hover{background:var(--rosa-o)}
+.btn-n{background:#1f1a22;color:#fff}
+.btn-v{background:var(--vidrio-f);color:var(--ink);border:1px solid var(--borde)}
+.btn[aria-disabled=true]{opacity:.55}
+.circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.35);border:1px solid var(--borde);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;text-decoration:none;flex:none}
+.circ svg{width:18px;height:18px}
+.pill{display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;background:#fff;font-size:12px;font-weight:500;white-space:nowrap}
 
 /* Header */
-header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
-header.sol{background:rgba(11,10,14,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linea-o)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-.marca img{height:36px}
-.marca span{font-family:"Bodoni Moda",serif;font-size:20px;letter-spacing:.32em}
-nav{display:flex;align-items:center;gap:6px}
-nav a.l{text-decoration:none;font-size:15px;color:rgba(255,255,255,.7);padding:10px 14px}
-nav a.l:hover{color:#fff}
-nav .btn{min-height:44px;padding:0 20px;font-size:15px}
-.ico-wa{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--linea-o)}
-@media(max-width:820px){nav a.l{display:none}.marca span{display:none}}
+header{position:sticky;top:12px;z-index:30;margin-top:12px}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 7px 7px 16px;border-radius:999px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{height:34px}
+.marca span{font-family:Italiana,serif;font-size:22px;letter-spacing:.25em}
+nav{display:flex;align-items:center;gap:2px}
+nav a.l{text-decoration:none;color:var(--gris);padding:10px 14px;border-radius:999px}
+nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.5)}
+nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:780px){nav a.l{display:none}}
 
-/* Hero */
-.hero{min-height:min(100svh,920px);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:110px 0 150px}
-.hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(38% 34% at 50% 46%,rgba(181,171,255,.22),transparent 70%),
-  radial-gradient(30% 30% at 72% 62%,rgba(255,190,173,.14),transparent 70%),
-  radial-gradient(30% 30% at 28% 60%,rgba(74,143,202,.16),transparent 70%)}
-.hero .wrap{position:relative}
-.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.hero .logo{width:min(760px,92vw);height:auto;display:block;margin:0 auto}
-.hero .bajada{font-size:clamp(18px,2vw,22px);font-weight:300;color:rgba(255,255,255,.78);margin:28px auto 36px;max-width:30em}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.hero .ctas .btn-l{color:rgba(255,255,255,.85)}
-.datos{position:absolute;left:0;right:0;bottom:28px}
-.datos .fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linea-o);padding-top:20px;text-align:left}
-.datos .fila>*{padding:0 18px;text-decoration:none}
-.datos .fila>*+*{border-left:1px solid var(--linea-o)}
-.datos small{display:block;font-size:13px;color:rgba(255,255,255,.55)}
-.datos b{font-weight:500;font-size:17px;white-space:nowrap}
-@media(max-width:700px){.datos .fila{grid-template-columns:1fr 1fr}.datos .fila>:last-child{display:none}.datos .fila>*{padding:0 10px}}
+/* Hero: escena con foto */
+.escena{position:relative;margin-top:-68px;padding:110px 0 70px;overflow:hidden}
+.escena::before{content:"";position:absolute;inset:-30px;background:url(img/trabajos/trabajo-3.jpg) center 35%/cover;filter:blur(14px) saturate(1.1);transform:scale(1.05)}
+.escena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,214,229,.55) 0%,rgba(242,170,200,.45) 45%,#f7e6ee 100%)}
+.escena .wrap{position:relative;z-index:1}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.intro h1{font-size:clamp(40px,5.6vw,64px);color:#fff;text-shadow:0 2px 24px rgba(140,60,100,.35);max-width:11em}
+.intro p{color:rgba(255,255,255,.95);margin-top:10px;font-size:16px;text-shadow:0 1px 10px rgba(140,60,100,.35)}
+.pantallas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;max-width:900px;margin:0 auto}
+.pantallas>:last-child{margin-top:70px}
+@media(max-width:820px){.pantallas{grid-template-columns:minmax(0,1fr);max-width:440px}.pantallas>:last-child{margin-top:0}}
+.app{border-radius:44px;overflow:hidden}
 
-section{padding:clamp(64px,9vw,120px) 0}
-.kicker{font-size:15px;color:var(--muted);margin-bottom:14px}
-.oscuro .kicker{color:rgba(255,255,255,.55)}
-.h2{font-size:clamp(40px,5.6vw,68px)}
+/* Pantalla estudio */
+.estudio .foto{position:relative;aspect-ratio:1/1;background:url(img/trabajos/trabajo-6.jpg) center/cover}
+.estudio .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(240,120,170,.55),rgba(240,140,185,.35) 50%,rgba(240,150,190,.6))}
+.estudio .foto .circ{position:absolute;top:22px;left:22px;z-index:2;color:#fff}
+.estudio .nombre{position:absolute;inset:auto 0 32%;text-align:center;z-index:2;color:#fff}
+.estudio .nombre b{display:block;font-family:Italiana,serif;font-weight:400;font-size:clamp(44px,6vw,60px);letter-spacing:.16em;text-shadow:0 0 18px rgba(255,255,255,.75),0 0 40px rgba(255,120,180,.8)}
+.estudio .nombre span{font-family:Italiana,serif;font-size:22px;text-shadow:0 2px 14px rgba(150,40,90,.4)}
+.estudio .tk-wrap{margin-top:-90px;position:relative;z-index:3}
 
-/* Servicios: carta de salón */
-.carta{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
-.carta .intro{position:sticky;top:110px}
-.carta .intro p{color:var(--muted);margin:20px 0 28px;max-width:24em}
-@media(max-width:860px){.carta{grid-template-columns:minmax(0,1fr)}.carta .intro{position:static}}
-.lista{list-style:none;border-top:1px solid var(--linea)}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:26px 0;border-bottom:1px solid var(--linea);cursor:pointer;position:relative}
-.item h3{font-size:clamp(26px,2.8vw,34px);transition:color .2s}
-.item .desc{color:var(--muted);font-size:16px;grid-column:1}
-.item .pr{grid-row:1;grid-column:2;text-align:right;font-family:"Bodoni Moda",serif;font-size:clamp(26px,2.8vw,34px);white-space:nowrap}
-.item .dur{grid-column:2;text-align:right;font-size:14px;color:var(--muted);white-space:nowrap}
-.item .ir{grid-column:1/-1;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-top:6px;opacity:.55;transition:opacity .2s,gap .2s}
-.item:hover .ir,.item:focus-visible .ir{opacity:1;gap:10px}
-.item:hover h3{color:#6c5fd6}
-.nota{color:var(--muted);font-size:15px;margin-top:20px}
+/* Ticket (resumen de reserva) */
+.tk{background:var(--vidrio-f);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:40px;padding:10px 10px 18px;border:1px solid var(--borde)}
+.tk-top{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;background:var(--rosa-s);border-radius:32px;padding:10px}
+.tk-top .ft{aspect-ratio:1;border-radius:24px;background:#eee center/cover}
+.tk-top b{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:8px}
+.tk-top .sub{font-size:12px;color:rgba(43,34,48,.6)}
+.est{display:flex;align-items:center;gap:8px;margin-top:10px}
+.est .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.est .av img{height:26px}
+.est b{margin:0;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(150,40,90,.35)}
+.est small{display:block;font-size:11px;color:rgba(43,34,48,.55)}
+.tk-mid{display:grid;grid-template-columns:1fr 1fr;padding:16px 12px 12px}
+.tk-mid>div+div{border-left:1px solid rgba(43,34,48,.15);padding-left:16px}
+.tk-mid small{display:block;font-size:12px;color:var(--gris)}
+.tk-mid .fecha{font-weight:600;font-size:17px;white-space:nowrap;margin-top:4px}
+.tk-mid .hora{font-size:13px;white-space:nowrap}
+.avs{display:flex;align-items:center;margin-top:8px}
+.avs i{width:30px;height:30px;border-radius:50%;background:#ddd center/cover;border:2px solid #fff;margin-right:-9px}
+.avs em{font-style:normal;font-size:12px;margin-left:16px;color:var(--gris);white-space:nowrap}
+.tk .btn{width:calc(100% - 24px);margin:6px 12px 0}
+.tk .nota{font-size:12px;color:var(--gris);text-align:center;margin:10px 16px 0}
+
+/* Pantalla inspo */
+.inspo{padding:22px 16px 16px}
+.inspo .cab{display:flex;align-items:center;gap:10px}
+.inspo .cab .tt{flex:1;margin-left:4px}
+.inspo h2{font-size:34px;color:#fff;text-shadow:0 1px 12px rgba(150,60,110,.25)}
+.inspo .cab p{font-size:12px;color:rgba(43,34,48,.55)}
+.inspo .cab .circ{color:#fff}
+.inspo .cab .circ.on{background:var(--rosa);border-color:var(--rosa)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--borde);background:rgba(255,255,255,.4);font-size:13px;cursor:pointer}
+.chips button.on{background:#fff}
+.chips button .x{font-size:15px;line-height:1;opacity:.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:560px;overflow-y:auto;scrollbar-width:none;border-radius:28px}
+.grid::-webkit-scrollbar{display:none}
+.tile{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#eee center/cover}
+.tile .cor,.tile .mas{position:absolute;width:38px;height:38px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+.tile .cor{top:6px;right:6px}
+.tile .mas{bottom:6px;right:6px}
+.tile svg{width:22px;height:22px}
+.tile .cor[aria-pressed=true] path{fill:#fff}
+.tile .mas[aria-pressed=true] circle{fill:var(--rosa);stroke:var(--rosa)}
+.tile .et{position:absolute;left:10px;bottom:10px;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.perfil{background:var(--rosa);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center}
+.perfil .av{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.perfil .av img{height:50px}
+.perfil b{font-weight:600;font-size:14px}
+.perfil a{background:#1f1a22;color:#fff;text-decoration:none;font-size:12px;padding:5px 18px;border-radius:999px}
+.vacio{grid-column:1/-1;text-align:center;color:var(--gris);font-size:13px;padding:30px 10px}
+
+section{padding:clamp(48px,7vw,90px) 0}
+.tit{margin-bottom:26px}
+.tit h2{font-size:clamp(38px,5vw,56px)}
+.tit p{color:var(--gris);margin-top:6px;font-size:16px}
+
+/* Servicios */
+.servs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.serv{border-radius:36px;padding:10px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}
+.serv .ft{aspect-ratio:1;border-radius:28px;background:#eee center/cover}
+.serv h3{font-family:Poppins,sans-serif;font-weight:600;font-size:16px;line-height:1.3}
+.serv p{font-size:13px;color:var(--gris);margin:3px 0 8px}
+.serv .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-right:8px}
+.serv .pr{font-weight:600;font-size:18px;white-space:nowrap}
+.serv .pr small{font-weight:400;font-size:12px;color:var(--gris);margin-left:6px}
+.serv .btn{min-height:40px;padding:0 18px;font-size:13px}
+.aclara{color:var(--gris);font-size:13px;margin-top:16px}
 
 /* Agenda */
-#agenda{position:relative;overflow:hidden}
-#agenda::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 85% 10%,rgba(181,171,255,.14),transparent 70%),radial-gradient(35% 35% at 5% 90%,rgba(255,190,173,.10),transparent 70%);pointer-events:none}
-#agenda .wrap{position:relative}
-.ag-cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
-.ag-cab p{color:rgba(255,255,255,.6);max-width:26em}
-.ag{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:start}
-@media(max-width:960px){.ag{grid-template-columns:minmax(0,1fr)}}
-.panel{background:rgba(255,255,255,.05);border:1px solid var(--linea-o);border-radius:32px;padding:clamp(20px,3vw,36px);backdrop-filter:blur(16px)}
-.bloque+.bloque{margin-top:36px;padding-top:32px;border-top:1px solid var(--linea-o)}
+.ag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px;align-items:start}
+@media(max-width:940px){.ag{grid-template-columns:minmax(0,1fr)}}
+.flujo{border-radius:44px;padding:clamp(18px,3vw,32px)}
+.bloque+.bloque{margin-top:28px;padding-top:24px;border-top:1px solid rgba(43,34,48,.1)}
 .bloque[hidden]{display:none}
-.bt{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-.bt .n{font-family:"Bodoni Moda",serif;font-size:18px;color:var(--lav)}
-.bt h3{font-size:28px}
-.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.op{text-align:left;padding:16px 18px;border-radius:20px;border:1px solid var(--linea-o);background:rgba(255,255,255,.03);color:#fff;font:inherit;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;transition:background .15s,border-color .15s}
-.op:hover{background:rgba(255,255,255,.08)}
-.op b{font-weight:500}
-.op .p{text-align:right;white-space:nowrap}
-.op small{color:rgba(255,255,255,.55);font-size:14px}
-.op[aria-pressed=true]{background:#fff;color:var(--negro);border-color:#fff}
-.op[aria-pressed=true] small{color:var(--muted)}
-.cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.cal-c b{font-weight:500;font-size:18px;text-transform:capitalize}
-.cal-c button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea-o);background:transparent;color:#fff;font-size:20px;cursor:pointer}
-.cal-c button:disabled{opacity:.25;cursor:default}
+.bt{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bt .n{width:30px;height:30px;border-radius:50%;background:var(--rosa);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.bt h3{font-family:Poppins,sans-serif;font-weight:600;font-size:17px}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.op{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:24px;border:1.5px solid transparent;background:rgba(255,255,255,.55);cursor:pointer;text-align:left}
+.op:hover{background:rgba(255,255,255,.8)}
+.op[aria-pressed=true]{border-color:var(--rosa);background:#fff}
+.op .ft{width:52px;height:52px;border-radius:18px;background:#eee center/cover;flex:none}
+.op b{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.op small{color:var(--gris);font-size:12px}
+.cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-c b{font-weight:500;text-transform:capitalize}
+.cal-c button{width:42px;height:42px;border-radius:50%;border:1px solid var(--borde);background:rgba(255,255,255,.6);font-size:18px;cursor:pointer}
+.cal-c button:disabled{opacity:.3;cursor:default}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
-.cal .dn{font-size:13px;color:rgba(255,255,255,.45);padding:4px 0}
-.cal button{height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font:500 16px Jost,sans-serif;cursor:pointer}
-.cal button:hover:not(:disabled){background:rgba(255,255,255,.16)}
-.cal button:disabled{background:transparent;color:rgba(255,255,255,.2);cursor:default}
-.cal button.sel{background:var(--degrade);color:var(--negro)}
-.cal button.hoy:not(.sel){box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
-.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.horas button{height:48px;border-radius:999px;border:1px solid var(--linea-o);background:transparent;color:#fff;font:500 16px Jost,sans-serif;cursor:pointer}
-.horas button:hover{background:rgba(255,255,255,.08)}
-.horas button.sel{background:#fff;color:var(--negro);border-color:#fff}
-.vacio{color:rgba(255,255,255,.55);font-size:15px}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.campos label{display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.6)}
+.cal .dn{font-size:12px;color:var(--gris);padding:2px 0}
+.cal button{height:46px;border:0;border-radius:16px;background:rgba(255,255,255,.6);font-weight:500;cursor:pointer}
+.cal button:hover:not(:disabled){background:#fff}
+.cal button:disabled{background:transparent;color:#c9b9c4;cursor:default}
+.cal button.sel{background:var(--rosa);color:#fff}
+.cal button.hoy:not(.sel){box-shadow:inset 0 0 0 1.5px var(--rosa-s)}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.horas button{height:44px;border-radius:999px;border:1px solid var(--borde);background:rgba(255,255,255,.6);font-weight:500;cursor:pointer}
+.horas button.sel{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.sinhora{color:var(--gris);font-size:14px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campos label{display:grid;gap:5px;font-size:13px;color:var(--gris)}
 .campos .full{grid-column:1/-1}
-.campos input,.campos textarea{min-height:52px;padding:12px 18px;border-radius:16px;border:1px solid var(--linea-o);background:rgba(255,255,255,.06);color:#fff;font:16px Jost,sans-serif}
-.campos textarea{min-height:88px;resize:vertical}
-.campos input::placeholder,.campos textarea::placeholder{color:rgba(255,255,255,.35)}
-@media(max-width:560px){.campos{grid-template-columns:1fr}}
-/* Ticket */
-.ticket{position:sticky;top:96px;border-radius:32px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.ticket .cab{background:linear-gradient(150deg,#f4c1cf 0%,#cdbef7 60%,#a9c4ef 100%);padding:24px 24px 28px;position:relative}
-.ticket .cab img{position:absolute;right:18px;top:16px;height:64px;opacity:.9}
-.estado{display:inline-block;font-size:13px;padding:5px 12px;border-radius:999px;background:#fff}
-.ticket .serv{font-family:"Bodoni Moda",serif;font-size:26px;line-height:1.15;margin-top:14px;padding-right:40px}
-.ticket .serv.vacio-t{color:rgba(29,23,36,.45)}
-.ticket .fil{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed var(--linea)}
-.ticket .fil>div{padding:16px 24px}
-.ticket .fil>div+div{border-left:1px solid var(--linea)}
-.ticket small{display:block;font-size:13px;color:var(--muted)}
-.ticket .fil b{font-weight:500;font-size:17px;white-space:nowrap}
-.ticket .tot{display:flex;justify-content:space-between;align-items:baseline;padding:18px 24px 6px}
-.ticket .tot b{font-family:"Bodoni Moda",serif;font-size:36px;font-weight:400}
-.ticket .pie{padding:12px 24px 24px;display:grid;gap:10px}
-.ticket .pie .btn{width:100%}
-.ticket .aviso{font-size:13px;color:var(--muted);text-align:center}
-.listo{display:none;text-align:center;padding:10px 0}
+.campos input,.campos textarea{min-height:50px;padding:12px 18px;border-radius:20px;border:1px solid var(--borde);background:rgba(255,255,255,.75);font:16px Poppins,sans-serif;color:var(--ink)}
+.campos textarea{min-height:80px;resize:vertical}
+@media(max-width:520px){.campos{grid-template-columns:1fr}}
+.lado{position:sticky;top:96px;display:grid;gap:12px}
+.listo{display:none;text-align:center;padding:20px 0}
 .listo img{height:90px}
-.listo p{color:rgba(255,255,255,.65);margin:10px auto 20px;max-width:24em}
-.barra-m{display:none}
-@media(max-width:960px){
-  .ticket{position:static}
-  .barra-m{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:35;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s}
-  .barra-m.on{transform:none}
-  .barra-m small{display:block;font-size:12px;color:var(--muted)}
-  .barra-m b{font-weight:600;white-space:nowrap}
-  .barra-m .btn{min-height:46px;padding:0 20px;font-size:15px}
-}
-
-/* Trabajos */
-.ig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-.ig p{color:var(--muted);margin-top:14px;max-width:30em}
-@media(max-width:700px){.ig{grid-template-columns:minmax(0,1fr)}}
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr));gap:12px;margin-top:36px}
-.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
+.listo h3{font-size:34px;margin-top:8px}
+.listo p{color:var(--gris);margin:8px auto 18px;max-width:24em}
+@media(max-width:940px){.lado{position:static}}
 
 /* Info */
-.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);border-top:1px solid var(--linea);padding-top:48px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
-.info h3{font-size:30px;margin-bottom:16px}
-.info p{color:var(--muted)}
-.info .btn{margin-top:20px}
-.hor{display:grid}
-.hor div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:16px}
+.info>div{border-radius:36px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.info h3{font-size:30px}
+.info p{color:var(--gris)}
+.info .btn{margin-top:auto;align-self:flex-start}
+.hor div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(43,34,48,.08);font-size:14px}
 .hor div:last-child{border:0}
-.hor .c{color:var(--muted)}
+.hor .c{color:var(--gris)}
 .hor span:last-child{text-align:right}
 
-footer{padding:56px 0 40px;text-align:center}
-footer img{width:min(260px,60vw);height:auto;opacity:.95}
-footer p{color:rgba(255,255,255,.5);font-size:14px;margin-top:18px}
-footer a{color:rgba(255,255,255,.8)}
-@media(prefers-reduced-motion:no-preference){.hero .logo{animation:entra 1.2s ease both}@keyframes entra{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}}
+footer{text-align:center;padding:30px 0 50px;color:var(--gris);font-size:13px}
+footer img{height:64px;margin-bottom:8px}
+.wa-f{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.2);z-index:30}
+.wa-f svg{width:28px;height:28px}
+@media(prefers-reduced-motion:no-preference){.pantallas>*{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}.pantallas>:last-child{animation-delay:.15s}@keyframes sube{from{opacity:0;transform:translateY(30px)}}}
 </style>
 </head>
 <body>
 
-<header id="hdr">
-  <div class="wrap">
-    <a href="#" class="marca"><img src="img/isotipo-a.png" alt=""><span>ABARU</span></a>
-    <nav>
-      <a class="l" href="#servicios">Servicios</a>
-      <a class="l" href="#trabajos">Trabajos</a>
-      <a class="l" href="#info">Horarios y ubicación</a>
-      <a class="ico-wa" href="#" data-wa aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
-      <a class="btn btn-b" href="#agenda">Reservar</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero oscuro">
-  <div class="wrap">
-    <h1>ABARU, soft beauty care &amp; design. Manicuría en Lomas de Solymar.</h1>
-    <img class="logo" src="img/logo-abaru.png" alt="ABARU · soft beauty care &amp; design" width="993" height="479">
-    <p class="bajada">Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar.</p>
-    <div class="ctas">
-      <a href="#agenda" class="btn btn-g">Reservar turno</a>
-      <a href="#servicios" class="btn btn-l">Ver precios</a>
+<div class="wrap">
+  <header>
+    <div class="barra vidrio">
+      <a href="#" class="marca"><img src="img/isotipo-a.png" alt=""><span>ABARU</span></a>
+      <nav>
+        <a class="l" href="#servicios">Servicios</a>
+        <a class="l" href="#agenda">Agenda</a>
+        <a class="l" href="#info">Ubicación</a>
+        <a class="btn btn-r" href="#agenda">Reservar</a>
+      </nav>
     </div>
-  </div>
-  <div class="datos">
-    <div class="wrap">
-      <div class="fila">
-        <a href="#agenda" id="prox"><small>Próximo turno libre</small><b id="prox-txt">—</b></a>
-        <a href="#servicios"><small>Servicios</small><b id="desde">—</b></a>
-        <a href="#info"><small>Dónde</small><b>Lomas de Solymar, km 26</b></a>
+  </header>
+</div>
+
+<div class="escena">
+  <div class="wrap">
+    <div class="intro">
+      <div><h1>Tu turno de uñas, en un minuto</h1><p>Acrílicas, soft gel, kapping y más · Lomas de Solymar</p></div>
+    </div>
+    <div class="pantallas">
+      <div class="app vidrio estudio">
+        <div class="foto">
+          <a class="circ" href="#servicios" aria-label="Ver servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
+          <div class="nombre"><b>ABARU</b><span>soft beauty care &amp; design</span></div>
+        </div>
+        <div class="tk-wrap" data-ticket></div>
+      </div>
+
+      <div class="app vidrio inspo" id="inspo">
+        <div class="cab">
+          <a class="circ" href="#agenda" aria-label="Ir a la agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
+          <div class="tt"><h2>Inspo</h2><p>Tocá ⊕ para sumarla a tu turno</p></div>
+          <button class="circ" id="solo-favs" aria-label="Ver favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 2.9C13.6 6.1 15 5 17 5c3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z"/></svg></button>
+          <a class="circ" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="grid" id="grid"></div>
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<section id="servicios">
-  <div class="wrap carta">
-    <div class="intro">
-      <p class="kicker">Servicios y precios</p>
-      <h2 class="h2">Elegí lo que te querés hacer</h2>
-      <p data-nota></p>
-      <a href="#agenda" class="btn btn-n">Reservar turno</a>
-    </div>
-    <ul class="lista" id="lista"></ul>
+<section id="servicios" style="padding-top:20px">
+  <div class="wrap">
+    <div class="tit"><h2>Servicios</h2><p>Elegí el tuyo y reservá en un minuto.</p></div>
+    <div class="servs" id="servs"></div>
+    <p class="aclara" data-nota></p>
   </div>
 </section>
 
-<section id="agenda" class="oscuro">
+<section id="agenda" style="padding-top:0">
   <div class="wrap">
-    <div class="ag-cab">
-      <div><p class="kicker">Agenda online</p><h2 class="h2">Reservá tu turno</h2></div>
-      <p>Elegí servicio, día y hora. Te confirmamos por WhatsApp.</p>
-    </div>
+    <div class="tit"><h2>Reservá tu turno</h2><p>Elegí servicio, día y hora. Te confirmamos por WhatsApp.</p></div>
     <div class="ag">
-      <div class="panel">
-        <div id="flujo">
-          <div class="bloque">
-            <div class="bt"><span class="n">01</span><h3>Servicio</h3></div>
-            <div class="ops" id="ops"></div>
-          </div>
-          <div class="bloque" id="b-dia" hidden>
-            <div class="bt"><span class="n">02</span><h3>Día</h3></div>
+      <div class="flujo vidrio">
+        <div id="pasos">
+          <div class="bloque"><div class="bt"><span class="n">1</span><h3>Servicio</h3></div><div class="ops" id="ops"></div></div>
+          <div class="bloque" id="b-dia" hidden><div class="bt"><span class="n">2</span><h3>Día</h3></div>
             <div class="cal-c"><button id="ant" aria-label="Mes anterior">‹</button><b id="mes"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
-            <div class="cal" id="cal"></div>
-          </div>
-          <div class="bloque" id="b-hora" hidden>
-            <div class="bt"><span class="n">03</span><h3 id="t-hora">Hora</h3></div>
-            <div class="horas" id="horas"></div>
-          </div>
-          <div class="bloque" id="b-datos" hidden>
-            <div class="bt"><span class="n">04</span><h3>Tus datos</h3></div>
+            <div class="cal" id="cal"></div></div>
+          <div class="bloque" id="b-hora" hidden><div class="bt"><span class="n">3</span><h3 id="t-hora">Hora</h3></div><div class="horas" id="horas"></div></div>
+          <div class="bloque" id="b-datos" hidden><div class="bt"><span class="n">4</span><h3>Tus datos</h3></div>
             <form class="campos" id="form" novalidate>
               <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez"></label>
               <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX"></label>
-              <label class="full">Comentario (opcional)<textarea id="f-nota" placeholder="Diseño que te gustaría, largo, si venís con trabajo de otro lugar…"></textarea></label>
-            </form>
-          </div>
+              <label class="full">Comentario (opcional)<textarea id="f-nota" placeholder="Largo, forma, si venís con trabajo de otro lugar…"></textarea></label>
+            </form></div>
         </div>
         <div class="listo" id="listo">
           <img src="img/destello.png" alt="">
-          <h3 style="font-size:32px;margin-top:10px">¡Ya casi!</h3>
+          <h3>¡Ya casi!</h3>
           <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno.</p>
-          <button class="btn btn-l" id="otra">Hacer otra reserva</button>
+          <button class="btn btn-v" id="otra">Hacer otra reserva</button>
         </div>
       </div>
-
-      <aside class="ticket" id="ticket">
-        <div class="cab">
-          <img src="img/isotipo-a.png" alt="">
-          <span class="estado" id="estado">Sin confirmar</span>
-          <div class="serv" id="t-serv"></div>
-        </div>
-        <div class="fil">
-          <div><small>Día</small><b id="t-dia">—</b></div>
-          <div><small>Hora</small><b id="t-hor">—</b></div>
-        </div>
-        <div class="tot"><small>Total</small><b id="t-tot">$0</b></div>
-        <div class="pie">
-          <a class="btn btn-n" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Elegí un servicio</a>
-          <p class="aviso" id="aviso"></p>
-        </div>
-      </aside>
+      <div class="lado" data-ticket id="ticket-ag"></div>
     </div>
-  </div>
-</section>
-
-<div class="barra-m" id="barra-m"><div><small id="bm-s">Tu reserva</small><b id="bm-t">$0</b></div><a class="btn btn-g" id="bm-btn" href="#ticket">Ver resumen</a></div>
-
-<section id="trabajos">
-  <div class="wrap">
-    <div class="ig">
-      <div><p class="kicker">Trabajos</p><h2 class="h2">Mirá diseños recientes</h2><p>Todos los trabajos y diseños nuevos se publican en Instagram.</p></div>
-      <a href="#" class="btn btn-n" data-ig target="_blank" rel="noopener">Ver en Instagram</a>
-    </div>
-    <div class="galeria" id="galeria" hidden></div>
   </div>
 </section>
 
 <section id="info" style="padding-top:0">
-  <div class="wrap">
-    <div class="info">
-      <div><h3>Horarios</h3><div class="hor" id="hor"></div></div>
-      <div><h3>Ubicación</h3><p data-dir></p><a href="#" class="btn btn-l" data-maps target="_blank" rel="noopener">Abrir en Google Maps</a></div>
-      <div><h3>Contacto</h3><p>¿Dudas con un diseño o no encontrás un horario? Escribinos y lo coordinamos.</p><a href="#" class="btn btn-n" data-wa>Escribir por WhatsApp</a></div>
-    </div>
+  <div class="wrap info">
+    <div class="vidrio"><h3>Horarios</h3><div class="hor" id="hor"></div></div>
+    <div class="vidrio"><h3>Ubicación</h3><p data-dir></p><a href="#" class="btn btn-n" data-maps target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+    <div class="vidrio"><h3>Contacto</h3><p>¿Dudas con un diseño o no encontrás horario? Escribinos y lo coordinamos.</p><a href="#" class="btn btn-r" data-wa>Escribir por WhatsApp</a></div>
   </div>
 </section>
 
-<footer class="oscuro">
-  <img src="img/logo-abaru.png" alt="ABARU">
-  <p>© <span id="anio"></span> ABARU · <a href="#" data-ig target="_blank" rel="noopener">Instagram</a> · <a href="#" data-wa>WhatsApp</a></p>
+<footer>
+  <img src="img/isotipo-a.png" alt="ABARU">
+  <p>© <span id="anio"></span> ABARU · soft beauty care &amp; design</p>
 </footer>
+
+<a href="#" class="wa-f" data-wa aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
 <script>
 {
@@ -342,7 +317,7 @@ const CONFIG = {
   direccion: "Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.",
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones",
   moneda: "$",
-  notaPrecios: "Precios base: pueden variar según el diseño y el largo. Si tenés una idea especial, consultanos.",
+  notaPrecios: "Precios base: pueden variar según el diseño y el largo.",
   horario: {   // 0=domingo ... 6=sábado; varias franjas por día; [] = cerrado
     0: [],
     1: [["08:00","11:00"],["18:30","21:30"]],
@@ -355,15 +330,23 @@ const CONFIG = {
   intervaloMin: 30, anticipacionHoras: 3, diasAdelante: 45,
   diasCerrados: ["2026-12-25","2027-01-01"],   // "AAAA-MM-DD"
   ocupados: {},                                 // { "AAAA-MM-DD": ["10:00","15:30"] }
-  // ⚠️ Duraciones estimadas: confirmarlas con ella
+  // ⚠️ Duraciones estimadas: confirmarlas con ella. foto = imagen que acompaña al servicio
   servicios: [
-    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico con el largo y la forma que quieras.", min:120, precio:1350, sena:0 },
-    { nombre:"Soft gel", desc:"Extensión con tips de soft gel, liviana y natural.", min:90, precio:1100, sena:0 },
-    { nombre:"Kapping", desc:"Capa de refuerzo sobre tu uña natural para que crezca fuerte.", min:90, precio:950, sena:0 },
-    { nombre:"Esmaltado semipermanente", desc:"Color de larga duración con brillo intenso.", min:60, precio:800, sena:0 },
-    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas y esmaltado tradicional.", min:60, precio:550, sena:0 },
+    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico con el largo y la forma que quieras.", min:120, precio:1350, sena:0, foto:"img/trabajos/trabajo-4.jpg" },
+    { nombre:"Soft gel", desc:"Extensión con tips de soft gel, liviana y natural.", min:90, precio:1100, sena:0, foto:"img/trabajos/trabajo-6.jpg" },
+    { nombre:"Kapping", desc:"Refuerzo sobre tu uña natural para que crezca fuerte.", min:90, precio:950, sena:0, foto:"img/trabajos/trabajo-1.jpg" },
+    { nombre:"Esmaltado semipermanente", desc:"Color de larga duración con brillo intenso.", min:60, precio:800, sena:0, foto:"img/trabajos/trabajo-3.jpg" },
+    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas y esmaltado tradicional.", min:60, precio:550, sena:0, foto:"img/trabajos/trabajo-5.jpg" },
   ],
-  galeria: [],   // fotos reales: ["img/trabajo1.jpg", ...]. Vacío = se muestra solo el botón a Instagram
+  // Fotos de trabajos para "Inspo"
+  galeria: [
+    { src:"img/trabajos/trabajo-6.jpg", tag:"Nude" },
+    { src:"img/trabajos/trabajo-4.jpg", tag:"Cat eye" },
+    { src:"img/trabajos/trabajo-1.jpg", tag:"French" },
+    { src:"img/trabajos/trabajo-2.jpg", tag:"Diseños" },
+    { src:"img/trabajos/trabajo-3.jpg", tag:"Cat eye" },
+    { src:"img/trabajos/trabajo-5.jpg", tag:"French" },
+  ],
 };
 
 /* ---------- utilidades ---------- */
@@ -377,8 +360,11 @@ const aHora = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60)
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const waLink = t => `https://wa.me/${CONFIG.whatsapp}${t ? "?text=" + encodeURIComponent(t) : ""}`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bg = src => `background-image:url('${esc(src)}')`;
 const franjas = d => CONFIG.horario[d] || [];
-const corta = f => `${DIAS[f.getDay()].slice(0,3)} ${f.getDate()}/${f.getMonth()+1}`;
+const corta = f => `${DIAS[f.getDay()].slice(0,3)} ${f.getDate()}.${f.getMonth()+1}`;
+const ICO_COR = `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 2.9C13.6 6.1 15 5 17 5c3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const ICO_MAS = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
 /* ---------- textos fijos ---------- */
 $$("[data-wa]").forEach(e => { e.href = waLink("¡Hola! Quería hacer una consulta 💅"); e.target = "_blank"; e.rel = "noopener"; });
@@ -387,22 +373,12 @@ $$("[data-maps]").forEach(e => e.href = CONFIG.mapsLink);
 $$("[data-dir]").forEach(e => e.textContent = CONFIG.direccion);
 $$("[data-nota]").forEach(e => e.textContent = CONFIG.notaPrecios);
 $("#anio").textContent = new Date().getFullYear();
-$("#desde").textContent = `Desde ${plata(Math.min(...CONFIG.servicios.map(s => s.precio)))}`;
 $("#hor").innerHTML = [1,2,3,4,5,6,0].map(d => { const f = franjas(d);
   return `<div class="${f.length ? "" : "c"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r.join("–")).join(" y ") : "Cerrado"}</span></div>`; }).join("");
-if (CONFIG.galeria.length) { const g = $("#galeria"); g.hidden = false; g.innerHTML = CONFIG.galeria.map(s => `<img src="${esc(s)}" alt="Trabajo de ABARU" loading="lazy">`).join(""); }
-const hdr = $("#hdr"); addEventListener("scroll", () => hdr.classList.toggle("sol", scrollY > 40), { passive:true });
 
-/* ---------- carta de servicios ---------- */
-$("#lista").innerHTML = CONFIG.servicios.map((s,i) => `
-  <li class="item" tabindex="0" role="button" data-reservar="${i}" aria-label="Reservar ${esc(s.nombre)}">
-    <h3>${esc(s.nombre)}</h3><span class="pr">${plata(s.precio)}</span>
-    <span class="desc">${esc(s.desc)}</span><span class="dur">${dur(s.min)}${s.sena ? " · seña " + plata(s.sena) : ""}</span>
-    <span class="ir">Reservar <span aria-hidden="true">→</span></span>
-  </li>`).join("");
-
-/* ---------- agenda ---------- */
-const est = { serv:new Set(), fecha:null, hora:null };
+/* ---------- estado ---------- */
+const est = { serv:new Set(), fecha:null, hora:null, inspo:new Set(), favs:new Set(), filtro:null, soloFavs:false, enviado:false };
+try { JSON.parse(localStorage.getItem("abaru-favs") || "[]").forEach(i => est.favs.add(i)); } catch {}
 const hoy = new Date(); hoy.setHours(0,0,0,0);
 const limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
 est.mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
@@ -423,19 +399,54 @@ function horarios(d, minutos = totMin()) {
     }
   return res;
 }
+function proximoLibre(minutos) {
+  for (let k = 0; k <= CONFIG.diasAdelante; k++) {
+    const d = new Date(hoy); d.setDate(d.getDate() + k);
+    const hs = horarios(d, minutos); if (hs.length) return { d, h:hs[0] };
+  }
+  return null;
+}
 
+/* ---------- Inspo ---------- */
+const tags = [...new Set(CONFIG.galeria.map(g => g.tag))];
+function renderInspo() {
+  $("#chips").innerHTML = tags.map(t => `<button class="${est.filtro === t ? "on" : ""}" data-t="${esc(t)}" aria-pressed="${est.filtro === t}">${esc(t)}${est.filtro === t ? '<span class="x" aria-hidden="true">×</span>' : ""}</button>`).join("");
+  const lista = CONFIG.galeria.map((g,i) => ({ g, i })).filter(({g,i}) => (!est.filtro || g.tag === est.filtro) && (!est.soloFavs || est.favs.has(i)));
+  $("#solo-favs").classList.toggle("on", est.soloFavs);
+  $("#solo-favs").setAttribute("aria-pressed", est.soloFavs);
+  $("#grid").innerHTML = `<div class="tile perfil"><div class="av"><img src="img/isotipo-a.png" alt=""></div><b>ABARU</b><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Seguir</a></div>` +
+    (lista.length ? lista.map(({g,i}) => `
+    <div class="tile" style="${bg(g.src)}" role="img" aria-label="${esc(g.tag)}">
+      <button class="cor" data-fav="${i}" aria-pressed="${est.favs.has(i)}" aria-label="Me gusta">${ICO_COR}</button>
+      <button class="mas" data-add="${i}" aria-pressed="${est.inspo.has(i)}" aria-label="${est.inspo.has(i) ? "Quitar de mi turno" : "Sumar a mi turno"}">${ICO_MAS}</button>
+    </div>`).join("") : `<p class="vacio">Todavía no marcaste favoritos. Tocá ♥ en las fotos.</p>`);
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { est.filtro = est.filtro === b.dataset.t ? null : b.dataset.t; renderInspo(); } });
+$("#solo-favs").onclick = () => { est.soloFavs = !est.soloFavs; renderInspo(); };
+$("#grid").addEventListener("click", e => {
+  const f = e.target.closest("[data-fav]"), a = e.target.closest("[data-add]");
+  if (f) { const i = +f.dataset.fav; est.favs.has(i) ? est.favs.delete(i) : est.favs.add(i); try { localStorage.setItem("abaru-favs", JSON.stringify([...est.favs])); } catch {} renderInspo(); }
+  if (a) { const i = +a.dataset.add; est.inspo.has(i) ? est.inspo.delete(i) : est.inspo.add(i); renderInspo(); renderTicket(); }
+});
+
+/* ---------- servicios ---------- */
+$("#servs").innerHTML = CONFIG.servicios.map((s,i) => `
+  <article class="serv vidrio">
+    <div class="ft" style="${bg(s.foto)}"></div>
+    <div><h3>${esc(s.nombre)}</h3><p>${esc(s.desc)}</p>
+      <div class="pie"><span class="pr">${plata(s.precio)}<small>${dur(s.min)}</small></span><button class="btn btn-r" data-reservar="${i}">Reservar</button></div></div>
+  </article>`).join("");
+
+/* ---------- agenda ---------- */
 function render() {
   const n = est.serv.size;
   $("#ops").innerHTML = CONFIG.servicios.map((s,i) => `
-    <button class="op" data-i="${i}" aria-pressed="${est.serv.has(i)}"><b>${esc(s.nombre)}</b><b class="p">${plata(s.precio)}</b><small>${dur(s.min)}</small></button>`).join("");
-  $("#b-dia").hidden = !n;
-  if (n) renderCal();
-  $("#b-hora").hidden = !(n && est.fecha);
-  if (n && est.fecha) renderHoras();
+    <button class="op" data-i="${i}" aria-pressed="${est.serv.has(i)}"><span class="ft" style="${bg(s.foto)}"></span><span><b>${esc(s.nombre)}</b><small>${plata(s.precio)} · ${dur(s.min)}</small></span></button>`).join("");
+  $("#b-dia").hidden = !n; if (n) renderCal();
+  $("#b-hora").hidden = !(n && est.fecha); if (n && est.fecha) renderHoras();
   $("#b-datos").hidden = !(n && est.fecha && est.hora);
   renderTicket();
 }
-
 function renderCal() {
   const y = est.mes.getFullYear(), mo = est.mes.getMonth();
   $("#mes").textContent = `${MESES[mo]} ${y}`;
@@ -444,8 +455,7 @@ function renderCal() {
   let h = ["L","M","M","J","V","S","D"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat((new Date(y,mo,1).getDay()+6)%7);
   for (let d = 1, t = new Date(y,mo+1,0).getDate(); d <= t; d++) {
     const f = new Date(y,mo,d), ok = f >= hoy && f <= limite && horarios(f).length > 0;
-    const cls = (est.fecha && iso(f) === iso(est.fecha) ? "sel " : "") + (iso(f) === iso(hoy) ? "hoy" : "");
-    h += `<button class="${cls}" data-d="${d}" ${ok ? "" : "disabled"} aria-label="${d} de ${MESES[mo]}">${d}</button>`;
+    h += `<button class="${est.fecha && iso(f) === iso(est.fecha) ? "sel " : ""}${iso(f) === iso(hoy) ? "hoy" : ""}" data-d="${d}" ${ok ? "" : "disabled"} aria-label="${d} de ${MESES[mo]}">${d}</button>`;
   }
   $("#cal").innerHTML = h;
 }
@@ -453,85 +463,80 @@ function renderHoras() {
   const hs = horarios(est.fecha);
   if (!hs.includes(est.hora)) est.hora = null;
   $("#t-hora").textContent = `Hora · ${DIAS[est.fecha.getDay()].toLowerCase()} ${est.fecha.getDate()}`;
-  $("#horas").innerHTML = hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="vacio">No quedan horarios este día. Probá con otro.</p>`;
+  $("#horas").innerHTML = hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="sinhora">No quedan horarios este día. Probá con otro.</p>`;
 }
 
+/* ---------- ticket (se muestra en el inicio y en la agenda) ---------- */
 function renderTicket() {
-  const s = elegidos(), f = est.fecha;
-  const nombre = $("#f-nombre").value.trim(), tel = $("#f-tel").value.trim(), nota = $("#f-nota").value.trim();
+  const s = elegidos(), f = est.fecha, nombre = $("#f-nombre").value.trim(), tel = $("#f-tel").value.trim(), nota = $("#f-nota").value.trim();
   const datosOk = nombre.length > 1 && tel.replace(/\D/g,"").length >= 8;
-  $("#t-serv").textContent = s.length ? s.map(x => x.nombre).join(" + ") : "Elegí un servicio";
-  $("#t-serv").classList.toggle("vacio-t", !s.length);
-  $("#t-dia").textContent = f ? corta(f) : "—";
-  $("#t-hor").textContent = est.hora ? `${est.hora}–${aHora(aMin(est.hora) + totMin())}` : "—";
-  $("#t-tot").textContent = plata(totPr());
-  const paso = !s.length ? "Elegí un servicio" : !f ? "Elegí un día" : !est.hora ? "Elegí un horario" : !datosOk ? "Completá tus datos" : null;
-  const a = $("#enviar");
-  a.textContent = paso || "Confirmar por WhatsApp";
-  a.className = "btn " + (paso ? "btn-n" : "btn-g");
-  a.setAttribute("aria-disabled", String(!!paso));
-  $("#estado").textContent = paso ? "Sin confirmar" : "Listo para enviar";
-  $("#aviso").textContent = totSena() ? `Se pide una seña de ${plata(totSena())} para confirmar.` : s.length ? `Duración aprox. ${dur(totMin())}. El turno queda confirmado cuando te respondemos.` : "";
-  a.href = paso ? "#" : waLink([
+  const prox = !s.length ? proximoLibre(Math.min(...CONFIG.servicios.map(x => x.min))) : null;
+  const paso = !s.length ? "Elegí tu servicio" : !f ? "Elegí el día" : !est.hora ? "Elegí el horario" : !datosOk ? "Completá tus datos" : null;
+  const ins = [...est.inspo].map(i => CONFIG.galeria[i]);
+  const foto = s[0]?.foto || (CONFIG.galeria[2] || CONFIG.galeria[0]).src;
+  const link = paso ? "#agenda" : waLink([
     "¡Hola! Quiero reservar un turno 💅", "",
     `*Servicio:* ${s.map(x => x.nombre).join(" + ")}`,
     `*Día:* ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`,
     `*Hora:* ${est.hora} hs`,
-    `*Total:* ${plata(totPr())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`, "",
+    `*Total:* ${plata(totPr())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`,
+    ...(ins.length ? [`*Inspo:* ${ins.map(x => x.tag).join(", ")} (de la web)`] : []), "",
     `*Nombre:* ${nombre}`, `*Celular:* ${tel}`, ...(nota ? [`*Comentario:* ${nota}`] : []),
   ].join("\n"));
-  $("#bm-s").textContent = s.length ? (f && est.hora ? `${corta(f)} · ${est.hora}` : `${s.length} servicio${s.length > 1 ? "s" : ""}`) : "Tu reserva";
-  $("#bm-t").textContent = plata(totPr());
+  const html = `
+    <div class="tk">
+      <div class="tk-top">
+        <div class="ft" style="${bg(foto)}"></div>
+        <div>
+          <span class="pill">${paso ? "Sin confirmar" : "Listo para enviar"}</span>
+          <b>${s.length ? esc(s.map(x => x.nombre).join(" + ")) : "Tu próximo turno"}</b>
+          <span class="sub">${s.length ? dur(totMin()) + (ins.length ? " · con inspo" : "") : "Elegí servicio, día y hora"}</span>
+          <div class="est"><span class="av"><img src="img/isotipo-a.png" alt=""></span><span><b>Estilista: ABARU</b><small>Lomas de Solymar</small></span></div>
+        </div>
+      </div>
+      <div class="tk-mid">
+        <div><small>Inspo elegida</small>
+          ${ins.length ? `<div class="avs">${ins.slice(0,4).map(x => `<i style="${bg(x.src)}"></i>`).join("")}${ins.length > 4 ? `<em>+${ins.length - 4}</em>` : `<em>${ins.length} foto${ins.length > 1 ? "s" : ""}</em>`}</div>`
+            : `<div class="avs"><em style="margin:0">Tocá ⊕ en Inspo</em></div>`}
+        </div>
+        <div><small>${prox ? "Próximo libre" : "Fecha elegida"}</small>
+          <div class="fecha">${prox ? corta(prox.d) : f ? corta(f) : "—"}</div>
+          <div class="hora">${prox ? prox.h + " hs" : est.hora ? `${est.hora}–${aHora(aMin(est.hora) + totMin())}` : "Elegí horario"}</div>
+        </div>
+      </div>
+      <a class="btn btn-r" href="${esc(link)}" ${paso ? "" : 'target="_blank" rel="noopener"'} data-enviar="${paso ? "no" : "si"}">${paso ? (s.length ? paso : "Reservar turno") : `Confirmar · ${plata(totPr())}`}</a>
+      <p class="nota">${totSena() ? `Para confirmar se pide una seña de ${plata(totSena())}.` : "El turno queda confirmado cuando te respondemos por WhatsApp."}</p>
+    </div>`;
+  $$("[data-ticket]").forEach(c => c.innerHTML = html);
 }
 
-function siguiente(sel) { const el = $(sel); if (el && !el.hidden) el.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
-$("#ops").addEventListener("click", e => {
-  const b = e.target.closest(".op"); if (!b) return;
-  const i = +b.dataset.i; est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i);
-  render();
-});
-$("#cal").addEventListener("click", e => {
-  const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
-  est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +b.dataset.d); render(); siguiente("#b-hora");
-});
-$("#horas").addEventListener("click", e => { const b = e.target.closest("button[data-h]"); if (b) { est.hora = b.dataset.h; render(); siguiente("#b-datos"); } });
+/* ---------- eventos ---------- */
+const ir = sel => { const el = $(sel); if (el && !el.hidden) el.scrollIntoView({ behavior:"smooth", block:"center" }); };
+$("#ops").addEventListener("click", e => { const b = e.target.closest(".op"); if (!b) return; const i = +b.dataset.i; est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i); render(); });
+$("#cal").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return; est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +b.dataset.d); render(); ir("#b-hora"); });
+$("#horas").addEventListener("click", e => { const b = e.target.closest("button[data-h]"); if (b) { est.hora = b.dataset.h; render(); ir("#b-datos"); } });
 $("#ant").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()-1, 1); renderCal(); };
 $("#sig").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()+1, 1); renderCal(); };
 $("#form").addEventListener("input", renderTicket);
 $("#form").addEventListener("submit", e => e.preventDefault());
-$("#enviar").addEventListener("click", e => {
-  if ($("#enviar").getAttribute("aria-disabled") === "true") {
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-reservar]");
+  if (r) { est.serv = new Set([+r.dataset.reservar]); render(); $("#agenda").scrollIntoView({ behavior:"smooth" }); return; }
+  const a = e.target.closest("[data-enviar]");
+  if (!a) return;
+  if (a.dataset.enviar === "no") {
     e.preventDefault();
+    if (!$("#agenda").contains(a)) { $("#agenda").scrollIntoView({ behavior:"smooth" }); return; }
     const destino = !est.serv.size ? "#ops" : !est.fecha ? "#b-dia" : !est.hora ? "#b-hora" : "#b-datos";
-    $(destino).scrollIntoView({ behavior:"smooth", block:"center" });
+    ir(destino);
     if (destino === "#b-datos") ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus({ preventScroll:true });
-    return;
+  } else {
+    setTimeout(() => { $("#pasos").hidden = true; $("#listo").style.display = "block"; $("#agenda").scrollIntoView({ behavior:"smooth" }); }, 300);
   }
-  setTimeout(() => { $("#flujo").hidden = true; $("#listo").style.display = "block"; }, 300);
 });
-$("#otra").onclick = () => { est.serv.clear(); est.fecha = est.hora = null; $("#form").reset(); $("#flujo").hidden = false; $("#listo").style.display = "none"; render(); };
+$("#otra").onclick = () => { est.serv.clear(); est.inspo.clear(); est.fecha = est.hora = null; $("#form").reset(); $("#pasos").hidden = false; $("#listo").style.display = "none"; renderInspo(); render(); };
 
-function reservar(i) { est.serv = new Set([i]); render(); $("#agenda").scrollIntoView({ behavior:"smooth" }); }
-$("#lista").addEventListener("click", e => { const it = e.target.closest("[data-reservar]"); if (it) reservar(+it.dataset.reservar); });
-$("#lista").addEventListener("keydown", e => { const it = e.target.closest("[data-reservar]"); if (it && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); reservar(+it.dataset.reservar); } });
-
-/* barra fija en celular mientras se ve la agenda */
-const barra = $("#barra-m");
-const obs = new IntersectionObserver(([en]) => barra.classList.toggle("on", en.isIntersecting && en.intersectionRatio < 1 && !!est.serv.size), { threshold:[0,.2,1] });
-obs.observe($("#agenda .panel"));
-const obsT = new IntersectionObserver(([en]) => { if (en.isIntersecting) barra.classList.remove("on"); }, { threshold:.3 });
-obsT.observe($("#ticket"));
-
-/* próximo turno libre */
-{
-  const base = CONFIG.servicios.reduce((a,s) => s.min < a.min ? s : a);
-  for (let k = 0; k <= CONFIG.diasAdelante; k++) {
-    const d = new Date(hoy); d.setDate(d.getDate() + k);
-    const hs = horarios(d, base.min);
-    if (hs.length) { $("#prox-txt").textContent = `${k === 0 ? "Hoy" : k === 1 ? "Mañana" : corta(d)} · ${hs[0]} hs`; break; }
-  }
-}
-
+renderInspo();
 render();
 }
 </script>
