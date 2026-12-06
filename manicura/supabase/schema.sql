@@ -312,12 +312,13 @@ grant execute on function public.es_admin() to anon, authenticated;
 
 -- ---------- Datos iniciales (solo si las tablas están vacías) ----------
 
-insert into public.ajustes (id, instagram, direccion, maps_link, nota_precios)
-values (1, 'https://www.instagram.com/abaru_nails/',
+insert into public.ajustes (id, whatsapp, instagram, direccion, maps_link, nota_precios)
+values (1, '59893407510', 'https://www.instagram.com/abaru_nails/',
   'Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.',
   'https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones',
   'Precios base: pueden variar según el diseño y el largo.')
 on conflict (id) do nothing;
+update public.ajustes set whatsapp = '59893407510' where id = 1 and whatsapp = '';
 update public.ajustes set instagram = 'https://www.instagram.com/abaru_nails/' where id = 1 and instagram = '';
 
 insert into public.horarios (dia, inicio, fin)

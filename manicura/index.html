@@ -390,7 +390,7 @@ const API = window.AbaruAPI;
 const CONFIG = {
   moneda: "$",
   // se completan desde la base al cargar:
-  whatsapp: "", instagram: "", direccion: "", mapsLink: "", notaPrecios: "",
+  whatsapp: "59893407510", instagram: "", direccion: "", mapsLink: "", notaPrecios: "",
   horario: {}, intervaloMin: 30, anticipacionHoras: 3, diasAdelante: 45, servicios: [],
   galeria: [   // fotos de trabajos para "Inspo"
     { src:"img/trabajos/trabajo-6.jpg", tag:"Nude" },
@@ -422,7 +422,7 @@ const ICO_MAS = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="no
 /* ---------- datos desde la base ---------- */
 function aplicar({ ajustes:a, horarios:h, servicios:s }) {
   Object.assign(CONFIG, {
-    whatsapp: String(a.whatsapp || "").replace(/\D/g, ""), instagram: a.instagram || "https://www.instagram.com/abaru_nails/",
+    whatsapp: String(a.whatsapp || "59893407510").replace(/\D/g, ""), instagram: a.instagram || "https://www.instagram.com/abaru_nails/",
     direccion: a.direccion || "", mapsLink: a.maps_link || "#", notaPrecios: a.nota_precios || "",
     intervaloMin: a.intervalo_min || 30, anticipacionHoras: a.anticipacion_horas ?? 3, diasAdelante: a.dias_adelante || 45,
     horario: h.reduce((o, x) => ((o[x.dia] = o[x.dia] || []).push([x.inicio, x.fin]), o), {}),
