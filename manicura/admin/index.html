@@ -86,7 +86,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 @keyframes gira{to{transform:rotate(360deg)}}
 
 /* tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;font-size:11px;color:var(--gris);font-weight:500}
 .tabs svg{width:23px;height:23px}
 .tabs button[aria-current="page"]{color:var(--rosa-o)}
@@ -251,6 +251,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
     <button data-tab="turnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 6h12M8 12h12M8 18h12" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>Turnos<span class="badge" id="badge" hidden></span></button>
     <button data-tab="bloqueos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12" stroke-linecap="round"/></svg>Bloqueos</button>
     <button data-tab="servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 21V11a3 3 0 0 1 6 0v10M7 21h10M12 8V3" stroke-linecap="round"/></svg>Servicios</button>
+    <button data-tab="resenas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Reseñas</button>
     <button data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke-linecap="round"/></svg>Ajustes</button>
   </nav>
 </div>
@@ -288,9 +289,10 @@ const FOTOS = [1,2,3,4,5,6].map(i => `img/trabajos/trabajo-${i}.jpg`);
 // celular uruguayo → formato de WhatsApp (598…)
 const waNum = t => { let d = U.soloDig(t); if (d.startsWith("00")) d = d.slice(2); if (d.length === 9 && d[0] === "0") d = "598" + d.slice(1); else if (d.length === 8 && d[0] === "9") d = "598" + d; return d; };
 const wa = (tel, txt) => `https://wa.me/${waNum(tel)}?text=${encodeURIComponent(txt)}`;
+const linkResena = id => new URL("../index.html?resena=" + encodeURIComponent(id), location.href).href;
 const ESTADOS = { pendiente:"Nuevo", confirmada:"Confirmado", completada:"Hecho", cancelada:"Cancelado" };
 
-const st = { tab:"agenda", dia:hoyIso(), semana:lunes(hoyIso()), ajustes:{}, horarios:[], servicios:[], semRes:[], semBlo:[], todas:[], bloqs:[], filtro:"nuevos", cargado:false };
+const st = { tab:"agenda", dia:hoyIso(), semana:lunes(hoyIso()), ajustes:{}, horarios:[], servicios:[], semRes:[], semBlo:[], todas:[], bloqs:[], resenas:[], filtro:"nuevos", cargado:false };
 
 /* ---------- utilidades de interfaz ---------- */
 let tToast;
@@ -313,8 +315,8 @@ const ocupado = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.txt 
 
 /* ---------- datos ---------- */
 async function cargarBase() {
-  const [a, h, s] = await Promise.all([A.ajustes(), A.horarios(), A.servicios()]);
-  st.ajustes = a; st.horarios = h; st.servicios = s;
+  const [a, h, s, rs] = await Promise.all([A.ajustes(), A.horarios(), A.servicios(), A.resenas()]);
+  st.ajustes = a; st.horarios = h; st.servicios = s; st.resenas = rs;
 }
 async function cargarSemana() {
   const desde = st.semana, hasta = sumar(st.semana, 7);
@@ -360,7 +362,7 @@ $("#reset-demo").onclick = async () => { if (!confirm("¿Volver a los datos de e
 $$(".tabs button").forEach(b => b.onclick = () => { st.tab = b.dataset.tab; render(); scrollTo({ top:0 }); });
 function render() {
   $$(".tabs button").forEach(b => b.dataset.tab === st.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  ({ agenda:vAgenda, turnos:vTurnos, bloqueos:vBloqueos, servicios:vServicios, ajustes:vAjustes })[st.tab]();
+  ({ agenda:vAgenda, turnos:vTurnos, bloqueos:vBloqueos, servicios:vServicios, resenas:vResenas, ajustes:vAjustes })[st.tab]();
 }
 
 /* =========================================================
@@ -457,6 +459,7 @@ function msgCliente(r, tipo) {
   const n = String(r.nombre).split(" ")[0], cuando = `${largoDia(dkey(r.inicio))} a las ${hhmm(r.inicio)} hs`;
   if (tipo === "confirmar") return `¡Hola ${n}! Te confirmo tu turno en ABARU 💅\n\n${r.servicios}\n${cuando}\n📍 ${st.ajustes.direccion || ""}\n\n¡Te espero!`;
   if (tipo === "recordar") return `¡Hola ${n}! Te recuerdo tu turno en ABARU 💅\n${cuando}\n\nCualquier cosa avisame. ¡Nos vemos!`;
+  if (tipo === "resena") return `¡Hola ${n}! Gracias por venir a ABARU 💗\n¿Me dejás tu opinión? Me ayuda un montón:\n${linkResena(r.id)}`;
   if (tipo === "cancelar") return `Hola ${n}, te escribo por tu turno del ${cuando}. Lamentablemente no voy a poder atenderte en ese horario. ¿Te queda bien otro día? Podés elegir en la web 💗`;
   return `¡Hola ${n}! `;
 }
@@ -480,6 +483,8 @@ function hojaReserva(id) {
       ${activa && futuro && r.estado === "pendiente" ? `<button class="btn btn-r btn-full" data-estado="confirmada">Marcar confirmado</button>` : ""}
       ${activa && futuro && r.estado === "confirmada" && r.telefono ? `<a class="btn btn-w btn-full" href="${esc(wa(r.telefono, msgCliente(r, "recordar")))}" target="_blank" rel="noopener">Mandar recordatorio</a>` : ""}
       ${activa && !futuro && r.estado !== "completada" ? `<button class="btn btn-r btn-full" data-estado="completada">Marcar como hecho</button>` : ""}
+      ${activa && !futuro && r.telefono && !st.resenas.some(x => x.reserva_id === r.id) ? `<a class="btn btn-w btn-full" href="${esc(wa(r.telefono, msgCliente(r, "resena")))}" target="_blank" rel="noopener">⭐ Pedir reseña por WhatsApp</a>` : ""}
+      ${st.resenas.some(x => x.reserva_id === r.id) ? `<p class="ayuda" style="text-align:center">⭐ Ya dejó su reseña.</p>` : ""}
       ${activa ? `<div class="dos"><button class="btn btn-b" data-mover>Cambiar hora</button>${r.telefono ? `<a class="btn btn-b" href="${esc(wa(r.telefono, msgCliente(r)))}" target="_blank" rel="noopener">WhatsApp</a>` : `<span></span>`}</div>` : ""}
       ${activa ? `<button class="btn btn-x btn-full" data-estado="cancelada">Cancelar turno (libera el horario)</button>` : `<button class="btn btn-b btn-full" data-estado="pendiente">Reactivar turno</button>`}
       <div id="mover" hidden>
@@ -701,6 +706,29 @@ function hojaServicio(s) {
       if (ok) { st.servicios = await A.servicios(); cerrarHoja(); vServicios(); }
     });
   });
+}
+
+/* =========================================================
+   RESEÑAS
+   ========================================================= */
+const estr = n => `<span style="color:var(--rosa);letter-spacing:1px">${"★".repeat(n)}</span><span style="color:#e6d3dc;letter-spacing:1px">${"★".repeat(5 - n)}</span>`;
+function vResenas() {
+  const vis = st.resenas.filter(r => r.visible), prom = vis.length ? (vis.reduce((t, r) => t + r.estrellas, 0) / vis.length).toFixed(1).replace(".", ",") : "—";
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Reseñas</h2></div>
+    <p class="ayuda" style="margin:-4px 4px 14px">Solo pueden opinar clientas que vinieron: desde un turno pasado tocá <b>“Pedir reseña por WhatsApp”</b> y le llega un link único. Si alguna no te gusta, ocultala.</p>
+    <div class="resumen"><div><b>${prom}</b><small>promedio</small></div><div><b>${vis.length}</b><small>en la web</small></div><div><b>${st.resenas.length - vis.length}</b><small>ocultas</small></div></div>
+    <div class="caja">${st.resenas.length ? st.resenas.map(r => `
+      <div class="fila-l ${r.visible ? "" : "off"}" style="align-items:flex-start">
+        <span class="t"><b>${esc(r.nombre)} · ${estr(r.estrellas)}</b><small>${esc(r.servicio)} · ${new Date(r.creada).toLocaleDateString("es-UY", { day:"numeric", month:"short" })}${r.ejemplo ? " · ejemplo" : ""}</small>
+          ${r.texto ? `<span style="display:block;font-size:14px;margin-top:4px">${esc(r.texto)}</span>` : ""}</span>
+        <span style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-b btn-s" data-rvis="${r.id}">${r.visible ? "Ocultar" : "Mostrar"}</button><button class="btn btn-x btn-s" data-rdel="${r.id}">Borrar</button></span>
+      </div>`).join("") : `<div class="vacio">Todavía no hay reseñas. Pedíselas a tus clientas después del turno ✨</div>`}</div>`;
+  $$("[data-rvis]").forEach(b => b.onclick = async () => { const r = st.resenas.find(x => String(x.id) === b.dataset.rvis);
+    if (await intento(() => A.actualizarResena(r.id, { visible:!r.visible }), r.visible ? "Reseña oculta" : "Reseña visible")) { st.resenas = await A.resenas(); vResenas(); } });
+  $$("[data-rdel]").forEach(b => b.onclick = async () => { const r = st.resenas.find(x => String(x.id) === b.dataset.rdel);
+    if (!confirm(`¿Borrar la reseña de ${r.nombre}? No se puede deshacer.`)) return;
+    if (await intento(() => A.borrarResena(r.id), "Reseña borrada")) { st.resenas = await A.resenas(); vResenas(); } });
 }
 
 /* =========================================================

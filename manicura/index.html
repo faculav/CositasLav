@@ -148,6 +148,59 @@ a{color:inherit} button{font:inherit;color:inherit}
 .ella-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .ella-bt .btn{min-height:46px;font-size:14px}
 @media(min-width:760px){.ella{grid-template-columns:1.05fr 1fr;align-items:center}.ella-ft{aspect-ratio:auto;height:100%;min-height:420px}.ella-tx{padding:40px}.ella-tx h2{font-size:48px}}
+/* reseñas */
+.res-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.res-cab p{color:var(--gris)}
+.res-nota{display:flex;align-items:center;gap:12px;background:var(--hoja);border:1px solid var(--borde);border-radius:22px;padding:10px 16px}
+.res-nota b{font-family:Italiana,serif;font-size:44px;font-weight:400;line-height:1}
+.res-nota small{display:block;color:var(--gris);font-size:12px}
+.estr{color:var(--rosa);letter-spacing:2px;font-size:15px;white-space:nowrap}
+.estr .off{color:#e6d3dc}
+.res-lista{display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,84%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.res-lista::-webkit-scrollbar{display:none}
+.rs{scroll-snap-align:start;background:var(--hoja);border:1px solid var(--borde);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rs-c{display:flex;align-items:center;gap:10px}
+.rs-c i{width:38px;height:38px;border-radius:50%;background:var(--rosa-xs);color:var(--rosa-o);display:grid;place-items:center;font-style:normal;font-weight:600;flex:none}
+.rs-c b{display:block;font-weight:500;font-size:14px}
+.rs-c small{color:var(--gris);font-size:12px}
+.rs p{font-size:14px;line-height:1.5}
+.rs .sv{font-size:12px;color:var(--rosa-o);margin-top:auto}
+.rs .ej{align-self:flex-start;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;background:#f3eef1;color:var(--gris);border-radius:999px;padding:2px 8px}
+.est .rt{display:block;font-size:11px;color:rgba(43,34,48,.62)}
+.est .rt em{font-style:normal;color:#fff;letter-spacing:1px}
+/* tarjeta de regalo */
+.regalo{display:grid;gap:20px;background:linear-gradient(150deg,#fbe0ec,#f6c6db 55%,#f1b0cc);border-radius:34px;padding:26px 22px;overflow:hidden;position:relative}
+.regalo h2{font-size:38px;line-height:1.05;margin:4px 0 8px}
+.regalo p{color:rgba(43,34,48,.72)}
+.rg-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-o);font-weight:600}
+.rg-t{margin:22px 0 10px;font-size:12px;letter-spacing:.2em;font-weight:600;color:var(--ink)!important}
+.gcard{position:relative;aspect-ratio:1.6;max-width:420px;border-radius:24px;padding:20px 22px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.45),transparent 55%),linear-gradient(135deg,#2b2230,#5a3550 60%,#c96a98);box-shadow:0 26px 50px -24px rgba(90,30,60,.65);display:flex;flex-direction:column}
+.gcard::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;background:url(img/isotipo-a.png) center/contain no-repeat;opacity:.16}
+.gc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gc-top b{font-family:Italiana,serif;font-size:30px;font-weight:400;letter-spacing:.04em}
+.gc-top img{height:26px;filter:brightness(0) invert(1);opacity:.9}
+.gc-sv{font-size:13px;opacity:.85;margin-top:2px;min-height:1.3em}
+.gc-saldo{margin-top:auto}
+.gc-saldo small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.gc-saldo b{display:block;font-size:30px;font-weight:500;line-height:1.1}
+.gc-pie{display:flex;justify-content:space-between;font-size:11.5px;opacity:.75;margin-top:8px;letter-spacing:.06em}
+.rg-der{background:rgba(255,255,255,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.rg-l{font-size:13px;font-weight:500;color:var(--ink)!important}
+.rg-ops{display:flex;flex-wrap:wrap;gap:6px}
+.rg-ops button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--borde);background:#fff;font-size:13px;cursor:pointer}
+.rg-ops button[aria-pressed="true"]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.rg-campos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.rg-campos label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--gris)}
+.rg-campos input{height:44px;border:1px solid var(--borde);border-radius:14px;padding:0 12px;font:inherit;font-size:14px;background:#fff;min-width:0}
+.rg-nota{font-size:12px;text-align:center}
+.rg-der .btn[aria-disabled="true"]{opacity:.55}
+@media(min-width:760px){.regalo{grid-template-columns:1.1fr 1fr;padding:40px;align-items:center}.regalo h2{font-size:48px}}
+/* reseña: estrellas grandes */
+.estrellas{display:flex;justify-content:center;gap:6px;margin:6px 0 14px}
+.estrellas button{font-size:40px;line-height:1;color:#e6d3dc;background:none;border:0;cursor:pointer;padding:2px;transition:transform .1s}
+.estrellas button.on{color:var(--rosa)}
+.estrellas button:active{transform:scale(.9)}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .info>div{border-radius:34px;padding:24px;background:var(--hoja);border:1px solid var(--borde);display:flex;flex-direction:column;gap:10px}
 .info h3{font-size:30px}
@@ -269,6 +322,38 @@ footer .acceso{display:inline-block;margin-top:10px;font-size:12px;color:var(--g
       </div>
     </div>
   </section>
+  <section class="bloque ancho" id="resenas" hidden>
+    <div class="res-cab">
+      <div><h2>Reseñas</h2><p>Verificadas: solo pueden opinar clientas que vinieron al estudio.</p></div>
+      <div class="res-nota" id="res-nota"></div>
+    </div>
+    <div class="res-lista" id="res-lista"></div>
+  </section>
+
+  <section class="bloque ancho" id="regalo">
+    <div class="regalo">
+      <div class="rg-izq">
+        <small class="rg-k">Tarjeta de regalo</small>
+        <h2>Regalá un momento en ABARU</h2>
+        <p>Para cumpleaños, fechas especiales o porque sí. Elegí servicios o un monto y lo coordinamos por WhatsApp.</p>
+        <p class="rg-t">TUS UÑAS EN ABARU</p>
+        <div class="gcard" id="gcard" aria-live="polite"></div>
+      </div>
+      <div class="rg-der">
+        <p class="rg-l">¿Qué regalás?</p>
+        <div class="rg-ops" id="rg-ops"></div>
+        <p class="rg-l">o un monto</p>
+        <div class="rg-ops" id="rg-montos"></div>
+        <div class="rg-campos">
+          <label>Para<input id="rg-para" placeholder="Nombre de quien recibe" maxlength="40"></label>
+          <label>De parte de<input id="rg-de" placeholder="Tu nombre" maxlength="40"></label>
+        </div>
+        <a class="btn btn-r" id="rg-btn" href="#" target="_blank" rel="noopener">Pedir tarjeta por WhatsApp</a>
+        <p class="rg-nota">Se paga y se entrega coordinando con nosotras. Vale para usar en cualquier turno.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="bloque ancho" id="info">
     <div class="info">
       <div><h3>Horarios</h3><div class="hor" id="hor"></div></div>
@@ -441,7 +526,7 @@ function renderTicket() {
           <b>${s.length ? esc(s.map(x => x.nombre).join(" + ")) : "Elegí tu servicio"}</b>
           <span class="sub">${s.length ? dur(totMin()) + (ins.length ? ` · +${ins.length} inspo` : "") : "Acrílicas, soft gel, kapping y más"}</span>
           <span class="cambiar">${s.length ? "Cambiar" : "Ver servicios"} ›</span>
-          <span class="est"><span class="av av-ella"></span><span><b>Estilista: ABARU</b><small>Lomas de Solymar</small></span></span>
+          <span class="est"><span class="av av-ella"></span><span><b>Estilista: ABARU</b>${resenas.length ? `<span class="rt"><em>★</em> ${promedio()} · ${resenas.length} reseña${resenas.length > 1 ? "s" : ""}</span>` : "<small>Lomas de Solymar</small>"}</span></span>
         </span>
       </button>
       <div class="tk-mid">
@@ -495,6 +580,70 @@ async function confirmar() {
   }
 }
 
+/* ---------- reseñas ---------- */
+let resenas = [];
+const promedio = () => (resenas.reduce((t, r) => t + r.estrellas, 0) / resenas.length).toFixed(1).replace(".", ",");
+const estrellas = n => `<span class="estr" aria-label="${n} de 5 estrellas">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+function hace(f) {
+  const d = Math.floor((Date.now() - new Date(f)) / 864e5);
+  if (d < 1) return "hoy"; if (d < 2) return "ayer"; if (d < 7) return `hace ${d} días`; if (d < 30) return `hace ${Math.floor(d / 7)} semana${d < 14 ? "" : "s"}`;
+  const x = new Date(f); return `${x.getDate()} de ${MESES[x.getMonth()]}${x.getFullYear() !== new Date().getFullYear() ? " " + x.getFullYear() : ""}`;
+}
+async function cargarResenas() { try { resenas = await API.resenas(); } catch { resenas = []; } renderResenas(); }
+function renderResenas() {
+  $("#resenas").hidden = !resenas.length;
+  if (!resenas.length) return;
+  $("#res-nota").innerHTML = `<b>${promedio()}</b><div>${estrellas(Math.round(resenas.reduce((t, r) => t + r.estrellas, 0) / resenas.length))}<small>${resenas.length} reseña${resenas.length > 1 ? "s" : ""} verificada${resenas.length > 1 ? "s" : ""}</small></div>`;
+  $("#res-lista").innerHTML = resenas.map(r => `<article class="rs">
+    <div class="rs-c"><i aria-hidden="true">${esc(r.nombre.charAt(0).toUpperCase())}</i><div><b>${esc(r.nombre)}</b><small>${hace(r.creada)}</small></div></div>
+    ${estrellas(r.estrellas)}${r.ejemplo ? `<span class="ej">Ejemplo</span>` : ""}
+    ${r.texto ? `<p>${esc(r.texto)}</p>` : ""}${r.servicio ? `<span class="sv">${esc(r.servicio)}</span>` : ""}</article>`).join("");
+  if (!est.cargando && !est.listo) renderTicket();
+}
+
+/* ---------- tarjeta de regalo ---------- */
+const rg = { serv:new Set(), monto:1500 };
+const MONTOS = [1000, 1500, 2000, 3000];
+function renderRegalo() {
+  const ss = CONFIG.servicios.filter(x => rg.serv.has(x.id)), saldo = rg.monto || ss.reduce((t, x) => t + x.precio, 0);
+  $("#rg-ops").innerHTML = CONFIG.servicios.map(x => `<button data-rgs="${x.id}" aria-pressed="${rg.serv.has(x.id)}">${esc(x.nombre)}</button>`).join("");
+  $("#rg-montos").innerHTML = MONTOS.map(m => `<button data-rgm="${m}" aria-pressed="${rg.monto === m}">${plata(m)}</button>`).join("");
+  const para = $("#rg-para").value.trim(), de = $("#rg-de").value.trim();
+  $("#gcard").innerHTML = `<div class="gc-top"><div><b>ABARU</b><div class="gc-sv">${esc(ss.length ? ss.map(x => x.nombre).join(" + ") : rg.monto ? "Monto libre" : "Elegí servicios o un monto")}</div></div><img src="img/destello.png" alt=""></div>
+    <div class="gc-saldo"><small>Saldo</small><b>UY${plata(saldo)}</b></div>
+    <div class="gc-pie"><span>${para ? "Para " + esc(para) : "Código ABARU · REGALO"}</span><span>${de ? "De " + esc(de) : "soft beauty care"}</span></div>`;
+  const ok = saldo > 0, b = $("#rg-btn");
+  b.setAttribute("aria-disabled", String(!ok));
+  b.href = ok ? waLink(["¡Hola! Quiero una tarjeta de regalo de ABARU 🎁", "",
+    `*Regalo:* ${ss.length ? ss.map(x => x.nombre).join(" + ") : "Monto libre"}`, `*Saldo:* ${plata(saldo)}`,
+    ...(para ? [`*Para:* ${para}`] : []), ...(de ? [`*De parte de:* ${de}`] : [])].join("\n")) : "#";
+}
+$("#regalo").addEventListener("click", e => {
+  const s1 = e.target.closest("[data-rgs]"), m = e.target.closest("[data-rgm]"), b = e.target.closest("#rg-btn");
+  if (s1) { const id = CONFIG.servicios.find(x => String(x.id) === s1.dataset.rgs).id; rg.serv.has(id) ? rg.serv.delete(id) : rg.serv.add(id); rg.monto = null; renderRegalo(); }
+  if (m) { rg.monto = rg.monto === +m.dataset.rgm ? null : +m.dataset.rgm; rg.serv.clear(); renderRegalo(); }
+  if (b && b.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#rg-ops button")?.focus(); }
+});
+$("#regalo").addEventListener("input", renderRegalo);
+
+/* ---------- dejar una reseña (link ?resena=ID que manda ella) ---------- */
+const rv = { id:new URLSearchParams(location.search).get("resena"), info:null, n:0, texto:"", estado:"cargando", msg:"" };
+async function abrirResena() {
+  abrir("resena");
+  try { rv.info = await API.turnoParaResena(rv.id); rv.estado = "form"; }
+  catch (e) { rv.estado = "error"; rv.msg = e.message; }
+  if (panelActual === "resena") renderPanel();
+}
+async function enviarResena(btn) {
+  if (!rv.n) { $("#err").textContent = "Elegí cuántas estrellas le das."; return; }
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    await API.dejarResena(rv.id, rv.n, $("#r-texto").value);
+    rv.estado = "listo"; history.replaceState(null, "", location.pathname + location.hash); cargarResenas();
+  } catch (e) { rv.estado = e.code === "RESENA_YA_EXISTE" || e.code === "RESENA_NO_DISPONIBLE" ? "error" : "form"; rv.msg = e.message; if (rv.estado === "form") { renderPanel(); $("#err").textContent = e.message; return; } }
+  renderPanel();
+}
+
 /* ---------- Inspo ---------- */
 const tags = [...new Set(CONFIG.galeria.map(g => g.tag))];
 function renderInspo() {
@@ -516,7 +665,7 @@ function abrir(cual) {
   if (est.cargando || est.errorCarga) return;
   const nuevo = panelActual !== cual;
   panelActual = cual;
-  $("#p-tit").textContent = cual === "servicio" ? "Servicio" : cual === "fecha" ? "Día y hora" : "Tus datos";
+  $("#p-tit").textContent = cual === "servicio" ? "Servicio" : cual === "fecha" ? "Día y hora" : cual === "resena" ? "Tu reseña" : "Tus datos";
   renderPanel();
   $("#velo").classList.add("on"); $("#velo").setAttribute("aria-hidden","false"); document.body.classList.add("bloq");
   if (nuevo) setTimeout(() => $("#cerrar").focus(), 50);
@@ -551,6 +700,17 @@ function renderPanel() {
       <div class="cal">${cal}</div>${horas}
       <div class="pie"><button class="btn btn-r" data-sig ${est.fecha && est.hora ? "" : 'aria-disabled="true"'}>${est.fecha && est.hora ? `Continuar · ${corta(est.fecha)} ${est.hora}` : "Elegí día y hora"}</button></div>`;
   }
+  if (panelActual === "resena") {
+    if (rv.estado === "cargando") c.innerHTML = `<p class="sinhora" style="text-align:center;padding:30px 0">Cargando…</p>`;
+    else if (rv.estado === "error") c.innerHTML = `<div class="listo-tk"><p>${esc(rv.msg)}</p><button class="btn btn-r" data-cerrar-p>Ir a la web</button></div>`;
+    else if (rv.estado === "listo") c.innerHTML = `<div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Gracias!</h3><p>Tu reseña ya está publicada. Nos ayuda muchísimo 💗</p><button class="btn btn-r" data-cerrar-p>Ver la web</button></div>`;
+    else c.innerHTML = `<p style="text-align:center;margin-bottom:4px">¿Cómo te fue con tu <b>${esc(rv.info.servicio)}</b>, ${esc(rv.info.nombre)}?</p>
+      <div class="estrellas" role="radiogroup" aria-label="Puntaje">${[1,2,3,4,5].map(n => `<button class="${n <= rv.n ? "on" : ""}" data-estrella="${n}" role="radio" aria-checked="${n === rv.n}" aria-label="${n} estrella${n > 1 ? "s" : ""}">★</button>`).join("")}</div>
+      <form class="campos" novalidate onsubmit="return false"><label>Contanos (opcional)<textarea id="r-texto" maxlength="600" placeholder="¿Qué te gustó? ¿Cómo quedaron tus uñas?">${esc(rv.texto)}</textarea></label></form>
+      <p class="sinhora" style="text-align:center;margin-top:8px">Se publica con tu nombre y la inicial de tu apellido.</p>
+      <div class="pie"><button class="btn btn-r" id="r-enviar">Publicar reseña</button><p class="err" id="err"></p></div>`;
+    $("#r-texto")?.addEventListener("input", e => rv.texto = e.target.value);
+  }
   if (panelActual === "datos") {
     const viejo = $("#err")?.textContent || "";
     c.innerHTML = `<form class="campos" id="form" novalidate>
@@ -579,6 +739,10 @@ $("#p-cuerpo").addEventListener("click", e => {
   if (h) { est.hora = h.dataset.h; renderPanel(); $(".pie .btn")?.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
   if (m && !m.disabled) { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth() + +m.dataset.mes, 1); renderPanel(); }
   if (sig && sig.getAttribute("aria-disabled") !== "true") siguiente();
+  const es = e.target.closest("[data-estrella]");
+  if (es) { rv.n = +es.dataset.estrella; renderPanel(); }
+  if (e.target.closest("#r-enviar")) enviarResena(e.target.closest("#r-enviar"));
+  if (e.target.closest("[data-cerrar-p]")) cerrar();
   if (env && !env.disabled) {
     if (!datosOk()) { $("#err").textContent = "Completá tu nombre y un celular válido."; ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus(); return; }
     confirmar();
@@ -612,9 +776,11 @@ async function iniciar() {
     aplicar(await API.cargar());
     limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
     await cargarOcupado();
-    est.cargando = false; pintarFijos();
+    est.cargando = false; pintarFijos(); renderRegalo();
   } catch (e) { est.cargando = false; est.errorCarga = true; }
   renderInspo(); renderTicket();
+  cargarResenas();
+  if (rv.id && !est.errorCarga) abrirResena();
 }
 if (API.modo === "demo") $("#demo").hidden = false;
 renderInspo();

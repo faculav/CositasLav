@@ -31,6 +31,8 @@
     SESION: "Tu sesión venció. Entrá de nuevo.",
     CREDENCIALES: "Email o contraseña incorrectos.",
     NO_AUTORIZADO: "Este usuario no tiene acceso al panel.",
+    RESENA_NO_DISPONIBLE: "Este link de reseña no es válido o el turno todavía no pasó.",
+    RESENA_YA_EXISTE: "Ya dejaste tu reseña para este turno. ¡Gracias!",
     ERROR: "Algo salió mal. Probá de nuevo.",
   };
   class ApiError extends Error {
@@ -94,6 +96,10 @@
       reservar: p => http("/rpc/reservar", { method: "POST", body: {
         p_inicio: p.inicio, p_servicios: p.servicios, p_nombre: p.nombre, p_telefono: p.telefono, p_nota: p.nota || "", p_inspo: p.inspo || [] } }),
 
+      resenas: () => http("/rpc/resenas_publicas", { method: "POST", body: {} }),
+      async turnoParaResena(id) { const r = await http("/rpc/turno_para_resena", { method: "POST", body: { p_reserva: id } }); if (!r?.length) throw new ApiError("RESENA_NO_DISPONIBLE"); return { ...r[0], inicio: norm(r[0].inicio) }; },
+      dejarResena: (id, estrellas, texto) => http("/rpc/dejar_resena", { method: "POST", body: { p_reserva: id, p_estrellas: estrellas, p_texto: texto || "" } }),
+
       sesion: () => ses && { email: ses.email },
       async entrar(email, clave) {
         guardarSes(await http("/token?grant_type=password", { method: "POST", base: "/auth/v1", body: { email: email.trim(), password: clave } }));
@@ -118,6 +124,9 @@
         guardarHorarios: lista => http("/rpc/guardar_horarios", { method: "POST", auth: true, body: { p: lista } }),
         ajustes: async () => (await http("/ajustes?select=*&id=eq.1", { auth: true }))[0] || {},
         guardarAjustes: async c => (await http("/ajustes?id=eq.1", { method: "PATCH", auth: true, prefer: "return=representation", body: c }))[0],
+        resenas: () => http("/resenas?select=*&order=creada.desc", { auth: true }),
+        actualizarResena: async (id, c) => (await http(`/resenas?id=eq.${q(id)}`, { method: "PATCH", auth: true, prefer: "return=representation", body: c }))[0],
+        borrarResena: id => http(`/resenas?id=eq.${q(id)}`, { method: "DELETE", auth: true }),
       },
     };
   }
@@ -165,6 +174,14 @@
           estado: dd < 0 ? "completada" : k % 2 ? "confirmada" : "pendiente", origen: k % 4 === 3 ? "manual" : "web" });
         k++;
       }
+      db.resenas = []; db.sec.resenas = 1;
+      const ej = [[5, "Ejemplo de reseña: así se ven las opiniones de tus clientas en la web."], [5, "Reseña de ejemplo. Cuando una clienta deja la suya, aparece acá con su nombre abreviado."],
+        [4, "Otra reseña de ejemplo, con 4 estrellas."]];
+      db.reservas.filter(r => r.estado === "completada").forEach((r, i) => {
+        if (i >= ej.length) return;
+        const [n, ap = ""] = r.nombre.split(" ");
+        db.resenas.push({ id: db.sec.resenas++, reserva_id: r.id, nombre: n + (ap ? ` ${ap[0]}.` : ""), servicio: r.servicios, estrellas: ej[i][0], texto: ej[i][1], visible: true, ejemplo: true, creada: r.fin });
+      });
       [["2026-12-25", "Navidad"], ["2027-01-01", "Año nuevo"]].forEach(([d, motivo]) => {
         const f = leerFecha(d); f.setDate(f.getDate() + 1);
         db.bloqueos.push({ id: db.sec.bloqueos++, inicio: d + "T00:00:00", fin: fd(f) + "T00:00:00", motivo, creado: new Date().toISOString() });
@@ -174,7 +191,7 @@
     const cargarDb = () => {
       if (memoria) return memoria;
       try { memoria = JSON.parse(localStorage.getItem(LS) || "null"); } catch {}
-      if (!memoria) { memoria = semilla(); grabar(); }
+      if (!memoria || !memoria.resenas) { memoria = semilla(); grabar(); }
       return memoria;
     };
     const grabar = () => { try { localStorage.setItem(LS, JSON.stringify(memoria)); } catch {} };
@@ -216,6 +233,21 @@
         sinSuperponer(db, r);
         db.reservas.push(r); grabar();
         return r.id;
+      },
+
+      async resenas() { return espera(copia(cargarDb().resenas.filter(r => r.visible).sort((a, b) => a.creada < b.creada ? 1 : -1)).map(({ nombre, servicio, estrellas, texto, creada, ejemplo }) => ({ nombre, servicio, estrellas, texto, creada, ejemplo }))); },
+      async turnoParaResena(id) {
+        const db = cargarDb(), r = db.reservas.find(x => x.id === id);
+        if (!r || r.estado === "cancelada" || r.inicio > fh(new Date())) throw new ApiError("RESENA_NO_DISPONIBLE");
+        if (db.resenas.some(x => x.reserva_id === id)) throw new ApiError("RESENA_YA_EXISTE");
+        return espera({ nombre: r.nombre.split(" ")[0], servicio: r.servicios, inicio: r.inicio });
+      },
+      async dejarResena(id, estrellas, texto) {
+        await this.turnoParaResena(id);
+        if (!(estrellas >= 1 && estrellas <= 5) || String(texto || "").length > 600) throw new ApiError("DATOS");
+        const db = cargarDb(), r = db.reservas.find(x => x.id === id), [n, ap = ""] = r.nombre.trim().split(/\s+/);
+        db.resenas.push({ id: db.sec.resenas++, reserva_id: id, nombre: n + (ap ? ` ${ap[0]}.` : ""), servicio: r.servicios, estrellas, texto: String(texto || "").trim(), visible: true, creada: new Date().toISOString() });
+        grabar(); return espera(null, 300);
       },
 
       sesion: () => ses,
@@ -265,6 +297,9 @@
         },
         async ajustes() { return espera(copia(cargarDb().ajustes)); },
         async guardarAjustes(c) { const db = cargarDb(); db.ajustes = { ...db.ajustes, ...copia(c) }; grabar(); return espera(copia(db.ajustes)); },
+        async resenas() { return espera(copia([...cargarDb().resenas].sort((a, b) => a.creada < b.creada ? 1 : -1))); },
+        async actualizarResena(id, c) { const db = cargarDb(), i = db.resenas.findIndex(r => r.id === id); db.resenas[i] = { ...db.resenas[i], ...copia(c) }; grabar(); return espera(copia(db.resenas[i])); },
+        async borrarResena(id) { const db = cargarDb(); db.resenas = db.resenas.filter(r => r.id !== id); grabar(); return espera(null); },
       },
     };
   }
