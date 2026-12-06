@@ -49,7 +49,15 @@ a{color:inherit} button{font:inherit;color:inherit}
 .portada::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--fondo));pointer-events:none}
 .portada .foto{position:relative;width:min(560px,100%);margin:0 auto;aspect-ratio:3/4;background:url(img/portada-neon.jpg) center/cover}
 .portada .foto::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(244,236,240,.35) 55%,var(--fondo))}
-@media(min-width:600px){.portada .foto{box-shadow:0 0 80px rgba(60,10,40,.25)}}
+@media(min-width:600px) and (max-width:759px){.portada .foto{box-shadow:0 0 80px rgba(60,10,40,.25)}}
+/* Web: foto horizontal a todo el ancho */
+@media(min-width:760px){
+  .portada::before{display:none}
+  .portada .foto{width:100%;aspect-ratio:auto;height:max(min(56.25vw,78vh),420px);background-image:url(img/portada-neon-h.jpg);background-position:center 40%}
+  .portada .foto::after{height:20%}
+  .top{width:min(1040px,100% - 48px);inset:22px 0 auto;left:0;right:0;margin:0 auto}
+  main .reserva{margin-top:-56px}
+}
 .top{position:absolute;inset:16px 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center}
 .top .der{display:flex;gap:8px}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
