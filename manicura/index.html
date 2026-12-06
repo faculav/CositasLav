@@ -53,7 +53,7 @@ a{color:inherit} button{font:inherit;color:inherit}
 /* Web: foto horizontal a todo el ancho */
 @media(min-width:760px){
   .portada::before{display:none}
-  .portada .foto{width:100%;aspect-ratio:auto;height:max(min(56.25vw,78vh),420px);background-image:url(img/portada-neon-h.jpg);background-position:center 40%}
+  .portada .foto{width:100%;aspect-ratio:auto;height:clamp(420px,40vw,72vh);background-image:url(img/portada-estudio.jpg);background-position:center 42%}
   .portada .foto::after{height:20%}
   .top{width:min(1040px,100% - 48px);inset:22px 0 auto;left:0;right:0;margin:0 auto}
   main .reserva{margin-top:-56px}
