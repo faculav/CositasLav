@@ -6,305 +6,253 @@
 <title>ABARU · Reservá tu turno</title>
 <meta name="description" content="Uñas acrílicas, soft gel, kapping y manicuría rusa en Lomas de Solymar. Reservá tu turno online.">
 <link rel="icon" href="img/isotipo-a.png">
-<meta name="theme-color" content="#f3c9da">
+<meta name="theme-color" content="#e98bb4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: app de nail studio, femenina y suave, como la referencia.
-   IDEA: pantallas de app de vidrio esmerilado flotando sobre una foto: "estudio + reserva" e "Inspo".
-   PICTURE: las dos pantallas lado a lado sobre una foto real del estudio, desenfocada y teñida de rosa.
-   COLOUR and TYPE: rosa #f27fb2 (botones), rosa suave #f5b6cf (tarjetas), vidrio blanco; Italiana fina + Poppins.
-   LAYOUT: radios de 44px, píldoras, grillas de fotos de 2 columnas; en celular las pantallas se apilan. */
+/* VOICE: la landing ES la app del estudio: suave, rosa, táctil.
+   IDEA: pantalla de estudio (foto + nombre con brillo) con la tarjeta de reserva encima, y debajo la pantalla "Inspo".
+   PICTURE: foto real a todo el ancho teñida de rosa; tarjeta de reserva tipo ticket que se toca para elegir.
+   COLOUR and TYPE: rosa #f27fb2, rosa tarjeta #f5b6cf, vidrio claro; Italiana fina + Poppins.
+   LAYOUT: una sola columna tipo app (máx. 560px) que en compu abre la grilla de Inspo; paneles que suben desde abajo. */
 :root{
   color-scheme:light;
-  --rosa:#f27fb2; --rosa-o:#e5659d; --rosa-s:#f5b6cf; --rosa-xs:#fbe3ee; --lila:#cbbdf3;
-  --ink:#2b2230; --gris:#857a8c; --vidrio:rgba(255,255,255,.46); --vidrio-f:rgba(255,255,255,.72);
-  --borde:rgba(255,255,255,.65); --sombra:0 30px 70px rgba(120,50,90,.22);
+  --rosa:#f27fb2; --rosa-o:#e5659d; --rosa-s:#f5b6cf; --rosa-xs:#fbe6ef;
+  --ink:#2b2230; --gris:#8a7f8f; --fondo:#f4ecf0; --hoja:rgba(255,255,255,.62);
+  --borde:rgba(255,255,255,.8); --sombra:0 24px 60px rgba(130,60,95,.18);
 }
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font:15px/1.5 Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(70vmax 50vmax at 100% 40%,rgba(203,189,243,.55),transparent 60%),radial-gradient(60vmax 50vmax at 0% 70%,rgba(245,182,207,.7),transparent 60%),#f7e6ee}
-h1,h2,h3,.fina{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
-a{color:inherit}
-button{font:inherit;color:inherit}
+html{scroll-behavior:smooth}
+body{font:15px/1.5 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--fondo);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.bloq{overflow:hidden}
+h1,h2,h3,.fina{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit} button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--rosa-o);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.vidrio{background:var(--vidrio);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1px solid var(--borde);box-shadow:var(--sombra)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;font:500 15px Poppins,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn-r{background:var(--rosa);color:#fff;box-shadow:0 10px 24px rgba(242,127,178,.45)}
+.col{width:min(560px,100% - 28px);margin:0 auto}
+.ancho{width:min(1040px,100% - 28px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:500 16px Poppins,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-r{background:var(--rosa);color:#fff;box-shadow:0 10px 24px rgba(242,127,178,.4)}
 .btn-r:hover{background:var(--rosa-o)}
 .btn-n{background:#1f1a22;color:#fff}
-.btn-v{background:var(--vidrio-f);color:var(--ink);border:1px solid var(--borde)}
-.btn[aria-disabled=true]{opacity:.55}
-.circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.35);border:1px solid var(--borde);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;text-decoration:none;flex:none}
-.circ svg{width:18px;height:18px}
+.btn-v{background:#fff;color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.5}
+.circ{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;text-decoration:none;flex:none;color:#fff}
+.circ svg{width:19px;height:19px}
+.circ img{height:30px}
 .pill{display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;background:#fff;font-size:12px;font-weight:500;white-space:nowrap}
 
-/* Header */
-header{position:sticky;top:12px;z-index:30;margin-top:12px}
-.barra{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 7px 7px 16px;border-radius:999px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
-.marca img{height:34px}
-.marca span{font-family:Italiana,serif;font-size:22px;letter-spacing:.25em}
-nav{display:flex;align-items:center;gap:2px}
-nav a.l{text-decoration:none;color:var(--gris);padding:10px 14px;border-radius:999px}
-nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.5)}
-nav .btn{min-height:44px;padding:0 20px}
-@media(max-width:780px){nav a.l{display:none}}
+/* ===== Pantalla 1: estudio ===== */
+.portada{position:relative;height:min(76svh,700px);min-height:520px;background:url(img/trabajos/trabajo-6.jpg) center 40%/cover;color:#fff}
+.portada::before{content:"";position:absolute;inset:0;background:#f06fa9;mix-blend-mode:color;opacity:.55}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,105,160,.55) 0%,rgba(242,130,178,.30) 42%,rgba(240,120,172,.45) 74%,var(--fondo) 100%)}
+.top{position:absolute;inset:16px 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.top .der{display:flex;gap:8px}
+.nombre{position:absolute;left:0;right:0;top:34%;z-index:2;text-align:center;transform:translateY(-50%)}
+.nombre h1{font-size:clamp(64px,13vw,128px);letter-spacing:.14em;margin-right:-.14em;color:#fff7fb;text-shadow:0 0 6px #fff,0 0 18px rgba(255,255,255,.85),0 0 36px #ff8cc0,0 0 70px #ff5aa5,0 0 110px rgba(255,90,165,.7)}
+.nombre p{font-family:Italiana,serif;font-size:clamp(22px,3.4vw,30px);margin-top:6px;text-shadow:0 2px 16px rgba(160,40,95,.45)}
+.nombre .zona{font-family:Poppins,sans-serif;font-size:13px;margin-top:14px;opacity:.95}
 
-/* Hero: escena con foto */
-.escena{position:relative;margin-top:-68px;padding:110px 0 70px;overflow:hidden}
-.escena::before{content:"";position:absolute;inset:-30px;background:url(img/trabajos/trabajo-3.jpg) center 35%/cover;filter:blur(14px) saturate(1.1);transform:scale(1.05)}
-.escena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,214,229,.55) 0%,rgba(242,170,200,.45) 45%,#f7e6ee 100%)}
-.escena .wrap{position:relative;z-index:1}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-.intro h1{font-size:clamp(40px,5.6vw,64px);color:#fff;text-shadow:0 2px 24px rgba(140,60,100,.35);max-width:11em}
-.intro p{color:rgba(255,255,255,.95);margin-top:10px;font-size:16px;text-shadow:0 1px 10px rgba(140,60,100,.35)}
-.pantallas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;max-width:900px;margin:0 auto}
-.pantallas>:last-child{margin-top:70px}
-@media(max-width:820px){.pantallas{grid-template-columns:minmax(0,1fr);max-width:440px}.pantallas>:last-child{margin-top:0}}
-.app{border-radius:44px;overflow:hidden}
-
-/* Pantalla estudio */
-.estudio .foto{position:relative;aspect-ratio:1/1;background:url(img/trabajos/trabajo-6.jpg) center/cover}
-.estudio .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(240,120,170,.55),rgba(240,140,185,.35) 50%,rgba(240,150,190,.6))}
-.estudio .foto .circ{position:absolute;top:22px;left:22px;z-index:2;color:#fff}
-.estudio .nombre{position:absolute;inset:auto 0 32%;text-align:center;z-index:2;color:#fff}
-.estudio .nombre b{display:block;font-family:Italiana,serif;font-weight:400;font-size:clamp(44px,6vw,60px);letter-spacing:.16em;text-shadow:0 0 18px rgba(255,255,255,.75),0 0 40px rgba(255,120,180,.8)}
-.estudio .nombre span{font-family:Italiana,serif;font-size:22px;text-shadow:0 2px 14px rgba(150,40,90,.4)}
-.estudio .tk-wrap{margin-top:-90px;position:relative;z-index:3}
-
-/* Ticket (resumen de reserva) */
-.tk{background:var(--vidrio-f);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:40px;padding:10px 10px 18px;border:1px solid var(--borde)}
-.tk-top{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;background:var(--rosa-s);border-radius:32px;padding:10px}
-.tk-top .ft{aspect-ratio:1;border-radius:24px;background:#eee center/cover}
-.tk-top b{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:8px}
+/* ===== Tarjeta de reserva ===== */
+.reserva{position:relative;z-index:3;margin-top:-210px}
+.tk{background:var(--hoja);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);border:1px solid var(--borde);border-radius:44px;padding:12px 12px 20px;box-shadow:var(--sombra)}
+.tk-top{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;background:var(--rosa-s);border-radius:34px;padding:10px;border:0;width:100%;text-align:left;cursor:pointer}
+.tk-top .ft{aspect-ratio:1;border-radius:26px;background:#eee center/cover}
+.tk-top b{display:block;font-weight:600;font-size:16px;line-height:1.25;margin-top:8px}
 .tk-top .sub{font-size:12px;color:rgba(43,34,48,.6)}
+.tk-top .cambiar{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:500;color:var(--rosa-o);margin-top:2px}
 .est{display:flex;align-items:center;gap:8px;margin-top:10px}
-.est .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
-.est .av img{height:26px}
+.est .av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.est .av img{height:27px}
 .est b{margin:0;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(150,40,90,.35)}
 .est small{display:block;font-size:11px;color:rgba(43,34,48,.55)}
-.tk-mid{display:grid;grid-template-columns:1fr 1fr;padding:16px 12px 12px}
-.tk-mid>div+div{border-left:1px solid rgba(43,34,48,.15);padding-left:16px}
+.tk-mid{display:grid;grid-template-columns:1fr 1fr;margin:16px 6px 12px}
+.tk-mid>*{border:0;background:transparent;text-align:left;cursor:pointer;padding:4px 10px;border-radius:16px}
+.tk-mid>*:hover{background:rgba(255,255,255,.45)}
+.tk-mid>*+*{border-left:1px solid rgba(43,34,48,.14);border-radius:0 16px 16px 0}
 .tk-mid small{display:block;font-size:12px;color:var(--gris)}
-.tk-mid .fecha{font-weight:600;font-size:17px;white-space:nowrap;margin-top:4px}
+.tk-mid .fecha{font-weight:600;font-size:18px;white-space:nowrap;margin-top:4px}
 .tk-mid .hora{font-size:13px;white-space:nowrap}
-.avs{display:flex;align-items:center;margin-top:8px}
-.avs i{width:30px;height:30px;border-radius:50%;background:#ddd center/cover;border:2px solid #fff;margin-right:-9px}
-.avs em{font-style:normal;font-size:12px;margin-left:16px;color:var(--gris);white-space:nowrap}
-.tk .btn{width:calc(100% - 24px);margin:6px 12px 0}
-.tk .nota{font-size:12px;color:var(--gris);text-align:center;margin:10px 16px 0}
+.avs{display:flex;align-items:center;margin-top:8px;min-height:32px}
+.avs i{width:32px;height:32px;border-radius:50%;background:#ddd center/cover;border:2px solid #fff;margin-right:-10px}
+.avs em{font-style:normal;font-size:12px;margin-left:16px;color:var(--ink);white-space:nowrap}
+.avs em.solo{margin:0;color:var(--gris)}
+.tk .btn{width:calc(100% - 24px);margin:4px 12px 0}
+.tk .nota{font-size:12px;color:var(--gris);text-align:center;margin:12px 18px 0}
+.listo-tk{text-align:center;padding:14px 10px 4px}
+.listo-tk img{height:70px}
+.listo-tk h3{font-size:32px;margin:6px 0}
+.listo-tk p{color:var(--gris);font-size:14px;margin-bottom:14px}
 
-/* Pantalla inspo */
-.inspo{padding:22px 16px 16px}
+/* ===== Pantalla 2: Inspo ===== */
+.inspo{margin-top:56px;position:relative;border-radius:44px;overflow:hidden;padding:24px 16px 16px;isolation:isolate;box-shadow:var(--sombra);border:1px solid var(--borde)}
+.inspo::before{content:"";position:absolute;inset:-40px;z-index:-2;background:url(img/trabajos/trabajo-3.jpg) center 30%/cover;filter:blur(24px) saturate(1.2)}
+.inspo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(246,200,220,.55),rgba(255,255,255,.42) 40%,rgba(255,255,255,.5))}
+@media(min-width:760px){.inspo{padding:30px 26px 26px}}
 .inspo .cab{display:flex;align-items:center;gap:10px}
-.inspo .cab .tt{flex:1;margin-left:4px}
-.inspo h2{font-size:34px;color:#fff;text-shadow:0 1px 12px rgba(150,60,110,.25)}
-.inspo .cab p{font-size:12px;color:rgba(43,34,48,.55)}
-.inspo .cab .circ{color:#fff}
-.inspo .cab .circ.on{background:var(--rosa);border-color:var(--rosa)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px;scrollbar-width:none}
+.inspo .cab .tt{flex:1}
+.inspo h2{font-size:44px;color:#fff;text-shadow:0 2px 16px rgba(150,60,110,.35)}
+.inspo .cab p{font-size:13px;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(150,60,110,.4)}
+.inspo .circ{background:rgba(255,255,255,.35);color:#fff}
+.inspo .circ.on{background:var(--rosa);color:#fff;border-color:var(--rosa)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--borde);background:rgba(255,255,255,.4);font-size:13px;cursor:pointer}
-.chips button.on{background:#fff}
-.chips button .x{font-size:15px;line-height:1;opacity:.6}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:560px;overflow-y:auto;scrollbar-width:none;border-radius:28px}
-.grid::-webkit-scrollbar{display:none}
-.tile{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#eee center/cover}
-.tile .cor,.tile .mas{position:absolute;width:38px;height:38px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
-.tile .cor{top:6px;right:6px}
-.tile .mas{bottom:6px;right:6px}
-.tile svg{width:22px;height:22px}
+.chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.3);font-size:13px;cursor:pointer}
+.chips button.on{background:#fff;border-color:#fff;box-shadow:0 4px 12px rgba(130,60,95,.1)}
+.chips .x{font-size:16px;line-height:1;opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;aspect-ratio:1;border-radius:30px;overflow:hidden;background:#eee center/cover}
+.tile .cor,.tile .mas{position:absolute;width:40px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))}
+.tile .cor{top:8px;right:8px}
+.tile .mas{bottom:8px;right:8px}
+.tile svg{width:24px;height:24px}
 .tile .cor[aria-pressed=true] path{fill:#fff}
-.tile .mas[aria-pressed=true] circle{fill:var(--rosa);stroke:var(--rosa)}
-.tile .et{position:absolute;left:10px;bottom:10px;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.tile .mas[aria-pressed=true] circle{fill:var(--rosa);stroke:#fff}
 .perfil{background:var(--rosa);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center}
-.perfil .av{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
-.perfil .av img{height:50px}
-.perfil b{font-weight:600;font-size:14px}
-.perfil a{background:#1f1a22;color:#fff;text-decoration:none;font-size:12px;padding:5px 18px;border-radius:999px}
-.vacio{grid-column:1/-1;text-align:center;color:var(--gris);font-size:13px;padding:30px 10px}
+.perfil .av{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.perfil .av img{height:54px}
+.perfil b{font-weight:600;font-size:15px}
+.perfil a{background:#1f1a22;color:#fff;text-decoration:none;font-size:12px;padding:6px 20px;border-radius:999px}
+.vacio{grid-column:1/-1;text-align:center;color:var(--gris);font-size:13px;padding:24px}
 
-section{padding:clamp(48px,7vw,90px) 0}
-.tit{margin-bottom:26px}
-.tit h2{font-size:clamp(38px,5vw,56px)}
-.tit p{color:var(--gris);margin-top:6px;font-size:16px}
-
-/* Servicios */
-.servs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.serv{border-radius:36px;padding:10px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}
-.serv .ft{aspect-ratio:1;border-radius:28px;background:#eee center/cover}
-.serv h3{font-family:Poppins,sans-serif;font-weight:600;font-size:16px;line-height:1.3}
-.serv p{font-size:13px;color:var(--gris);margin:3px 0 8px}
-.serv .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-right:8px}
-.serv .pr{font-weight:600;font-size:18px;white-space:nowrap}
-.serv .pr small{font-weight:400;font-size:12px;color:var(--gris);margin-left:6px}
-.serv .btn{min-height:40px;padding:0 18px;font-size:13px}
-.aclara{color:var(--gris);font-size:13px;margin-top:16px}
-
-/* Agenda */
-.ag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px;align-items:start}
-@media(max-width:940px){.ag{grid-template-columns:minmax(0,1fr)}}
-.flujo{border-radius:44px;padding:clamp(18px,3vw,32px)}
-.bloque+.bloque{margin-top:28px;padding-top:24px;border-top:1px solid rgba(43,34,48,.1)}
-.bloque[hidden]{display:none}
-.bt{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.bt .n{width:30px;height:30px;border-radius:50%;background:var(--rosa);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
-.bt h3{font-family:Poppins,sans-serif;font-weight:600;font-size:17px}
-.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.op{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:24px;border:1.5px solid transparent;background:rgba(255,255,255,.55);cursor:pointer;text-align:left}
-.op:hover{background:rgba(255,255,255,.8)}
-.op[aria-pressed=true]{border-color:var(--rosa);background:#fff}
-.op .ft{width:52px;height:52px;border-radius:18px;background:#eee center/cover;flex:none}
-.op b{display:block;font-weight:500;font-size:14px;line-height:1.3}
-.op small{color:var(--gris);font-size:12px}
-.cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.cal-c b{font-weight:500;text-transform:capitalize}
-.cal-c button{width:42px;height:42px;border-radius:50%;border:1px solid var(--borde);background:rgba(255,255,255,.6);font-size:18px;cursor:pointer}
-.cal-c button:disabled{opacity:.3;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
-.cal .dn{font-size:12px;color:var(--gris);padding:2px 0}
-.cal button{height:46px;border:0;border-radius:16px;background:rgba(255,255,255,.6);font-weight:500;cursor:pointer}
-.cal button:hover:not(:disabled){background:#fff}
-.cal button:disabled{background:transparent;color:#c9b9c4;cursor:default}
-.cal button.sel{background:var(--rosa);color:#fff}
-.cal button.hoy:not(.sel){box-shadow:inset 0 0 0 1.5px var(--rosa-s)}
-.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.horas button{height:44px;border-radius:999px;border:1px solid var(--borde);background:rgba(255,255,255,.6);font-weight:500;cursor:pointer}
-.horas button.sel{background:var(--rosa);border-color:var(--rosa);color:#fff}
-.sinhora{color:var(--gris);font-size:14px}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.campos label{display:grid;gap:5px;font-size:13px;color:var(--gris)}
-.campos .full{grid-column:1/-1}
-.campos input,.campos textarea{min-height:50px;padding:12px 18px;border-radius:20px;border:1px solid var(--borde);background:rgba(255,255,255,.75);font:16px Poppins,sans-serif;color:var(--ink)}
-.campos textarea{min-height:80px;resize:vertical}
-@media(max-width:520px){.campos{grid-template-columns:1fr}}
-.lado{position:sticky;top:96px;display:grid;gap:12px}
-.listo{display:none;text-align:center;padding:20px 0}
-.listo img{height:90px}
-.listo h3{font-size:34px;margin-top:8px}
-.listo p{color:var(--gris);margin:8px auto 18px;max-width:24em}
-@media(max-width:940px){.lado{position:static}}
-
-/* Info */
-.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
-.info>div{border-radius:36px;padding:24px;display:flex;flex-direction:column;gap:10px}
+/* ===== Servicios e info ===== */
+.bloque{margin-top:64px}
+.bloque h2{font-size:44px;margin-bottom:6px}
+.bloque>p{color:var(--gris);margin-bottom:18px}
+.servs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.serv{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 18px 9px 9px;border-radius:32px;background:var(--hoja);border:1px solid var(--borde);box-shadow:0 10px 30px rgba(130,60,95,.08);cursor:pointer;text-align:left;width:100%}
+.serv:hover{background:#fff}
+.serv .ft{aspect-ratio:1;border-radius:24px;background:#eee center/cover}
+.serv b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.serv small{color:var(--gris);font-size:12px}
+.serv .pr{font-weight:600;font-size:17px;white-space:nowrap;text-align:right}
+.serv .pr span{display:block;font-weight:400;font-size:12px;color:var(--rosa-o)}
+.aclara{color:var(--gris);font-size:13px;margin-top:14px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.info>div{border-radius:34px;padding:24px;background:var(--hoja);border:1px solid var(--borde);display:flex;flex-direction:column;gap:10px}
 .info h3{font-size:30px}
 .info p{color:var(--gris)}
-.info .btn{margin-top:auto;align-self:flex-start}
+.info .btn{margin-top:auto;align-self:flex-start;min-height:46px;font-size:14px}
 .hor div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(43,34,48,.08);font-size:14px}
 .hor div:last-child{border:0}
 .hor .c{color:var(--gris)}
 .hor span:last-child{text-align:right}
+footer{text-align:center;padding:56px 0 120px;color:var(--gris);font-size:13px}
+footer img{height:60px;margin-bottom:8px}
 
-footer{text-align:center;padding:30px 0 50px;color:var(--gris);font-size:13px}
-footer img{height:64px;margin-bottom:8px}
-.wa-f{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.2);z-index:30}
-.wa-f svg{width:28px;height:28px}
-@media(prefers-reduced-motion:no-preference){.pantallas>*{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}.pantallas>:last-child{animation-delay:.15s}@keyframes sube{from{opacity:0;transform:translateY(30px)}}}
+/* barra flotante */
+.flota{position:fixed;left:50%;bottom:14px;transform:translate(-50%,150%);z-index:40;width:min(560px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(130,60,95,.25);transition:transform .3s}
+.flota.on{transform:translate(-50%,0)}
+.flota small{display:block;font-size:11px;color:var(--gris)}
+.flota b{font-weight:600;font-size:14px;white-space:nowrap}
+.flota .btn{min-height:46px;padding:0 22px;font-size:15px}
+
+/* ===== Paneles (suben desde abajo) ===== */
+.velo{position:fixed;inset:0;z-index:50;background:rgba(60,25,45,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.velo.on{opacity:1;pointer-events:auto}
+.panel{width:min(560px,100%);max-height:88svh;overflow-y:auto;background:#fbf6f8;border-radius:36px 36px 0 0;padding:10px 20px 24px;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.velo.on .panel{transform:none}
+@media(min-width:700px){.velo{align-items:center}.panel{border-radius:36px;max-height:86vh}}
+.asa{width:44px;height:5px;border-radius:9px;background:rgba(43,34,48,.18);margin:4px auto 12px}
+.panel .pc{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel h3{font-size:32px}
+.cerrar{width:42px;height:42px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:20px;box-shadow:0 4px 12px rgba(130,60,95,.1)}
+.ops{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:26px;border:1.5px solid transparent;background:#fff;cursor:pointer;text-align:left;width:100%}
+.op[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa-xs)}
+.op .ft{width:60px;height:60px;border-radius:20px;background:#eee center/cover;flex:none}
+.op .t{flex:1}
+.op b{display:block;font-weight:500;line-height:1.3}
+.op small{color:var(--gris);font-size:12px}
+.op .ck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(43,34,48,.2);flex:none;display:grid;place-items:center}
+.op[aria-pressed=true] .ck{background:var(--rosa);border-color:var(--rosa)}
+.op[aria-pressed=true] .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.panel .pie{position:sticky;bottom:-24px;background:linear-gradient(transparent,#fbf6f8 30%);padding:18px 0 4px;margin-top:6px}
+.panel .pie .btn{width:100%}
+.cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-c b{font-weight:500;text-transform:capitalize}
+.cal-c button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer}
+.cal-c button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal .dn{font-size:12px;color:var(--gris)}
+.cal button{height:46px;border:0;border-radius:16px;background:#fff;font-weight:500;cursor:pointer}
+.cal button:disabled{background:transparent;color:#cdbfc8;cursor:default}
+.cal button.sel{background:var(--rosa);color:#fff}
+.cal button.hoy:not(.sel){box-shadow:inset 0 0 0 1.5px var(--rosa-s)}
+.horas-t{font-weight:500;margin:20px 0 10px}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.horas button{height:46px;border-radius:999px;border:0;background:#fff;font-weight:500;cursor:pointer}
+.horas button.sel{background:var(--rosa);color:#fff}
+.sinhora{color:var(--gris);font-size:14px}
+.campos{display:grid;gap:10px}
+.campos label{display:grid;gap:5px;font-size:13px;color:var(--gris)}
+.campos input,.campos textarea{min-height:52px;padding:12px 18px;border-radius:20px;border:1px solid rgba(43,34,48,.1);background:#fff;font:16px Poppins,sans-serif;color:var(--ink)}
+.campos textarea{min-height:84px;resize:vertical}
+.err{font-size:13px;color:var(--rosa-o);text-align:center;margin-top:8px;min-height:1em}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header>
-    <div class="barra vidrio">
-      <a href="#" class="marca"><img src="img/isotipo-a.png" alt=""><span>ABARU</span></a>
-      <nav>
-        <a class="l" href="#servicios">Servicios</a>
-        <a class="l" href="#agenda">Agenda</a>
-        <a class="l" href="#info">Ubicación</a>
-        <a class="btn btn-r" href="#agenda">Reservar</a>
-      </nav>
-    </div>
-  </header>
-</div>
-
-<div class="escena">
-  <div class="wrap">
-    <div class="intro">
-      <div><h1>Tu turno de uñas, en un minuto</h1><p>Acrílicas, soft gel, kapping y más · Lomas de Solymar</p></div>
-    </div>
-    <div class="pantallas">
-      <div class="app vidrio estudio">
-        <div class="foto">
-          <a class="circ" href="#servicios" aria-label="Ver servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
-          <div class="nombre"><b>ABARU</b><span>soft beauty care &amp; design</span></div>
-        </div>
-        <div class="tk-wrap" data-ticket></div>
-      </div>
-
-      <div class="app vidrio inspo" id="inspo">
-        <div class="cab">
-          <a class="circ" href="#agenda" aria-label="Ir a la agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
-          <div class="tt"><h2>Inspo</h2><p>Tocá ⊕ para sumarla a tu turno</p></div>
-          <button class="circ" id="solo-favs" aria-label="Ver favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 2.9C13.6 6.1 15 5 17 5c3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z"/></svg></button>
-          <a class="circ" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-        </div>
-        <div class="chips" id="chips"></div>
-        <div class="grid" id="grid"></div>
-      </div>
+<!-- Pantalla 1: estudio + reserva -->
+<header class="portada">
+  <div class="top col">
+    <a class="circ" href="#" aria-label="ABARU"><img src="img/isotipo-a.png" alt=""></a>
+    <div class="der">
+      <a class="circ" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a class="circ" href="#" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
     </div>
   </div>
-</div>
+  <div class="nombre">
+    <h1>ABARU</h1>
+    <p>soft beauty care &amp; design</p>
+    <div class="zona">Uñas · Lomas de Solymar</div>
+  </div>
+</header>
 
-<section id="servicios" style="padding-top:20px">
-  <div class="wrap">
-    <div class="tit"><h2>Servicios</h2><p>Elegí el tuyo y reservá en un minuto.</p></div>
+<main>
+  <div class="reserva col" id="reserva"></div>
+
+  <!-- Pantalla 2: Inspo -->
+  <section class="inspo ancho" id="inspo">
+    <div class="cab">
+      <div class="tt"><h2>Inspo</h2><p>Tocá ⊕ para sumar el diseño a tu turno</p></div>
+      <button class="circ" id="solo-favs" aria-label="Ver favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 2.9C13.6 6.1 15 5 17 5c3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z"/></svg></button>
+      <a class="circ" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="bloque ancho" id="servicios">
+    <h2>Servicios</h2>
+    <p>Tocá uno para elegirlo en tu reserva.</p>
     <div class="servs" id="servs"></div>
     <p class="aclara" data-nota></p>
-  </div>
-</section>
+  </section>
 
-<section id="agenda" style="padding-top:0">
-  <div class="wrap">
-    <div class="tit"><h2>Reservá tu turno</h2><p>Elegí servicio, día y hora. Te confirmamos por WhatsApp.</p></div>
-    <div class="ag">
-      <div class="flujo vidrio">
-        <div id="pasos">
-          <div class="bloque"><div class="bt"><span class="n">1</span><h3>Servicio</h3></div><div class="ops" id="ops"></div></div>
-          <div class="bloque" id="b-dia" hidden><div class="bt"><span class="n">2</span><h3>Día</h3></div>
-            <div class="cal-c"><button id="ant" aria-label="Mes anterior">‹</button><b id="mes"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
-            <div class="cal" id="cal"></div></div>
-          <div class="bloque" id="b-hora" hidden><div class="bt"><span class="n">3</span><h3 id="t-hora">Hora</h3></div><div class="horas" id="horas"></div></div>
-          <div class="bloque" id="b-datos" hidden><div class="bt"><span class="n">4</span><h3>Tus datos</h3></div>
-            <form class="campos" id="form" novalidate>
-              <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez"></label>
-              <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX"></label>
-              <label class="full">Comentario (opcional)<textarea id="f-nota" placeholder="Largo, forma, si venís con trabajo de otro lugar…"></textarea></label>
-            </form></div>
-        </div>
-        <div class="listo" id="listo">
-          <img src="img/destello.png" alt="">
-          <h3>¡Ya casi!</h3>
-          <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno.</p>
-          <button class="btn btn-v" id="otra">Hacer otra reserva</button>
-        </div>
-      </div>
-      <div class="lado" data-ticket id="ticket-ag"></div>
+  <section class="bloque ancho" id="info">
+    <div class="info">
+      <div><h3>Horarios</h3><div class="hor" id="hor"></div></div>
+      <div><h3>Ubicación</h3><p data-dir></p><a href="#" class="btn btn-n" data-maps target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+      <div><h3>Contacto</h3><p>¿Dudas con un diseño o no encontrás horario? Escribinos y lo coordinamos.</p><a href="#" class="btn btn-r" data-wa>Escribir por WhatsApp</a></div>
     </div>
+  </section>
+</main>
+
+<footer><img src="img/isotipo-a.png" alt="ABARU"><p>© <span id="anio"></span> ABARU · soft beauty care &amp; design</p></footer>
+
+<div class="flota" id="flota"><div><small id="fl-s">Tu turno</small><b id="fl-t">Reservá en un minuto</b></div><button class="btn btn-r" id="fl-btn">Reservar</button></div>
+
+<!-- Paneles -->
+<div class="velo" id="velo" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="p-tit">
+    <div class="asa"></div>
+    <div class="pc"><h3 id="p-tit"></h3><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div>
+    <div id="p-cuerpo"></div>
   </div>
-</section>
-
-<section id="info" style="padding-top:0">
-  <div class="wrap info">
-    <div class="vidrio"><h3>Horarios</h3><div class="hor" id="hor"></div></div>
-    <div class="vidrio"><h3>Ubicación</h3><p data-dir></p><a href="#" class="btn btn-n" data-maps target="_blank" rel="noopener">Abrir en Google Maps</a></div>
-    <div class="vidrio"><h3>Contacto</h3><p>¿Dudas con un diseño o no encontrás horario? Escribinos y lo coordinamos.</p><a href="#" class="btn btn-r" data-wa>Escribir por WhatsApp</a></div>
-  </div>
-</section>
-
-<footer>
-  <img src="img/isotipo-a.png" alt="ABARU">
-  <p>© <span id="anio"></span> ABARU · soft beauty care &amp; design</p>
-</footer>
-
-<a href="#" class="wa-f" data-wa aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+</div>
 
 <script>
 {
@@ -332,14 +280,13 @@ const CONFIG = {
   ocupados: {},                                 // { "AAAA-MM-DD": ["10:00","15:30"] }
   // ⚠️ Duraciones estimadas: confirmarlas con ella. foto = imagen que acompaña al servicio
   servicios: [
-    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico con el largo y la forma que quieras.", min:120, precio:1350, sena:0, foto:"img/trabajos/trabajo-4.jpg" },
+    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico, el largo y la forma que quieras.", min:120, precio:1350, sena:0, foto:"img/trabajos/trabajo-4.jpg" },
     { nombre:"Soft gel", desc:"Extensión con tips de soft gel, liviana y natural.", min:90, precio:1100, sena:0, foto:"img/trabajos/trabajo-6.jpg" },
-    { nombre:"Kapping", desc:"Refuerzo sobre tu uña natural para que crezca fuerte.", min:90, precio:950, sena:0, foto:"img/trabajos/trabajo-1.jpg" },
-    { nombre:"Esmaltado semipermanente", desc:"Color de larga duración con brillo intenso.", min:60, precio:800, sena:0, foto:"img/trabajos/trabajo-3.jpg" },
-    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas y esmaltado tradicional.", min:60, precio:550, sena:0, foto:"img/trabajos/trabajo-5.jpg" },
+    { nombre:"Kapping", desc:"Refuerzo sobre tu uña natural.", min:90, precio:950, sena:0, foto:"img/trabajos/trabajo-1.jpg" },
+    { nombre:"Esmaltado semipermanente", desc:"Color de larga duración con brillo.", min:60, precio:800, sena:0, foto:"img/trabajos/trabajo-3.jpg" },
+    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas.", min:60, precio:550, sena:0, foto:"img/trabajos/trabajo-5.jpg" },
   ],
-  // Fotos de trabajos para "Inspo"
-  galeria: [
+  galeria: [   // fotos de trabajos para "Inspo"
     { src:"img/trabajos/trabajo-6.jpg", tag:"Nude" },
     { src:"img/trabajos/trabajo-4.jpg", tag:"Cat eye" },
     { src:"img/trabajos/trabajo-1.jpg", tag:"French" },
@@ -377,7 +324,7 @@ $("#hor").innerHTML = [1,2,3,4,5,6,0].map(d => { const f = franjas(d);
   return `<div class="${f.length ? "" : "c"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r.join("–")).join(" y ") : "Cerrado"}</span></div>`; }).join("");
 
 /* ---------- estado ---------- */
-const est = { serv:new Set(), fecha:null, hora:null, inspo:new Set(), favs:new Set(), filtro:null, soloFavs:false, enviado:false };
+const est = { serv:new Set(), fecha:null, hora:null, inspo:new Set(), favs:new Set(), filtro:null, soloFavs:false, nombre:"", tel:"", nota:"", listo:false };
 try { JSON.parse(localStorage.getItem("abaru-favs") || "[]").forEach(i => est.favs.add(i)); } catch {}
 const hoy = new Date(); hoy.setHours(0,0,0,0);
 const limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
@@ -386,6 +333,8 @@ const elegidos = () => [...est.serv].sort((a,b) => a-b).map(i => CONFIG.servicio
 const totMin = () => elegidos().reduce((a,s) => a + s.min, 0);
 const totPr = () => elegidos().reduce((a,s) => a + s.precio, 0);
 const totSena = () => elegidos().reduce((a,s) => a + (s.sena || 0), 0);
+const datosOk = () => est.nombre.trim().length > 1 && est.tel.replace(/\D/g,"").length >= 8;
+const falta = () => !est.serv.size ? "servicio" : !(est.fecha && est.hora) ? "fecha" : !datosOk() ? "datos" : null;
 
 function horarios(d, minutos = totMin()) {
   if (CONFIG.diasCerrados.includes(iso(d))) return [];
@@ -406,21 +355,163 @@ function proximoLibre(minutos) {
   }
   return null;
 }
+function mensaje() {
+  const s = elegidos(), f = est.fecha, ins = [...est.inspo].map(i => CONFIG.galeria[i].tag);
+  return [
+    "¡Hola! Quiero reservar un turno 💅", "",
+    `*Servicio:* ${s.map(x => x.nombre).join(" + ")}`,
+    `*Día:* ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`,
+    `*Hora:* ${est.hora} hs`,
+    `*Total:* ${plata(totPr())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`,
+    ...(ins.length ? [`*Inspo:* ${ins.join(", ")} (de la web)`] : []), "",
+    `*Nombre:* ${est.nombre.trim()}`, `*Celular:* ${est.tel.trim()}`, ...(est.nota.trim() ? [`*Comentario:* ${est.nota.trim()}`] : []),
+  ].join("\n");
+}
+
+/* ---------- tarjeta de reserva ---------- */
+function renderTicket() {
+  const s = elegidos(), f = est.fecha, ins = [...est.inspo].map(i => CONFIG.galeria[i]);
+  if (est.listo) {
+    $("#reserva").innerHTML = `<div class="tk"><div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Ya casi!</h3>
+      <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno.</p>
+      <a class="btn btn-r" href="${esc(waLink(mensaje()))}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>
+      <button class="btn btn-v" data-accion="otra" style="margin-top:8px">Hacer otra reserva</button></div></div>`;
+    renderFlota(); return;
+  }
+  const prox = !f ? proximoLibre(s.length ? totMin() : Math.min(...CONFIG.servicios.map(x => x.min))) : null;
+  const paso = falta();
+  const txtBtn = paso === "servicio" ? "Elegí tu servicio" : paso === "fecha" ? (s.length ? `Elegí día y hora · ${plata(totPr())}` : "") : paso === "datos" ? `Reservar · ${plata(totPr())}` : `Confirmar por WhatsApp · ${plata(totPr())}`;
+  $("#reserva").innerHTML = `
+    <div class="tk">
+      <button class="tk-top" data-abrir="servicio" aria-label="Elegir servicio">
+        <span class="ft" style="${bg(s[0]?.foto || CONFIG.galeria[2].src)}"></span>
+        <span>
+          <span class="pill">${paso ? "Sin confirmar" : "Listo para enviar"}</span>
+          <b>${s.length ? esc(s.map(x => x.nombre).join(" + ")) : "Elegí tu servicio"}</b>
+          <span class="sub">${s.length ? dur(totMin()) + (ins.length ? ` · +${ins.length} inspo` : "") : "Acrílicas, soft gel, kapping y más"}</span>
+          <span class="cambiar">${s.length ? "Cambiar" : "Ver servicios"} ›</span>
+          <span class="est"><span class="av"><img src="img/isotipo-a.png" alt=""></span><span><b>Estilista: ABARU</b><small>Lomas de Solymar</small></span></span>
+        </span>
+      </button>
+      <div class="tk-mid">
+        <button data-ir="inspo"><small>Inspo elegida</small>
+          <span class="avs">${ins.length ? ins.slice(0,4).map(x => `<i style="${bg(x.src)}"></i>`).join("") + `<em>${ins.length > 4 ? "+" + (ins.length - 4) + " más" : ins.length + " foto" + (ins.length > 1 ? "s" : "")}</em>` : `<em class="solo">Tocá ⊕ en Inspo</em>`}</span>
+        </button>
+        <button data-abrir="fecha"><small>${f ? "Fecha elegida" : "Próximo libre"}</small>
+          <span class="fecha" style="display:block">${f ? corta(f) : prox ? corta(prox.d) : "—"}</span>
+          <span class="hora" style="display:block">${est.hora ? `${est.hora}–${aHora(aMin(est.hora) + totMin())}` : prox ? `${prox.h} hs · elegir ›` : "Elegir ›"}</span>
+        </button>
+      </div>
+      ${paso ? `<button class="btn btn-r" data-abrir="${paso}">${txtBtn || "Elegí día y hora"}</button>`
+             : `<a class="btn btn-r" href="${esc(waLink(mensaje()))}" target="_blank" rel="noopener" data-enviar>${txtBtn}</a>`}
+      <p class="nota">${totSena() ? `Para confirmar se pide una seña de ${plata(totSena())}.` : "El turno queda confirmado cuando te respondemos por WhatsApp."}</p>
+    </div>`;
+  renderFlota();
+}
+function renderFlota() {
+  const s = elegidos(), paso = falta();
+  $("#fl-s").textContent = s.length ? s.map(x => x.nombre).join(" + ") : "Tu turno";
+  $("#fl-t").textContent = s.length ? (est.fecha && est.hora ? `${corta(est.fecha)} · ${est.hora} · ${plata(totPr())}` : plata(totPr())) : "Reservá en un minuto";
+  $("#fl-btn").textContent = est.listo ? "Ver" : paso ? "Reservar" : "Confirmar";
+}
 
 /* ---------- Inspo ---------- */
 const tags = [...new Set(CONFIG.galeria.map(g => g.tag))];
 function renderInspo() {
   $("#chips").innerHTML = tags.map(t => `<button class="${est.filtro === t ? "on" : ""}" data-t="${esc(t)}" aria-pressed="${est.filtro === t}">${esc(t)}${est.filtro === t ? '<span class="x" aria-hidden="true">×</span>' : ""}</button>`).join("");
-  const lista = CONFIG.galeria.map((g,i) => ({ g, i })).filter(({g,i}) => (!est.filtro || g.tag === est.filtro) && (!est.soloFavs || est.favs.has(i)));
   $("#solo-favs").classList.toggle("on", est.soloFavs);
   $("#solo-favs").setAttribute("aria-pressed", est.soloFavs);
+  const lista = CONFIG.galeria.map((g,i) => ({ g, i })).filter(({g,i}) => (!est.filtro || g.tag === est.filtro) && (!est.soloFavs || est.favs.has(i)));
   $("#grid").innerHTML = `<div class="tile perfil"><div class="av"><img src="img/isotipo-a.png" alt=""></div><b>ABARU</b><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Seguir</a></div>` +
     (lista.length ? lista.map(({g,i}) => `
-    <div class="tile" style="${bg(g.src)}" role="img" aria-label="${esc(g.tag)}">
-      <button class="cor" data-fav="${i}" aria-pressed="${est.favs.has(i)}" aria-label="Me gusta">${ICO_COR}</button>
-      <button class="mas" data-add="${i}" aria-pressed="${est.inspo.has(i)}" aria-label="${est.inspo.has(i) ? "Quitar de mi turno" : "Sumar a mi turno"}">${ICO_MAS}</button>
-    </div>`).join("") : `<p class="vacio">Todavía no marcaste favoritos. Tocá ♥ en las fotos.</p>`);
+      <div class="tile" style="${bg(g.src)}" role="img" aria-label="${esc(g.tag)}">
+        <button class="cor" data-fav="${i}" aria-pressed="${est.favs.has(i)}" aria-label="Me gusta">${ICO_COR}</button>
+        <button class="mas" data-add="${i}" aria-pressed="${est.inspo.has(i)}" aria-label="${est.inspo.has(i) ? "Quitar de mi turno" : "Sumar a mi turno"}">${ICO_MAS}</button>
+      </div>`).join("") : `<p class="vacio">Todavía no marcaste favoritos. Tocá ♥ en las fotos.</p>`);
 }
+
+/* ---------- servicios ---------- */
+$("#servs").innerHTML = CONFIG.servicios.map((s,i) => `
+  <button class="serv" data-elegir="${i}"><span class="ft" style="${bg(s.foto)}"></span>
+    <span><b>${esc(s.nombre)}</b><small>${esc(s.desc)} · ${dur(s.min)}</small></span>
+    <span class="pr">${plata(s.precio)}<span>Reservar</span></span></button>`).join("");
+
+/* ---------- paneles ---------- */
+let panelActual = null;
+function abrir(cual) {
+  panelActual = cual;
+  $("#p-tit").textContent = cual === "servicio" ? "Servicio" : cual === "fecha" ? "Día y hora" : "Tus datos";
+  renderPanel();
+  $("#velo").classList.add("on"); $("#velo").setAttribute("aria-hidden","false"); document.body.classList.add("bloq");
+  setTimeout(() => $("#cerrar").focus(), 50);
+}
+function cerrar() { $("#velo").classList.remove("on"); $("#velo").setAttribute("aria-hidden","true"); document.body.classList.remove("bloq"); panelActual = null; renderTicket(); }
+function siguiente() { const p = falta(); p ? abrir(p) : cerrar(); }
+
+function renderPanel() {
+  const c = $("#p-cuerpo");
+  if (panelActual === "servicio") {
+    c.innerHTML = `<div class="ops">${CONFIG.servicios.map((s,i) => `
+      <button class="op" data-i="${i}" aria-pressed="${est.serv.has(i)}"><span class="ft" style="${bg(s.foto)}"></span>
+      <span class="t"><b>${esc(s.nombre)}</b><small>${plata(s.precio)} · ${dur(s.min)}</small></span><span class="ck"></span></button>`).join("")}</div>
+      <div class="pie"><button class="btn btn-r" data-sig ${est.serv.size ? "" : 'aria-disabled="true"'}>${est.serv.size ? `Continuar · ${plata(totPr())}` : "Elegí al menos uno"}</button></div>`;
+  }
+  if (panelActual === "fecha") {
+    const y = est.mes.getFullYear(), mo = est.mes.getMonth();
+    let cal = ["L","M","M","J","V","S","D"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat((new Date(y,mo,1).getDay()+6)%7);
+    for (let d = 1, t = new Date(y,mo+1,0).getDate(); d <= t; d++) {
+      const f = new Date(y,mo,d), ok = f >= hoy && f <= limite && horarios(f).length > 0;
+      cal += `<button class="${est.fecha && iso(f) === iso(est.fecha) ? "sel " : ""}${iso(f) === iso(hoy) ? "hoy" : ""}" data-d="${d}" ${ok ? "" : "disabled"} aria-label="${d} de ${MESES[mo]}">${d}</button>`;
+    }
+    let horas = "";
+    if (est.fecha) {
+      const hs = horarios(est.fecha); if (!hs.includes(est.hora)) est.hora = null;
+      horas = `<p class="horas-t">Horarios del ${DIAS[est.fecha.getDay()].toLowerCase()} ${est.fecha.getDate()}</p><div class="horas">${hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="sinhora">No quedan horarios este día.</p>`}</div>`;
+    }
+    c.innerHTML = `<p class="sinhora" style="margin:-6px 0 12px">Tu turno dura ${dur(totMin())}. Solo ves horarios donde entra completo.</p>
+      <div class="cal-c"><button data-mes="-1" ${y === hoy.getFullYear() && mo === hoy.getMonth() ? "disabled" : ""} aria-label="Mes anterior">‹</button><b>${MESES[mo]} ${y}</b><button data-mes="1" ${new Date(y,mo+1,1) > limite ? "disabled" : ""} aria-label="Mes siguiente">›</button></div>
+      <div class="cal">${cal}</div>${horas}
+      <div class="pie"><button class="btn btn-r" data-sig ${est.fecha && est.hora ? "" : 'aria-disabled="true"'}>${est.fecha && est.hora ? `Continuar · ${corta(est.fecha)} ${est.hora}` : "Elegí día y hora"}</button></div>`;
+  }
+  if (panelActual === "datos") {
+    const ok = datosOk();
+    c.innerHTML = `<form class="campos" id="form" novalidate>
+      <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez" value="${esc(est.nombre)}"></label>
+      <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX" value="${esc(est.tel)}"></label>
+      <label>Comentario (opcional)<textarea id="f-nota" placeholder="Largo, forma, si venís con trabajo de otro lugar…">${esc(est.nota)}</textarea></label></form>
+      <div class="pie"><a class="btn btn-r" id="p-enviar" href="${ok ? esc(waLink(mensaje())) : "#"}" target="_blank" rel="noopener" data-enviar ${ok ? "" : 'aria-disabled="true"'}>Confirmar por WhatsApp · ${plata(totPr())}</a><p class="err" id="err"></p></div>`;
+    $("#form").addEventListener("input", () => {
+      est.nombre = $("#f-nombre").value; est.tel = $("#f-tel").value; est.nota = $("#f-nota").value;
+      const ok2 = datosOk(), a = $("#p-enviar");
+      a.setAttribute("aria-disabled", String(!ok2)); a.href = ok2 ? waLink(mensaje()) : "#"; $("#err").textContent = "";
+    });
+    $("#form").addEventListener("submit", e => e.preventDefault());
+  }
+}
+
+/* ---------- eventos ---------- */
+$("#cerrar").onclick = cerrar;
+$("#velo").addEventListener("click", e => { if (e.target === $("#velo")) cerrar(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && panelActual) cerrar(); });
+$("#p-cuerpo").addEventListener("click", e => {
+  const op = e.target.closest(".op"), d = e.target.closest("[data-d]"), h = e.target.closest("[data-h]"), m = e.target.closest("[data-mes]"), sig = e.target.closest("[data-sig]");
+  if (op) { const i = +op.dataset.i; est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i); if (est.fecha && !horarios(est.fecha).includes(est.hora)) est.hora = null; renderPanel(); }
+  if (d && !d.disabled) { est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +d.dataset.d); renderPanel(); $(".horas-t")?.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
+  if (h) { est.hora = h.dataset.h; renderPanel(); $(".pie .btn")?.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
+  if (m && !m.disabled) { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth() + +m.dataset.mes, 1); renderPanel(); }
+  if (sig && sig.getAttribute("aria-disabled") !== "true") siguiente();
+});
+document.addEventListener("click", e => {
+  const ab = e.target.closest("[data-abrir]"), irA = e.target.closest("[data-ir]"), el = e.target.closest("[data-elegir]"), env = e.target.closest("[data-enviar]"), acc = e.target.closest("[data-accion]");
+  if (ab) { if (ab.dataset.abrir === "fecha" && !est.serv.size) abrir("servicio"); else abrir(ab.dataset.abrir); }
+  if (irA) $("#" + irA.dataset.ir).scrollIntoView({ behavior:"smooth" });
+  if (el) { est.serv = new Set([+el.dataset.elegir]); est.hora = null; renderTicket(); $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); setTimeout(() => abrir("fecha"), 450); }
+  if (env) {
+    if (env.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#err").textContent = "Completá tu nombre y un celular válido."; ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus(); return; }
+    setTimeout(() => { if (panelActual) cerrar(); est.listo = true; renderTicket(); $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); }, 300);
+  }
+  if (acc && acc.dataset.accion === "otra") { est.serv.clear(); est.inspo.clear(); est.fecha = est.hora = null; est.listo = false; renderInspo(); renderTicket(); }
+});
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { est.filtro = est.filtro === b.dataset.t ? null : b.dataset.t; renderInspo(); } });
 $("#solo-favs").onclick = () => { est.soloFavs = !est.soloFavs; renderInspo(); };
 $("#grid").addEventListener("click", e => {
@@ -428,116 +519,12 @@ $("#grid").addEventListener("click", e => {
   if (f) { const i = +f.dataset.fav; est.favs.has(i) ? est.favs.delete(i) : est.favs.add(i); try { localStorage.setItem("abaru-favs", JSON.stringify([...est.favs])); } catch {} renderInspo(); }
   if (a) { const i = +a.dataset.add; est.inspo.has(i) ? est.inspo.delete(i) : est.inspo.add(i); renderInspo(); renderTicket(); }
 });
-
-/* ---------- servicios ---------- */
-$("#servs").innerHTML = CONFIG.servicios.map((s,i) => `
-  <article class="serv vidrio">
-    <div class="ft" style="${bg(s.foto)}"></div>
-    <div><h3>${esc(s.nombre)}</h3><p>${esc(s.desc)}</p>
-      <div class="pie"><span class="pr">${plata(s.precio)}<small>${dur(s.min)}</small></span><button class="btn btn-r" data-reservar="${i}">Reservar</button></div></div>
-  </article>`).join("");
-
-/* ---------- agenda ---------- */
-function render() {
-  const n = est.serv.size;
-  $("#ops").innerHTML = CONFIG.servicios.map((s,i) => `
-    <button class="op" data-i="${i}" aria-pressed="${est.serv.has(i)}"><span class="ft" style="${bg(s.foto)}"></span><span><b>${esc(s.nombre)}</b><small>${plata(s.precio)} · ${dur(s.min)}</small></span></button>`).join("");
-  $("#b-dia").hidden = !n; if (n) renderCal();
-  $("#b-hora").hidden = !(n && est.fecha); if (n && est.fecha) renderHoras();
-  $("#b-datos").hidden = !(n && est.fecha && est.hora);
-  renderTicket();
-}
-function renderCal() {
-  const y = est.mes.getFullYear(), mo = est.mes.getMonth();
-  $("#mes").textContent = `${MESES[mo]} ${y}`;
-  $("#ant").disabled = y === hoy.getFullYear() && mo === hoy.getMonth();
-  $("#sig").disabled = new Date(y, mo+1, 1) > limite;
-  let h = ["L","M","M","J","V","S","D"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat((new Date(y,mo,1).getDay()+6)%7);
-  for (let d = 1, t = new Date(y,mo+1,0).getDate(); d <= t; d++) {
-    const f = new Date(y,mo,d), ok = f >= hoy && f <= limite && horarios(f).length > 0;
-    h += `<button class="${est.fecha && iso(f) === iso(est.fecha) ? "sel " : ""}${iso(f) === iso(hoy) ? "hoy" : ""}" data-d="${d}" ${ok ? "" : "disabled"} aria-label="${d} de ${MESES[mo]}">${d}</button>`;
-  }
-  $("#cal").innerHTML = h;
-}
-function renderHoras() {
-  const hs = horarios(est.fecha);
-  if (!hs.includes(est.hora)) est.hora = null;
-  $("#t-hora").textContent = `Hora · ${DIAS[est.fecha.getDay()].toLowerCase()} ${est.fecha.getDate()}`;
-  $("#horas").innerHTML = hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="sinhora">No quedan horarios este día. Probá con otro.</p>`;
-}
-
-/* ---------- ticket (se muestra en el inicio y en la agenda) ---------- */
-function renderTicket() {
-  const s = elegidos(), f = est.fecha, nombre = $("#f-nombre").value.trim(), tel = $("#f-tel").value.trim(), nota = $("#f-nota").value.trim();
-  const datosOk = nombre.length > 1 && tel.replace(/\D/g,"").length >= 8;
-  const prox = !s.length ? proximoLibre(Math.min(...CONFIG.servicios.map(x => x.min))) : null;
-  const paso = !s.length ? "Elegí tu servicio" : !f ? "Elegí el día" : !est.hora ? "Elegí el horario" : !datosOk ? "Completá tus datos" : null;
-  const ins = [...est.inspo].map(i => CONFIG.galeria[i]);
-  const foto = s[0]?.foto || (CONFIG.galeria[2] || CONFIG.galeria[0]).src;
-  const link = paso ? "#agenda" : waLink([
-    "¡Hola! Quiero reservar un turno 💅", "",
-    `*Servicio:* ${s.map(x => x.nombre).join(" + ")}`,
-    `*Día:* ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`,
-    `*Hora:* ${est.hora} hs`,
-    `*Total:* ${plata(totPr())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`,
-    ...(ins.length ? [`*Inspo:* ${ins.map(x => x.tag).join(", ")} (de la web)`] : []), "",
-    `*Nombre:* ${nombre}`, `*Celular:* ${tel}`, ...(nota ? [`*Comentario:* ${nota}`] : []),
-  ].join("\n"));
-  const html = `
-    <div class="tk">
-      <div class="tk-top">
-        <div class="ft" style="${bg(foto)}"></div>
-        <div>
-          <span class="pill">${paso ? "Sin confirmar" : "Listo para enviar"}</span>
-          <b>${s.length ? esc(s.map(x => x.nombre).join(" + ")) : "Tu próximo turno"}</b>
-          <span class="sub">${s.length ? dur(totMin()) + (ins.length ? " · con inspo" : "") : "Elegí servicio, día y hora"}</span>
-          <div class="est"><span class="av"><img src="img/isotipo-a.png" alt=""></span><span><b>Estilista: ABARU</b><small>Lomas de Solymar</small></span></div>
-        </div>
-      </div>
-      <div class="tk-mid">
-        <div><small>Inspo elegida</small>
-          ${ins.length ? `<div class="avs">${ins.slice(0,4).map(x => `<i style="${bg(x.src)}"></i>`).join("")}${ins.length > 4 ? `<em>+${ins.length - 4}</em>` : `<em>${ins.length} foto${ins.length > 1 ? "s" : ""}</em>`}</div>`
-            : `<div class="avs"><em style="margin:0">Tocá ⊕ en Inspo</em></div>`}
-        </div>
-        <div><small>${prox ? "Próximo libre" : "Fecha elegida"}</small>
-          <div class="fecha">${prox ? corta(prox.d) : f ? corta(f) : "—"}</div>
-          <div class="hora">${prox ? prox.h + " hs" : est.hora ? `${est.hora}–${aHora(aMin(est.hora) + totMin())}` : "Elegí horario"}</div>
-        </div>
-      </div>
-      <a class="btn btn-r" href="${esc(link)}" ${paso ? "" : 'target="_blank" rel="noopener"'} data-enviar="${paso ? "no" : "si"}">${paso ? (s.length ? paso : "Reservar turno") : `Confirmar · ${plata(totPr())}`}</a>
-      <p class="nota">${totSena() ? `Para confirmar se pide una seña de ${plata(totSena())}.` : "El turno queda confirmado cuando te respondemos por WhatsApp."}</p>
-    </div>`;
-  $$("[data-ticket]").forEach(c => c.innerHTML = html);
-}
-
-/* ---------- eventos ---------- */
-const ir = sel => { const el = $(sel); if (el && !el.hidden) el.scrollIntoView({ behavior:"smooth", block:"center" }); };
-$("#ops").addEventListener("click", e => { const b = e.target.closest(".op"); if (!b) return; const i = +b.dataset.i; est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i); render(); });
-$("#cal").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return; est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +b.dataset.d); render(); ir("#b-hora"); });
-$("#horas").addEventListener("click", e => { const b = e.target.closest("button[data-h]"); if (b) { est.hora = b.dataset.h; render(); ir("#b-datos"); } });
-$("#ant").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()-1, 1); renderCal(); };
-$("#sig").onclick = () => { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth()+1, 1); renderCal(); };
-$("#form").addEventListener("input", renderTicket);
-$("#form").addEventListener("submit", e => e.preventDefault());
-document.addEventListener("click", e => {
-  const r = e.target.closest("[data-reservar]");
-  if (r) { est.serv = new Set([+r.dataset.reservar]); render(); $("#agenda").scrollIntoView({ behavior:"smooth" }); return; }
-  const a = e.target.closest("[data-enviar]");
-  if (!a) return;
-  if (a.dataset.enviar === "no") {
-    e.preventDefault();
-    if (!$("#agenda").contains(a)) { $("#agenda").scrollIntoView({ behavior:"smooth" }); return; }
-    const destino = !est.serv.size ? "#ops" : !est.fecha ? "#b-dia" : !est.hora ? "#b-hora" : "#b-datos";
-    ir(destino);
-    if (destino === "#b-datos") ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus({ preventScroll:true });
-  } else {
-    setTimeout(() => { $("#pasos").hidden = true; $("#listo").style.display = "block"; $("#agenda").scrollIntoView({ behavior:"smooth" }); }, 300);
-  }
-});
-$("#otra").onclick = () => { est.serv.clear(); est.inspo.clear(); est.fecha = est.hora = null; $("#form").reset(); $("#pasos").hidden = false; $("#listo").style.display = "none"; renderInspo(); render(); };
+$("#fl-btn").onclick = () => { if (est.listo || !falta()) $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); else abrir(falta()); };
+const obsTk = new IntersectionObserver(([en]) => $("#flota").classList.toggle("on", !en.isIntersecting && en.boundingClientRect.top < 0), { threshold:0 });
+obsTk.observe($("#reserva"));
 
 renderInspo();
-render();
+renderTicket();
 }
 </script>
 </body>
