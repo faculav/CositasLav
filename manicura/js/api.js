@@ -150,7 +150,7 @@
 
     function semilla() {
       const db = {
-        ajustes: { id: 1, whatsapp: "59899000000", instagram: "https://instagram.com/", direccion: "Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.",
+        ajustes: { id: 1, whatsapp: "59899000000", instagram: "https://www.instagram.com/abaru_nails/", direccion: "Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.",
           maps_link: "https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones", nota_precios: "Precios base: pueden variar según el diseño y el largo.",
           intervalo_min: 30, anticipacion_horas: 3, dias_adelante: 45, max_reservas_por_telefono: 3 },
         horarios: HOR, servicios: SERV, reservas: [], bloqueos: [], sec: { horarios: 9, servicios: 6, bloqueos: 1 },
@@ -192,6 +192,7 @@
       if (memoria) return memoria;
       try { memoria = JSON.parse(localStorage.getItem(LS) || "null"); } catch {}
       if (!memoria || !memoria.resenas) { memoria = semilla(); grabar(); }
+      if (memoria.ajustes.instagram === "https://instagram.com/") { memoria.ajustes.instagram = "https://www.instagram.com/abaru_nails/"; grabar(); }
       return memoria;
     };
     const grabar = () => { try { localStorage.setItem(LS, JSON.stringify(memoria)); } catch {} };
