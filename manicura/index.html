@@ -138,6 +138,16 @@ a{color:inherit} button{font:inherit;color:inherit}
 .serv .pr{font-weight:600;font-size:17px;white-space:nowrap;text-align:right}
 .serv .pr span{display:block;font-weight:400;font-size:12px;color:var(--rosa-o)}
 .aclara{color:var(--gris);font-size:13px;margin-top:14px}
+.est .av-ella{background:url(img/ella-avatar.jpg) center/cover}
+.ella{display:grid;grid-template-columns:1fr;border-radius:34px;overflow:hidden;background:var(--hoja);border:1px solid var(--borde);box-shadow:0 24px 60px -40px rgba(150,40,90,.45)}
+.ella-ft{aspect-ratio:5/4;background:url(img/ella.jpg) center 30%/cover}
+.ella-tx{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px}
+.ella-tx small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-o);font-weight:500}
+.ella-tx h2{font-size:40px;line-height:1.05}
+.ella-tx p{color:var(--gris)}
+.ella-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ella-bt .btn{min-height:46px;font-size:14px}
+@media(min-width:760px){.ella{grid-template-columns:1.05fr 1fr;align-items:center}.ella-ft{aspect-ratio:auto;height:100%;min-height:420px}.ella-tx{padding:40px}.ella-tx h2{font-size:48px}}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .info>div{border-radius:34px;padding:24px;background:var(--hoja);border:1px solid var(--borde);display:flex;flex-direction:column;gap:10px}
 .info h3{font-size:30px}
@@ -199,6 +209,16 @@ footer img{height:60px;margin-bottom:8px}
 .campos input,.campos textarea{min-height:52px;padding:12px 18px;border-radius:20px;border:1px solid rgba(43,34,48,.1);background:#fff;font:16px Poppins,sans-serif;color:var(--ink)}
 .campos textarea{min-height:84px;resize:vertical}
 .err{font-size:13px;color:var(--rosa-o);text-align:center;margin-top:8px;min-height:1em}
+.aviso{background:#fff0f6;border:1px solid var(--rosa-s);color:var(--rosa-o);border-radius:14px;padding:10px 14px;font-size:13.5px;margin:-4px 0 14px}
+.res-mini{display:flex;flex-direction:column;gap:2px;background:rgba(245,182,207,.28);border-radius:16px;padding:12px 14px;margin-bottom:4px}
+.res-mini b{font-weight:600;font-size:14px}.res-mini span{font-size:13px;color:var(--gris)}
+.ok-det{color:var(--ink)!important;font-size:15px!important;line-height:1.5}
+.ok-det b{font-weight:600}
+.spin{display:inline-block;width:34px;height:34px;border-radius:50%;border:3px solid var(--rosa-s);border-top-color:var(--rosa);animation:gira .8s linear infinite;margin-top:10px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.btn[disabled]{opacity:.7;cursor:progress}
+footer .demo{font-size:11.5px;color:var(--gris);margin-top:6px}
+footer .acceso{display:inline-block;margin-top:10px;font-size:12px;color:var(--gris);text-decoration:none;border-bottom:1px solid currentColor;opacity:.75}
 </style>
 </head>
 <body>
@@ -238,6 +258,17 @@ footer img{height:60px;margin-bottom:8px}
     <p class="aclara" data-nota></p>
   </section>
 
+  <section class="bloque ancho" id="ella">
+    <div class="ella">
+      <div class="ella-ft" role="img" aria-label="Foto de la manicurista de ABARU"></div>
+      <div class="ella-tx">
+        <small>Quién te atiende</small>
+        <h2>Hola, te espero en ABARU</h2>
+        <p>Te atiendo yo, en mi estudio de Lomas de Solymar. Cada turno es solo para vos: cuidado suave, sin apuro, y un diseño pensado para tus manos.</p>
+        <div class="ella-bt"><button class="btn btn-r" data-ir="reserva">Reservá tu turno</button><a href="#" class="btn btn-v" data-ig target="_blank" rel="noopener">Ver Instagram</a></div>
+      </div>
+    </div>
+  </section>
   <section class="bloque ancho" id="info">
     <div class="info">
       <div><h3>Horarios</h3><div class="hor" id="hor"></div></div>
@@ -247,7 +278,9 @@ footer img{height:60px;margin-bottom:8px}
   </section>
 </main>
 
-<footer><img src="img/isotipo-a.png" alt="ABARU"><p>© <span id="anio"></span> ABARU · soft beauty care &amp; design</p></footer>
+<footer><img src="img/isotipo-a.png" alt="ABARU"><p>© <span id="anio"></span> ABARU · soft beauty care &amp; design</p>
+  <p class="demo" id="demo" hidden>Versión de demostración: las reservas se guardan solo en este navegador.</p>
+  <a class="acceso" href="admin/index.html">Acceso estudio</a></footer>
 
 <div class="flota" id="flota"><div><small id="fl-s">Tu turno</small><b id="fl-t">Reservá en un minuto</b></div><button class="btn btn-r" id="fl-btn">Reservar</button></div>
 
@@ -260,38 +293,20 @@ footer img{height:60px;margin-bottom:8px}
   </div>
 </div>
 
+<script src="config.js"></script>
+<script src="js/api.js"></script>
 <script>
 {
 /* =========================================================
-   CONFIGURACIÓN: todo lo del negocio se edita acá
+   Servicios, precios, horarios y datos de contacto se editan
+   desde el PANEL (admin/). Acá solo quedan las fotos de Inspo.
    ========================================================= */
+const API = window.AbaruAPI;
 const CONFIG = {
-  whatsapp: "59899000000",             // ⚠️ PENDIENTE: código de país + número, sin + ni espacios
-  instagram: "https://instagram.com/", // ⚠️ PENDIENTE
-  direccion: "Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.",
-  mapsLink: "https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones",
   moneda: "$",
-  notaPrecios: "Precios base: pueden variar según el diseño y el largo.",
-  horario: {   // 0=domingo ... 6=sábado; varias franjas por día; [] = cerrado
-    0: [],
-    1: [["08:00","11:00"],["18:30","21:30"]],
-    2: [["18:30","21:30"]],
-    3: [["18:30","21:30"]],
-    4: [["18:30","21:30"]],
-    5: [["08:00","11:00"],["18:30","21:30"]],
-    6: [["09:00","19:00"]],
-  },
-  intervaloMin: 30, anticipacionHoras: 3, diasAdelante: 45,
-  diasCerrados: ["2026-12-25","2027-01-01"],   // "AAAA-MM-DD"
-  ocupados: {},                                 // { "AAAA-MM-DD": ["10:00","15:30"] }
-  // ⚠️ Duraciones estimadas: confirmarlas con ella. foto = imagen que acompaña al servicio
-  servicios: [
-    { nombre:"Uñas acrílicas", desc:"Extensión en acrílico, el largo y la forma que quieras.", min:120, precio:1350, sena:0, foto:"img/trabajos/trabajo-4.jpg" },
-    { nombre:"Soft gel", desc:"Extensión con tips de soft gel, liviana y natural.", min:90, precio:1100, sena:0, foto:"img/trabajos/trabajo-6.jpg" },
-    { nombre:"Kapping", desc:"Refuerzo sobre tu uña natural.", min:90, precio:950, sena:0, foto:"img/trabajos/trabajo-1.jpg" },
-    { nombre:"Esmaltado semipermanente", desc:"Color de larga duración con brillo.", min:60, precio:800, sena:0, foto:"img/trabajos/trabajo-3.jpg" },
-    { nombre:"Manicuría rusa + esmaltado común", desc:"Limpieza profunda de cutículas.", min:60, precio:550, sena:0, foto:"img/trabajos/trabajo-5.jpg" },
-  ],
+  // se completan desde la base al cargar:
+  whatsapp: "", instagram: "", direccion: "", mapsLink: "", notaPrecios: "",
+  horario: {}, intervaloMin: 30, anticipacionHoras: 3, diasAdelante: 45, servicios: [],
   galeria: [   // fotos de trabajos para "Inspo"
     { src:"img/trabajos/trabajo-6.jpg", tag:"Nude" },
     { src:"img/trabajos/trabajo-4.jpg", tag:"Cat eye" },
@@ -319,37 +334,62 @@ const corta = f => `${DIAS[f.getDay()].slice(0,3)} ${f.getDate()}.${f.getMonth()
 const ICO_COR = `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 2.9C13.6 6.1 15 5 17 5c3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 const ICO_MAS = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
-/* ---------- textos fijos ---------- */
-$$("[data-wa]").forEach(e => { e.href = waLink("¡Hola! Quería hacer una consulta 💅"); e.target = "_blank"; e.rel = "noopener"; });
-$$("[data-ig]").forEach(e => e.href = CONFIG.instagram);
-$$("[data-maps]").forEach(e => e.href = CONFIG.mapsLink);
-$$("[data-dir]").forEach(e => e.textContent = CONFIG.direccion);
-$$("[data-nota]").forEach(e => e.textContent = CONFIG.notaPrecios);
+/* ---------- datos desde la base ---------- */
+function aplicar({ ajustes:a, horarios:h, servicios:s }) {
+  Object.assign(CONFIG, {
+    whatsapp: String(a.whatsapp || "").replace(/\D/g, ""), instagram: a.instagram || "https://instagram.com/",
+    direccion: a.direccion || "", mapsLink: a.maps_link || "#", notaPrecios: a.nota_precios || "",
+    intervaloMin: a.intervalo_min || 30, anticipacionHoras: a.anticipacion_horas ?? 3, diasAdelante: a.dias_adelante || 45,
+    horario: h.reduce((o, x) => ((o[x.dia] = o[x.dia] || []).push([x.inicio, x.fin]), o), {}),
+    servicios: s.map(x => ({ id:x.id, nombre:x.nombre, desc:x.descripcion, min:x.minutos, precio:x.precio, sena:x.sena || 0, foto:x.foto || CONFIG.galeria[2].src })),
+  });
+}
+// rangos ocupados (turnos de otras clientas + bloqueos), en milisegundos
+let ocupados = [];
+async function cargarOcupado() {
+  const fin = new Date(hoy); fin.setDate(fin.getDate() + CONFIG.diasAdelante + 1);
+  const l = await API.ocupado(iso(hoy), iso(fin));
+  ocupados = l.map(x => [API.util.leerFecha(x.inicio).getTime(), API.util.leerFecha(x.fin).getTime()]);
+}
+
+function pintarFijos() {
+  $$("[data-wa]").forEach(e => { e.href = waLink("¡Hola! Quería hacer una consulta 💅"); e.target = "_blank"; e.rel = "noopener"; });
+  $$("[data-ig]").forEach(e => e.href = CONFIG.instagram);
+  $$("[data-maps]").forEach(e => e.href = CONFIG.mapsLink);
+  $$("[data-dir]").forEach(e => e.textContent = CONFIG.direccion);
+  $$("[data-nota]").forEach(e => e.textContent = CONFIG.notaPrecios);
+  $("#hor").innerHTML = [1,2,3,4,5,6,0].map(d => { const f = franjas(d);
+    return `<div class="${f.length ? "" : "c"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r.join("–")).join(" y ") : "Cerrado"}</span></div>`; }).join("");
+  $("#servs").innerHTML = CONFIG.servicios.map((s,i) => `
+    <button class="serv" data-elegir="${i}"><span class="ft" style="${bg(s.foto)}"></span>
+      <span><b>${esc(s.nombre)}</b><small>${esc(s.desc)} · ${dur(s.min)}</small></span>
+      <span class="pr">${plata(s.precio)}<span>Reservar</span></span></button>`).join("");
+}
 $("#anio").textContent = new Date().getFullYear();
-$("#hor").innerHTML = [1,2,3,4,5,6,0].map(d => { const f = franjas(d);
-  return `<div class="${f.length ? "" : "c"}"><span>${DIAS[d]}</span><span>${f.length ? f.map(r => r.join("–")).join(" y ") : "Cerrado"}</span></div>`; }).join("");
 
 /* ---------- estado ---------- */
-const est = { serv:new Set(), fecha:null, hora:null, inspo:new Set(), favs:new Set(), filtro:null, soloFavs:false, nombre:"", tel:"", nota:"", listo:false };
+const est = { serv:new Set(), fecha:null, hora:null, inspo:new Set(), favs:new Set(), filtro:null, soloFavs:false, nombre:"", tel:"", nota:"",
+              listo:null, cargando:true, errorCarga:false, enviando:false, aviso:"" };
 try { JSON.parse(localStorage.getItem("abaru-favs") || "[]").forEach(i => est.favs.add(i)); } catch {}
 const hoy = new Date(); hoy.setHours(0,0,0,0);
-const limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
+let limite = new Date(hoy);
 est.mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-const elegidos = () => [...est.serv].sort((a,b) => a-b).map(i => CONFIG.servicios[i]);
+const elegidos = () => [...est.serv].sort((a,b) => a-b).map(i => CONFIG.servicios[i]).filter(Boolean);
 const totMin = () => elegidos().reduce((a,s) => a + s.min, 0);
 const totPr = () => elegidos().reduce((a,s) => a + s.precio, 0);
 const totSena = () => elegidos().reduce((a,s) => a + (s.sena || 0), 0);
 const datosOk = () => est.nombre.trim().length > 1 && est.tel.replace(/\D/g,"").length >= 8;
 const falta = () => !est.serv.size ? "servicio" : !(est.fecha && est.hora) ? "fecha" : !datosOk() ? "datos" : null;
 
+// Horarios libres de un día: entra el turno completo, dentro de una franja, sin pisar nada ocupado.
 function horarios(d, minutos = totMin()) {
-  if (CONFIG.diasCerrados.includes(iso(d))) return [];
-  const largo = Math.max(minutos, CONFIG.intervaloMin), ocup = (CONFIG.ocupados[iso(d)] || []).map(aMin);
+  const largo = Math.max(minutos, CONFIG.intervaloMin) * 60e3;
   const minimo = Date.now() + CONFIG.anticipacionHoras * 3600e3, res = [];
   for (const [a,b] of franjas(d.getDay()))
-    for (let m = aMin(a); m + largo <= aMin(b); m += CONFIG.intervaloMin) {
+    for (let m = aMin(a); m * 60e3 + largo <= aMin(b) * 60e3; m += CONFIG.intervaloMin) {
       const t = new Date(d); t.setHours(0, m, 0, 0);
-      if (t.getTime() < minimo || ocup.some(o => m < o + CONFIG.intervaloMin && o < m + largo)) continue;
+      const ini = t.getTime(), fin = ini + largo;
+      if (ini < minimo || ocupados.some(([oa, ob]) => ini < ob && oa < fin)) continue;
       res.push(aHora(m));
     }
   return res;
@@ -361,42 +401,47 @@ function proximoLibre(minutos) {
   }
   return null;
 }
-function mensaje() {
-  const s = elegidos(), f = est.fecha, ins = [...est.inspo].map(i => CONFIG.galeria[i].tag);
+const resumen = r => `${DIAS[r.fecha.getDay()]} ${r.fecha.getDate()} de ${MESES[r.fecha.getMonth()]} · ${r.hora} hs`;
+function mensaje(r) {
   return [
-    "¡Hola! Quiero reservar un turno 💅", "",
-    `*Servicio:* ${s.map(x => x.nombre).join(" + ")}`,
-    `*Día:* ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`,
-    `*Hora:* ${est.hora} hs`,
-    `*Total:* ${plata(totPr())}${totSena() ? ` (seña ${plata(totSena())})` : ""}`,
-    ...(ins.length ? [`*Inspo:* ${ins.join(", ")} (de la web)`] : []), "",
-    `*Nombre:* ${est.nombre.trim()}`, `*Celular:* ${est.tel.trim()}`, ...(est.nota.trim() ? [`*Comentario:* ${est.nota.trim()}`] : []),
+    "¡Hola! Acabo de reservar un turno por la web 💅", "",
+    `*Servicio:* ${r.servicios}`, `*Día:* ${resumen(r)}`, `*Total:* ${plata(r.total)}${r.sena ? ` (seña ${plata(r.sena)})` : ""}`,
+    ...(r.inspo.length ? [`*Inspo:* ${r.inspo.join(", ")}`] : []), `*Nombre:* ${r.nombre}`,
   ].join("\n");
 }
 
 /* ---------- tarjeta de reserva ---------- */
 function renderTicket() {
-  const s = elegidos(), f = est.fecha, ins = [...est.inspo].map(i => CONFIG.galeria[i]);
+  if (est.cargando || est.errorCarga) {
+    $("#reserva").innerHTML = `<div class="tk"><div class="listo-tk">${est.errorCarga
+      ? `<h3>Uy…</h3><p>No pudimos cargar la agenda. Revisá tu conexión.</p><button class="btn btn-r" data-accion="reintentar">Reintentar</button>
+         <a class="btn btn-v" data-wa href="${esc(waLink("¡Hola! Quería reservar un turno 💅"))}" target="_blank" rel="noopener" style="margin-top:8px">Reservar por WhatsApp</a>`
+      : `<span class="spin" aria-hidden="true"></span><p style="margin:12px 0 4px">Cargando la agenda…</p>`}</div></div>`;
+    renderFlota(); return;
+  }
   if (est.listo) {
-    $("#reserva").innerHTML = `<div class="tk"><div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Ya casi!</h3>
-      <p>Se abrió WhatsApp con tu pedido. Enviá el mensaje y te confirmamos el turno.</p>
-      <a class="btn btn-r" href="${esc(waLink(mensaje()))}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>
+    const r = est.listo;
+    $("#reserva").innerHTML = `<div class="tk"><div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Turno reservado!</h3>
+      <p class="ok-det"><b>${esc(r.servicios)}</b><br>${esc(resumen(r))}</p>
+      <p>El horario ya quedó a tu nombre. Te escribimos al ${esc(r.tel)} para confirmarlo.${r.sena ? ` Para confirmar se pide una seña de ${plata(r.sena)}.` : ""}</p>
+      ${CONFIG.whatsapp ? `<a class="btn btn-r" href="${esc(waLink(mensaje(r)))}" target="_blank" rel="noopener">Avisar por WhatsApp</a>` : ""}
       <button class="btn btn-v" data-accion="otra" style="margin-top:8px">Hacer otra reserva</button></div></div>`;
     renderFlota(); return;
   }
-  const prox = !f ? proximoLibre(s.length ? totMin() : Math.min(...CONFIG.servicios.map(x => x.min))) : null;
+  const s = elegidos(), f = est.fecha, ins = [...est.inspo].map(i => CONFIG.galeria[i]);
+  const prox = !f && CONFIG.servicios.length ? proximoLibre(s.length ? totMin() : Math.min(...CONFIG.servicios.map(x => x.min))) : null;
   const paso = falta();
-  const txtBtn = paso === "servicio" ? "Elegí tu servicio" : paso === "fecha" ? (s.length ? `Elegí día y hora · ${plata(totPr())}` : "") : paso === "datos" ? `Reservar · ${plata(totPr())}` : `Confirmar por WhatsApp · ${plata(totPr())}`;
+  const txtBtn = paso === "servicio" ? "Elegí tu servicio" : paso === "fecha" ? `Elegí día y hora · ${plata(totPr())}` : paso === "datos" ? `Reservar · ${plata(totPr())}` : `Confirmar turno · ${plata(totPr())}`;
   $("#reserva").innerHTML = `
     <div class="tk">
       <button class="tk-top" data-abrir="servicio" aria-label="Elegir servicio">
         <span class="ft" style="${bg(s[0]?.foto || CONFIG.galeria[2].src)}"></span>
         <span>
-          <span class="pill">${paso ? "Sin confirmar" : "Listo para enviar"}</span>
+          <span class="pill">${paso ? "Sin confirmar" : "Listo para confirmar"}</span>
           <b>${s.length ? esc(s.map(x => x.nombre).join(" + ")) : "Elegí tu servicio"}</b>
           <span class="sub">${s.length ? dur(totMin()) + (ins.length ? ` · +${ins.length} inspo` : "") : "Acrílicas, soft gel, kapping y más"}</span>
           <span class="cambiar">${s.length ? "Cambiar" : "Ver servicios"} ›</span>
-          <span class="est"><span class="av"><img src="img/isotipo-a.png" alt=""></span><span><b>Estilista: ABARU</b><small>Lomas de Solymar</small></span></span>
+          <span class="est"><span class="av av-ella"></span><span><b>Estilista: ABARU</b><small>Lomas de Solymar</small></span></span>
         </span>
       </button>
       <div class="tk-mid">
@@ -408,9 +453,9 @@ function renderTicket() {
           <span class="hora" style="display:block">${est.hora ? `${est.hora}–${aHora(aMin(est.hora) + totMin())}` : prox ? `${prox.h} hs · elegir ›` : "Elegir ›"}</span>
         </button>
       </div>
-      ${paso ? `<button class="btn btn-r" data-abrir="${paso}">${txtBtn || "Elegí día y hora"}</button>`
-             : `<a class="btn btn-r" href="${esc(waLink(mensaje()))}" target="_blank" rel="noopener" data-enviar>${txtBtn}</a>`}
-      <p class="nota">${totSena() ? `Para confirmar se pide una seña de ${plata(totSena())}.` : "El turno queda confirmado cuando te respondemos por WhatsApp."}</p>
+      ${paso ? `<button class="btn btn-r" data-abrir="${paso}">${txtBtn}</button>`
+             : `<button class="btn btn-r" data-accion="confirmar" ${est.enviando ? 'aria-busy="true" disabled' : ""}>${est.enviando ? "Reservando…" : txtBtn}</button>`}
+      <p class="nota">${totSena() ? `Para confirmar se pide una seña de ${plata(totSena())}.` : "Al confirmar, el horario queda reservado a tu nombre."}</p>
     </div>`;
   renderFlota();
 }
@@ -421,6 +466,35 @@ function renderFlota() {
   $("#fl-btn").textContent = est.listo ? "Ver" : paso ? "Reservar" : "Confirmar";
 }
 
+/* ---------- confirmar en la base ---------- */
+async function confirmar() {
+  if (est.enviando || falta()) return;
+  est.enviando = true; renderTicket(); renderPanel();
+  const s = elegidos(), r = { fecha:est.fecha, hora:est.hora, servicios:s.map(x => x.nombre).join(" + "), total:totPr(), sena:totSena(),
+    nombre:est.nombre.trim(), tel:est.tel.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].tag) };
+  try {
+    await API.reservar({ inicio:`${iso(est.fecha)}T${est.hora}:00`, servicios:s.map(x => x.id), nombre:r.nombre, telefono:r.tel,
+      nota:est.nota.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].src) });
+    est.enviando = false; est.listo = r;
+    if (panelActual) cerrar(); else renderTicket();
+    $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" });
+    cargarOcupado().catch(() => {});
+  } catch (err) {
+    est.enviando = false;
+    if (err.code === "OCUPADO" || err.code === "FUERA_DE_HORARIO") {
+      try { await cargarOcupado(); } catch {}
+      est.hora = null; est.aviso = err.message; abrir("fecha");
+    } else if (err.code === "SERVICIO") {
+      try { aplicar(await API.cargar()); pintarFijos(); } catch {}
+      est.serv.clear(); est.aviso = err.message; abrir("servicio");
+    } else {
+      if (panelActual !== "datos") abrir("datos");
+      renderPanel(); $("#err").textContent = err.message;
+    }
+    renderTicket();
+  }
+}
+
 /* ---------- Inspo ---------- */
 const tags = [...new Set(CONFIG.galeria.map(g => g.tag))];
 function renderInspo() {
@@ -428,7 +502,7 @@ function renderInspo() {
   $("#solo-favs").classList.toggle("on", est.soloFavs);
   $("#solo-favs").setAttribute("aria-pressed", est.soloFavs);
   const lista = CONFIG.galeria.map((g,i) => ({ g, i })).filter(({g,i}) => (!est.filtro || g.tag === est.filtro) && (!est.soloFavs || est.favs.has(i)));
-  $("#grid").innerHTML = `<div class="tile perfil"><div class="av"><img src="img/isotipo-a.png" alt=""></div><b>ABARU</b><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Seguir</a></div>` +
+  $("#grid").innerHTML = `<div class="tile perfil"><div class="av"><img src="img/isotipo-a.png" alt=""></div><b>ABARU</b><a data-ig href="${esc(CONFIG.instagram || "#")}" target="_blank" rel="noopener">Seguir</a></div>` +
     (lista.length ? lista.map(({g,i}) => `
       <div class="tile" style="${bg(g.src)}" role="img" aria-label="${esc(g.tag)}">
         <button class="cor" data-fav="${i}" aria-pressed="${est.favs.has(i)}" aria-label="Me gusta">${ICO_COR}</button>
@@ -436,28 +510,26 @@ function renderInspo() {
       </div>`).join("") : `<p class="vacio">Todavía no marcaste favoritos. Tocá ♥ en las fotos.</p>`);
 }
 
-/* ---------- servicios ---------- */
-$("#servs").innerHTML = CONFIG.servicios.map((s,i) => `
-  <button class="serv" data-elegir="${i}"><span class="ft" style="${bg(s.foto)}"></span>
-    <span><b>${esc(s.nombre)}</b><small>${esc(s.desc)} · ${dur(s.min)}</small></span>
-    <span class="pr">${plata(s.precio)}<span>Reservar</span></span></button>`).join("");
-
 /* ---------- paneles ---------- */
 let panelActual = null;
 function abrir(cual) {
+  if (est.cargando || est.errorCarga) return;
+  const nuevo = panelActual !== cual;
   panelActual = cual;
   $("#p-tit").textContent = cual === "servicio" ? "Servicio" : cual === "fecha" ? "Día y hora" : "Tus datos";
   renderPanel();
   $("#velo").classList.add("on"); $("#velo").setAttribute("aria-hidden","false"); document.body.classList.add("bloq");
-  setTimeout(() => $("#cerrar").focus(), 50);
+  if (nuevo) setTimeout(() => $("#cerrar").focus(), 50);
+  // al abrir el calendario, traigo lo ocupado al instante para no ofrecer horarios tomados
+  if (cual === "fecha" && nuevo) cargarOcupado().then(() => { if (panelActual === "fecha") renderPanel(); }).catch(() => {});
 }
-function cerrar() { $("#velo").classList.remove("on"); $("#velo").setAttribute("aria-hidden","true"); document.body.classList.remove("bloq"); panelActual = null; renderTicket(); }
+function cerrar() { $("#velo").classList.remove("on"); $("#velo").setAttribute("aria-hidden","true"); document.body.classList.remove("bloq"); panelActual = null; est.aviso = ""; renderTicket(); }
 function siguiente() { const p = falta(); p ? abrir(p) : cerrar(); }
 
 function renderPanel() {
-  const c = $("#p-cuerpo");
+  const c = $("#p-cuerpo"), aviso = est.aviso ? `<p class="aviso" role="alert">${esc(est.aviso)}</p>` : "";
   if (panelActual === "servicio") {
-    c.innerHTML = `<div class="ops">${CONFIG.servicios.map((s,i) => `
+    c.innerHTML = aviso + `<div class="ops">${CONFIG.servicios.map((s,i) => `
       <button class="op" data-i="${i}" aria-pressed="${est.serv.has(i)}"><span class="ft" style="${bg(s.foto)}"></span>
       <span class="t"><b>${esc(s.nombre)}</b><small>${plata(s.precio)} · ${dur(s.min)}</small></span><span class="ck"></span></button>`).join("")}</div>
       <div class="pie"><button class="btn btn-r" data-sig ${est.serv.size ? "" : 'aria-disabled="true"'}>${est.serv.size ? `Continuar · ${plata(totPr())}` : "Elegí al menos uno"}</button></div>`;
@@ -472,26 +544,26 @@ function renderPanel() {
     let horas = "";
     if (est.fecha) {
       const hs = horarios(est.fecha); if (!hs.includes(est.hora)) est.hora = null;
-      horas = `<p class="horas-t">Horarios del ${DIAS[est.fecha.getDay()].toLowerCase()} ${est.fecha.getDate()}</p><div class="horas">${hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="sinhora">No quedan horarios este día.</p>`}</div>`;
+      horas = `<p class="horas-t">Horarios libres del ${DIAS[est.fecha.getDay()].toLowerCase()} ${est.fecha.getDate()}</p><div class="horas">${hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="sinhora">No quedan horarios este día.</p>`}</div>`;
     }
-    c.innerHTML = `<p class="sinhora" style="margin:-6px 0 12px">Tu turno dura ${dur(totMin())}. Solo ves horarios donde entra completo.</p>
+    c.innerHTML = aviso + `<p class="sinhora" style="margin:-6px 0 12px">Tu turno dura ${dur(totMin())}. Solo ves horarios libres donde entra completo.</p>
       <div class="cal-c"><button data-mes="-1" ${y === hoy.getFullYear() && mo === hoy.getMonth() ? "disabled" : ""} aria-label="Mes anterior">‹</button><b>${MESES[mo]} ${y}</b><button data-mes="1" ${new Date(y,mo+1,1) > limite ? "disabled" : ""} aria-label="Mes siguiente">›</button></div>
       <div class="cal">${cal}</div>${horas}
       <div class="pie"><button class="btn btn-r" data-sig ${est.fecha && est.hora ? "" : 'aria-disabled="true"'}>${est.fecha && est.hora ? `Continuar · ${corta(est.fecha)} ${est.hora}` : "Elegí día y hora"}</button></div>`;
   }
   if (panelActual === "datos") {
-    const ok = datosOk();
+    const viejo = $("#err")?.textContent || "";
     c.innerHTML = `<form class="campos" id="form" novalidate>
-      <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez" value="${esc(est.nombre)}"></label>
-      <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX" value="${esc(est.tel)}"></label>
-      <label>Comentario (opcional)<textarea id="f-nota" placeholder="Largo, forma, si venís con trabajo de otro lugar…">${esc(est.nota)}</textarea></label></form>
-      <div class="pie"><a class="btn btn-r" id="p-enviar" href="${ok ? esc(waLink(mensaje())) : "#"}" target="_blank" rel="noopener" data-enviar ${ok ? "" : 'aria-disabled="true"'}>Confirmar por WhatsApp · ${plata(totPr())}</a><p class="err" id="err"></p></div>`;
+      <div class="res-mini"><b>${esc(elegidos().map(x => x.nombre).join(" + "))}</b><span>${est.fecha ? esc(corta(est.fecha)) + " · " + est.hora + " hs" : ""} · ${plata(totPr())}</span></div>
+      <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez" value="${esc(est.nombre)}" maxlength="80"></label>
+      <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX" value="${esc(est.tel)}" maxlength="20"></label>
+      <label>Comentario (opcional)<textarea id="f-nota" placeholder="Largo, forma, si venís con trabajo de otro lugar…" maxlength="500">${esc(est.nota)}</textarea></label></form>
+      <div class="pie"><button class="btn btn-r" id="p-enviar" ${est.enviando ? 'aria-busy="true" disabled' : datosOk() ? "" : 'aria-disabled="true"'}>${est.enviando ? "Reservando…" : `Confirmar turno · ${plata(totPr())}`}</button><p class="err" id="err">${esc(viejo)}</p></div>`;
     $("#form").addEventListener("input", () => {
       est.nombre = $("#f-nombre").value; est.tel = $("#f-tel").value; est.nota = $("#f-nota").value;
-      const ok2 = datosOk(), a = $("#p-enviar");
-      a.setAttribute("aria-disabled", String(!ok2)); a.href = ok2 ? waLink(mensaje()) : "#"; $("#err").textContent = "";
+      $("#p-enviar").setAttribute("aria-disabled", String(!datosOk())); $("#err").textContent = "";
     });
-    $("#form").addEventListener("submit", e => e.preventDefault());
+    $("#form").addEventListener("submit", e => { e.preventDefault(); $("#p-enviar").click(); });
   }
 }
 
@@ -500,23 +572,26 @@ $("#cerrar").onclick = cerrar;
 $("#velo").addEventListener("click", e => { if (e.target === $("#velo")) cerrar(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && panelActual) cerrar(); });
 $("#p-cuerpo").addEventListener("click", e => {
-  const op = e.target.closest(".op"), d = e.target.closest("[data-d]"), h = e.target.closest("[data-h]"), m = e.target.closest("[data-mes]"), sig = e.target.closest("[data-sig]");
+  const op = e.target.closest(".op"), d = e.target.closest("[data-d]"), h = e.target.closest("[data-h]"), m = e.target.closest("[data-mes]"), sig = e.target.closest("[data-sig]"), env = e.target.closest("#p-enviar");
+  if (op || d || h) est.aviso = "";
   if (op) { const i = +op.dataset.i; est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i); if (est.fecha && !horarios(est.fecha).includes(est.hora)) est.hora = null; renderPanel(); }
   if (d && !d.disabled) { est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +d.dataset.d); renderPanel(); $(".horas-t")?.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
   if (h) { est.hora = h.dataset.h; renderPanel(); $(".pie .btn")?.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
   if (m && !m.disabled) { est.mes = new Date(est.mes.getFullYear(), est.mes.getMonth() + +m.dataset.mes, 1); renderPanel(); }
   if (sig && sig.getAttribute("aria-disabled") !== "true") siguiente();
+  if (env && !env.disabled) {
+    if (!datosOk()) { $("#err").textContent = "Completá tu nombre y un celular válido."; ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus(); return; }
+    confirmar();
+  }
 });
 document.addEventListener("click", e => {
-  const ab = e.target.closest("[data-abrir]"), irA = e.target.closest("[data-ir]"), el = e.target.closest("[data-elegir]"), env = e.target.closest("[data-enviar]"), acc = e.target.closest("[data-accion]");
+  const ab = e.target.closest("[data-abrir]"), irA = e.target.closest("[data-ir]"), el = e.target.closest("[data-elegir]"), acc = e.target.closest("[data-accion]");
   if (ab) { if (ab.dataset.abrir === "fecha" && !est.serv.size) abrir("servicio"); else abrir(ab.dataset.abrir); }
   if (irA) $("#" + irA.dataset.ir).scrollIntoView({ behavior:"smooth" });
-  if (el) { est.serv = new Set([+el.dataset.elegir]); est.hora = null; renderTicket(); $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); setTimeout(() => abrir("fecha"), 450); }
-  if (env) {
-    if (env.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#err").textContent = "Completá tu nombre y un celular válido."; ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus(); return; }
-    setTimeout(() => { if (panelActual) cerrar(); est.listo = true; renderTicket(); $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); }, 300);
-  }
-  if (acc && acc.dataset.accion === "otra") { est.serv.clear(); est.inspo.clear(); est.fecha = est.hora = null; est.listo = false; renderInspo(); renderTicket(); }
+  if (el && !est.cargando) { est.listo = null; est.serv = new Set([+el.dataset.elegir]); est.hora = null; renderTicket(); $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); setTimeout(() => abrir("fecha"), 450); }
+  if (acc?.dataset.accion === "confirmar") confirmar();
+  if (acc?.dataset.accion === "reintentar") iniciar();
+  if (acc?.dataset.accion === "otra") { est.serv.clear(); est.inspo.clear(); est.fecha = est.hora = null; est.listo = null; renderInspo(); renderTicket(); }
 });
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { est.filtro = est.filtro === b.dataset.t ? null : b.dataset.t; renderInspo(); } });
 $("#solo-favs").onclick = () => { est.soloFavs = !est.soloFavs; renderInspo(); };
@@ -525,12 +600,25 @@ $("#grid").addEventListener("click", e => {
   if (f) { const i = +f.dataset.fav; est.favs.has(i) ? est.favs.delete(i) : est.favs.add(i); try { localStorage.setItem("abaru-favs", JSON.stringify([...est.favs])); } catch {} renderInspo(); }
   if (a) { const i = +a.dataset.add; est.inspo.has(i) ? est.inspo.delete(i) : est.inspo.add(i); renderInspo(); renderTicket(); }
 });
-$("#fl-btn").onclick = () => { if (est.listo || !falta()) $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); else abrir(falta()); };
+$("#fl-btn").onclick = () => { if (est.listo || !falta() || est.cargando) $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); else abrir(falta()); };
 const obsTk = new IntersectionObserver(([en]) => $("#flota").classList.toggle("on", !en.isIntersecting && en.boundingClientRect.top < 0), { threshold:0 });
 obsTk.observe($("#reserva"));
+// si vuelve a la pestaña después de un rato, refresco lo ocupado
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !est.cargando && !est.errorCarga) cargarOcupado().then(() => { panelActual === "fecha" ? renderPanel() : renderTicket(); }).catch(() => {}); });
 
+async function iniciar() {
+  est.cargando = true; est.errorCarga = false; renderTicket();
+  try {
+    aplicar(await API.cargar());
+    limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
+    await cargarOcupado();
+    est.cargando = false; pintarFijos();
+  } catch (e) { est.cargando = false; est.errorCarga = true; }
+  renderInspo(); renderTicket();
+}
+if (API.modo === "demo") $("#demo").hidden = false;
 renderInspo();
-renderTicket();
+iniciar();
 }
 </script>
 </body>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ABARU · Panel</title>
+<link rel="icon" href="../img/isotipo-a.png">
+<meta name="theme-color" content="#f4ecf0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Panel del estudio: misma marca que la landing, pensado para usarlo desde el celular. */
+:root{
+  color-scheme:light;
+  --rosa:#f27fb2; --rosa-o:#e5659d; --rosa-s:#f5b6cf; --rosa-xs:#fbe6ef;
+  --ink:#2b2230; --gris:#8a7f8f; --fondo:#f4ecf0; --linea:#eadde4; --hoja:#fff;
+  --verde:#2f8f6b; --verde-xs:#e3f4ec; --ambar:#b7791f; --ambar-xs:#fbf0dc; --rojo:#c84564; --rojo-xs:#fbe4ea;
+  --r:20px; --sombra:0 10px 30px -18px rgba(120,40,80,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--fondo);color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;min-height:100vh}
+body.bloq{overflow:hidden}
+h1,h2,h3{font-family:Italiana,serif;font-weight:400;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--rosa-o);outline-offset:2px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;transition:background .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-r{background:var(--rosa);color:#fff;box-shadow:0 10px 22px -12px var(--rosa-o)}
+.btn-r:hover{background:var(--rosa-o)}
+.btn-b{background:#fff;border:1px solid var(--linea)}
+.btn-b:hover{border-color:var(--rosa-s)}
+.btn-w{background:#25d366;color:#fff}
+.btn-x{background:var(--rojo-xs);color:var(--rojo)}
+.btn-s{height:38px;padding:0 14px;font-size:13.5px}
+.btn-full{width:100%}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 70% at 50% 0%,#fbd3e5 0%,var(--fondo) 60%)}
+.login form{width:min(380px,100%);background:rgba(255,255,255,.75);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:28px;padding:30px 24px;box-shadow:var(--sombra);text-align:center}
+.login img{height:64px}
+.login h1{font-size:38px;margin:4px 0 2px}
+.login p.sub{color:var(--gris);font-size:13.5px;margin-bottom:20px}
+.login .err{margin-top:10px}
+.pista{font-size:12.5px;color:var(--gris);background:var(--rosa-xs);border-radius:12px;padding:8px 12px;margin-bottom:14px}
+
+/* campos */
+.campo{display:flex;flex-direction:column;gap:5px;text-align:left;font-size:12.5px;color:var(--gris);font-weight:500;margin-bottom:12px}
+.campo input,.campo select,.campo textarea{height:48px;border:1px solid var(--linea);border-radius:14px;background:#fff;padding:0 14px;font-size:15px;color:var(--ink);font-weight:400;width:100%;min-width:0}
+.campo textarea{height:84px;padding:12px 14px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--rosa);box-shadow:0 0 0 3px var(--rosa-xs)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fila3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.err{color:var(--rojo);font-size:13px;min-height:1em;text-align:center}
+.ayuda{font-size:12px;color:var(--gris);font-weight:400}
+
+/* barra superior */
+.barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:rgba(244,236,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.barra img{height:34px}
+.barra .yo{flex:1;min-width:0;line-height:1.15}
+.barra .yo b{display:block;font-family:Italiana,serif;font-size:21px;font-weight:400}
+.barra .yo small{color:var(--gris);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barra a,.barra button{font-size:12.5px;color:var(--gris);padding:8px 10px;border-radius:999px;text-decoration:none}
+.barra a:hover,.barra button:hover{background:#fff;color:var(--ink)}
+.demo-b{background:var(--ambar-xs);color:var(--ambar);font-size:12px;text-align:center;padding:6px 12px}
+.demo-b button{color:inherit;text-decoration:underline;font-size:12px}
+
+/* layout */
+main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
+.titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.titulo h2{font-size:34px;line-height:1}
+.titulo .acc{display:flex;gap:8px}
+.caja{background:var(--hoja);border-radius:var(--r);box-shadow:var(--sombra);padding:16px;margin-bottom:14px}
+.caja h3{font-size:24px;margin-bottom:10px}
+.vacio{text-align:center;color:var(--gris);padding:28px 10px;font-size:14px}
+.cargando{text-align:center;color:var(--gris);padding:40px 0}
+.spin{display:inline-block;width:28px;height:28px;border-radius:50%;border:3px solid var(--rosa-s);border-top-color:var(--rosa);animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;font-size:11px;color:var(--gris);font-weight:500}
+.tabs svg{width:23px;height:23px}
+.tabs button[aria-current="page"]{color:var(--rosa-o)}
+.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--rosa);color:#fff;font-size:10.5px;line-height:18px;font-weight:600}
+@media(min-width:900px){
+  .tabs{top:0;bottom:0;right:auto;width:92px;grid-template-columns:1fr;grid-auto-rows:min-content;padding-top:90px;border-top:0;border-right:1px solid var(--linea)}
+  .tabs button{padding:14px 2px}
+  .barra{padding-left:108px}
+  main{padding-left:108px;width:min(868px,100%)}
+}
+
+/* semana */
+.semana{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.semana .flecha{width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:var(--sombra);font-size:18px;flex:none}
+.dias{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dia{display:flex;flex-direction:column;align-items:center;padding:8px 0 7px;border-radius:16px;background:rgba(255,255,255,.55);font-size:11px;color:var(--gris);gap:1px;position:relative}
+.dia b{font-size:18px;color:var(--ink);font-weight:500}
+.dia .pt{display:flex;gap:2px;height:6px;align-items:center}
+.dia .pt i{width:5px;height:5px;border-radius:50%;background:var(--rosa)}
+.dia .pt i.p{background:var(--ambar)}
+.dia.cerrado b{color:#bfb2b9}
+.dia.bloq{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.55) 0 6px,rgba(234,221,228,.8) 6px 12px)}
+.dia.hoy{box-shadow:inset 0 0 0 1.5px var(--rosa-s)}
+.dia[aria-pressed="true"]{background:var(--rosa);color:#fff}
+.dia[aria-pressed="true"] b{color:#fff}
+.dia[aria-pressed="true"] .pt i{background:#fff}
+.mes-t{font-size:13px;color:var(--gris);margin:-6px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.mes-t button{color:var(--rosa-o);font-weight:500;font-size:13px}
+
+/* resumen del día */
+.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.resumen div{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:var(--sombra)}
+.resumen b{display:block;font-size:20px;font-weight:500}
+.resumen small{color:var(--gris);font-size:11.5px}
+
+/* línea del día */
+.linea{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:var(--sombra);text-align:left;width:100%;position:relative;overflow:hidden}
+.it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rosa)}
+.it .h{font-size:13px;line-height:1.25;color:var(--gris)}
+.it .h b{display:block;font-size:16px;color:var(--ink);font-weight:500}
+.it .t b{display:block;font-weight:500;font-size:15px}
+.it .t small{color:var(--gris);font-size:12.5px;display:block}
+.it.pend::before{background:var(--ambar)}
+.it.hecha{opacity:.6}
+.it.blo{background:repeating-linear-gradient(-45deg,#fff 0 8px,#f6eef2 8px 16px)}
+.it.blo::before{background:#b9aab2}
+.it.libre{background:transparent;box-shadow:none;border:1.5px dashed var(--rosa-s);grid-template-columns:58px 1fr}
+.it.libre::before{display:none}
+.it.libre .t b{color:var(--rosa-o)}
+.it.libre .acc{grid-column:1/-1;display:flex;gap:8px;margin-top:2px}
+.it.fuera::before{background:#7b6ee0}
+.ahora{display:flex;align-items:center;gap:8px;color:var(--rosa-o);font-size:12px;font-weight:600}
+.ahora::after{content:"";flex:1;height:1.5px;background:var(--rosa)}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.chip.pendiente{background:var(--ambar-xs);color:var(--ambar)}
+.chip.confirmada{background:var(--verde-xs);color:var(--verde)}
+.chip.completada{background:#eee9ec;color:var(--gris)}
+.chip.cancelada{background:var(--rojo-xs);color:var(--rojo)}
+.chip.manual{background:#ece9fb;color:#5b4fc4}
+
+/* filtros */
+.seg{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--linea);font-size:13.5px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button span{opacity:.6;margin-left:4px}
+.grupo{font-size:12.5px;color:var(--gris);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:16px 4px 8px}
+.grupo:first-child{margin-top:0}
+
+/* hoja (sheet) */
+.velo{position:fixed;inset:0;z-index:50;background:rgba(43,34,48,.38);opacity:0;pointer-events:none;transition:opacity .2s;display:flex;align-items:flex-end;justify-content:center}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{background:#fbf7f9;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+.velo.on .hoja{transform:none}
+@media(min-width:700px){.velo{align-items:center}.hoja{border-radius:28px;max-height:86vh}}
+.asa{width:40px;height:4px;border-radius:2px;background:#dccdd5;margin:0 auto 10px}
+.hc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hc h3{font-size:30px;line-height:1.05}
+.hc button{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:var(--sombra);font-size:22px;flex:none}
+.det{background:#fff;border-radius:18px;padding:4px 14px;margin-bottom:12px}
+.det div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
+.det div:last-child{border-bottom:0}
+.det span{color:var(--gris)}
+.det b{font-weight:500;text-align:right}
+.acciones{display:grid;gap:8px;margin-top:6px}
+.acciones .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inspo{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}
+.inspo i{width:62px;height:62px;border-radius:14px;background:center/cover #eee}
+.nota-c{background:var(--rosa-xs);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px;white-space:pre-wrap}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ops button{height:36px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid var(--linea);font-size:13px}
+.ops button[aria-pressed="true"]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.aviso{background:var(--ambar-xs);color:#8a5a12;border-radius:14px;padding:10px 14px;font-size:13.5px;margin-bottom:12px}
+.aviso ul{margin:6px 0 0 18px}
+
+/* listas de servicios / bloqueos */
+.fila-l{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea);text-align:left;width:100%}
+.fila-l:last-child{border-bottom:0}
+.fila-l .ft{width:52px;height:52px;border-radius:14px;background:center/cover var(--rosa-xs);flex:none}
+.fila-l .t{flex:1;min-width:0}
+.fila-l .t b{display:block;font-weight:500}
+.fila-l .t small{color:var(--gris);font-size:12.5px}
+.fila-l .pr{font-weight:500}
+.fila-l.off{opacity:.5}
+.fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
+.fotos button{aspect-ratio:1;border-radius:12px;background:center/cover #eee;border:2px solid transparent}
+.fotos button[aria-pressed="true"]{border-color:var(--rosa);box-shadow:0 0 0 2px #fff inset}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.sw input{width:44px;height:26px;appearance:none;background:#ddd0d7;border-radius:13px;position:relative;cursor:pointer;transition:background .15s;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--rosa)}
+.sw input:checked::after{transform:translateX(18px)}
+
+/* horario semanal */
+.hd{padding:12px 0;border-bottom:1px solid var(--linea)}
+.hd:last-of-type{border-bottom:0}
+.hd-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hd-t b{font-weight:500}
+.hd-t small{color:var(--gris)}
+.fr{display:grid;grid-template-columns:1fr auto 1fr 40px;gap:8px;align-items:center;margin-bottom:6px}
+.fr input{height:42px;border:1px solid var(--linea);border-radius:12px;padding:0 10px;background:#fff;width:100%;min-width:0}
+.fr span{color:var(--gris);font-size:13px}
+.fr button{width:40px;height:40px;border-radius:50%;color:var(--rojo);font-size:20px}
+.mas-fr{color:var(--rosa-o);font-size:13px;font-weight:500;padding:4px 0}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:92px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;transition:.25s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.mal{background:var(--rojo)}
+@media(min-width:900px){.toast{bottom:28px}}
+</style>
+</head>
+<body>
+
+<!-- Ingreso -->
+<div class="login" id="login" hidden>
+  <form id="f-login" novalidate>
+    <img src="../img/isotipo-a.png" alt="">
+    <h1>Panel del estudio</h1>
+    <p class="sub">Tu agenda, tus turnos y tus horarios.</p>
+    <p class="pista" id="pista" hidden>Demo: entrá con cualquier email y contraseña.</p>
+    <label class="campo">Email<input id="l-email" type="email" autocomplete="username" required></label>
+    <label class="campo">Contraseña<input id="l-clave" type="password" autocomplete="current-password" required></label>
+    <button class="btn btn-r btn-full" id="l-btn">Entrar</button>
+    <p class="err" id="l-err"></p>
+  </form>
+</div>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="barra">
+    <img src="../img/isotipo-a.png" alt="">
+    <div class="yo"><b>ABARU</b><small id="quien"></small></div>
+    <a href="../index.html" target="_blank" rel="noopener">Ver web</a>
+    <button id="salir">Salir</button>
+  </header>
+  <div class="demo-b" id="demo-b" hidden>Modo demo: los datos se guardan solo en este navegador. <button id="reset-demo">Reiniciar demo</button></div>
+  <main id="vista"></main>
+  <nav class="tabs" aria-label="Secciones">
+    <button data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"/></svg>Agenda</button>
+    <button data-tab="turnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 6h12M8 12h12M8 18h12" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>Turnos<span class="badge" id="badge" hidden></span></button>
+    <button data-tab="bloqueos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12" stroke-linecap="round"/></svg>Bloqueos</button>
+    <button data-tab="servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 21V11a3 3 0 0 1 6 0v10M7 21h10M12 8V3" stroke-linecap="round"/></svg>Servicios</button>
+    <button data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke-linecap="round"/></svg>Ajustes</button>
+  </nav>
+</div>
+
+<div class="velo" id="velo" aria-hidden="true">
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="h-tit">
+    <div class="asa"></div>
+    <div class="hc"><h3 id="h-tit"></h3><button id="h-cerrar" aria-label="Cerrar">×</button></div>
+    <div id="h-cuerpo"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../config.js"></script>
+<script src="../js/api.js"></script>
+<script>
+{
+const API = window.AbaruAPI, A = API.admin, U = API.util;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plata = n => "$" + Number(n || 0).toLocaleString("es-UY");
+const dur = m => m < 60 ? `${m} min` : `${Math.floor(m/60)} h${m%60 ? " " + m%60 : ""}`;
+const aMin = U.aMin, hhmm = s => String(s).slice(11, 16), dkey = s => String(s).slice(0, 10);
+const aHora = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+const fecha = s => U.leerFecha(s);
+const sumar = (iso, n) => { const d = fecha(iso); d.setDate(d.getDate() + n); return U.fd(d); };
+const hoyIso = () => U.fd(new Date());
+const largoDia = iso => { const d = fecha(iso); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+const cortoDia = iso => { const d = fecha(iso); return `${DIAS[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}`; };
+const lunes = iso => { const d = fecha(iso); return sumar(iso, -((d.getDay() + 6) % 7)); };
+const foto = f => !f ? "" : /^(https?:|data:|\/)/.test(f) ? f : "../" + f;
+const FOTOS = [1,2,3,4,5,6].map(i => `img/trabajos/trabajo-${i}.jpg`);
+// celular uruguayo → formato de WhatsApp (598…)
+const waNum = t => { let d = U.soloDig(t); if (d.startsWith("00")) d = d.slice(2); if (d.length === 9 && d[0] === "0") d = "598" + d.slice(1); else if (d.length === 8 && d[0] === "9") d = "598" + d; return d; };
+const wa = (tel, txt) => `https://wa.me/${waNum(tel)}?text=${encodeURIComponent(txt)}`;
+const ESTADOS = { pendiente:"Nuevo", confirmada:"Confirmado", completada:"Hecho", cancelada:"Cancelado" };
+
+const st = { tab:"agenda", dia:hoyIso(), semana:lunes(hoyIso()), ajustes:{}, horarios:[], servicios:[], semRes:[], semBlo:[], todas:[], bloqs:[], filtro:"nuevos", cargado:false };
+
+/* ---------- utilidades de interfaz ---------- */
+let tToast;
+function toast(msg, mal) { const t = $("#toast"); t.textContent = msg; t.classList.toggle("mal", !!mal); t.classList.add("on"); clearTimeout(tToast); tToast = setTimeout(() => t.classList.remove("on"), 2800); }
+async function intento(fn, okMsg) {
+  try { const r = await fn(); if (okMsg) toast(okMsg); return r ?? true; }
+  catch (e) { if (e.code === "SESION") { mostrarLogin(e.message); return false; } toast(e.message, true); console.error(e); return false; }
+}
+function abrirHoja(titulo, html, alAbrir) {
+  $("#h-tit").textContent = titulo; $("#h-cuerpo").innerHTML = html;
+  $("#velo").classList.add("on"); $("#velo").setAttribute("aria-hidden", "false"); document.body.classList.add("bloq");
+  alAbrir?.($("#h-cuerpo"));
+  setTimeout(() => $("#h-cerrar").focus(), 60);
+}
+function cerrarHoja() { $("#velo").classList.remove("on"); $("#velo").setAttribute("aria-hidden", "true"); document.body.classList.remove("bloq"); }
+$("#h-cerrar").onclick = cerrarHoja;
+$("#velo").addEventListener("click", e => { if (e.target === $("#velo")) cerrarHoja(); });
+addEventListener("keydown", e => { if (e.key === "Escape") cerrarHoja(); });
+const ocupado = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.txt = btn.textContent; btn.textContent = txt || "Guardando…"; btn.disabled = true; } else { btn.textContent = btn.dataset.txt || btn.textContent; btn.disabled = false; } };
+
+/* ---------- datos ---------- */
+async function cargarBase() {
+  const [a, h, s] = await Promise.all([A.ajustes(), A.horarios(), A.servicios()]);
+  st.ajustes = a; st.horarios = h; st.servicios = s;
+}
+async function cargarSemana() {
+  const desde = st.semana, hasta = sumar(st.semana, 7);
+  const [r, b] = await Promise.all([A.reservas(desde, hasta), A.bloqueos(desde, hasta)]);
+  st.semRes = r; st.semBlo = b;
+}
+async function cargarTodas() {
+  const h = hoyIso();
+  const [r, b] = await Promise.all([A.reservas(sumar(h, -180), sumar(h, 400)), A.bloqueos(sumar(h, -1), sumar(h, 400))]);
+  st.todas = r; st.bloqs = b;
+  const n = r.filter(x => x.estado === "pendiente" && x.fin >= U.fh(new Date())).length;
+  $("#badge").hidden = !n; $("#badge").textContent = n;
+}
+async function refrescar() {
+  await Promise.all([cargarSemana(), cargarTodas()]);
+  render();
+}
+
+/* ---------- ingreso ---------- */
+function mostrarLogin(msg) {
+  $("#app").hidden = true; $("#login").hidden = false; $("#pista").hidden = API.modo !== "demo";
+  $("#l-err").textContent = msg || ""; cerrarHoja();
+  setTimeout(() => $("#l-email").focus(), 50);
+}
+async function entrarApp() {
+  $("#login").hidden = true; $("#app").hidden = false; $("#demo-b").hidden = API.modo !== "demo";
+  $("#quien").textContent = API.sesion()?.email || "";
+  $("#vista").innerHTML = `<div class="cargando"><span class="spin"></span></div>`;
+  const ok = await intento(async () => { await cargarBase(); await refrescar(); });
+  if (ok) st.cargado = true;
+}
+$("#f-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const b = $("#l-btn"); ocupado(b, true, "Entrando…"); $("#l-err").textContent = "";
+  try { await API.entrar($("#l-email").value, $("#l-clave").value); $("#l-clave").value = ""; await entrarApp(); }
+  catch (err) { $("#l-err").textContent = err.message; }
+  ocupado(b, false);
+});
+$("#salir").onclick = async () => { await API.salir(); mostrarLogin(); };
+$("#reset-demo").onclick = async () => { if (!confirm("¿Volver a los datos de ejemplo? Se borra lo que cargaste en la demo.")) return; API.reiniciarDemo(); await cargarBase(); await refrescar(); toast("Demo reiniciada"); };
+
+/* ---------- navegación ---------- */
+$$(".tabs button").forEach(b => b.onclick = () => { st.tab = b.dataset.tab; render(); scrollTo({ top:0 }); });
+function render() {
+  $$(".tabs button").forEach(b => b.dataset.tab === st.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  ({ agenda:vAgenda, turnos:vTurnos, bloqueos:vBloqueos, servicios:vServicios, ajustes:vAjustes })[st.tab]();
+}
+
+/* =========================================================
+   AGENDA
+   ========================================================= */
+const franjasDe = iso => st.horarios.filter(h => h.dia === fecha(iso).getDay()).map(h => [aMin(h.inicio), aMin(h.fin)]).sort((a, b) => a[0] - b[0]);
+function recortar(x, iso) { // minutos del día que ocupa un rango (puede venir de días anteriores)
+  const ini = iso + "T00:00:00", fin = sumar(iso, 1) + "T00:00:00";
+  if (x.fin <= ini || x.inicio >= fin) return null;
+  return [x.inicio < ini ? 0 : aMin(hhmm(x.inicio)), x.fin >= fin ? 1440 : aMin(hhmm(x.fin))];
+}
+function lineaDia(iso, res, blo) {
+  const fr = franjasDe(iso), its = [];
+  const act = res.filter(r => dkey(r.inicio) === iso && r.estado !== "cancelada");
+  act.forEach(r => { const [a, b] = recortar(r, iso); its.push({ tipo:"res", a, b, r, fuera:!fr.some(([fa, fb]) => a >= fa && b <= fb) }); });
+  blo.forEach(x => { const c = recortar(x, iso); if (c) its.push({ tipo:"blo", a:c[0], b:c[1], x }); });
+  const ocup = its.map(i => [i.a, i.b]).sort((p, q) => p[0] - q[0]);
+  const paso = st.ajustes.intervalo_min || 30;
+  for (const [fa, fb] of fr) {
+    let c = fa;
+    for (const [oa, ob] of ocup) { if (ob <= c || oa >= fb) continue; if (oa - c >= paso) its.push({ tipo:"libre", a:c, b:Math.min(oa, fb) }); c = Math.max(c, ob); }
+    if (fb - c >= paso) its.push({ tipo:"libre", a:c, b:fb });
+  }
+  return its.sort((p, q) => p.a - q.a || (p.tipo === "libre") - (q.tipo === "libre"));
+}
+function vAgenda() {
+  const h = hoyIso(), dias = [...Array(7)].map((_, i) => sumar(st.semana, i));
+  const m1 = fecha(dias[0]), m2 = fecha(dias[6]);
+  const mesTxt = m1.getMonth() === m2.getMonth() ? `${MESES[m1.getMonth()]} ${m1.getFullYear()}` : `${MESES[m1.getMonth()].slice(0,3)} – ${MESES[m2.getMonth()].slice(0,3)} ${m2.getFullYear()}`;
+  const tira = dias.map(d => {
+    const rs = st.semRes.filter(r => dkey(r.inicio) === d && r.estado !== "cancelada");
+    const todoBloq = st.semBlo.some(b => { const c = recortar(b, d); return c && c[0] === 0 && c[1] === 1440; });
+    return `<button class="dia ${d === h ? "hoy" : ""} ${!franjasDe(d).length ? "cerrado" : ""} ${todoBloq ? "bloq" : ""}" data-dia="${d}" aria-pressed="${d === st.dia}" aria-label="${largoDia(d)}, ${rs.length} turnos">
+      ${DIAS[fecha(d).getDay()].slice(0,2)}<b>${fecha(d).getDate()}</b><span class="pt">${rs.slice(0,4).map(r => `<i class="${r.estado === "pendiente" ? "p" : ""}"></i>`).join("")}</span></button>`;
+  }).join("");
+
+  const its = lineaDia(st.dia, st.semRes, st.semBlo);
+  const turnos = its.filter(i => i.tipo === "res"), libres = its.filter(i => i.tipo === "libre");
+  const ahoraMin = st.dia === h ? new Date().getHours() * 60 + new Date().getMinutes() : null;
+  const minLibres = st.dia < h ? 0 : libres.reduce((t, i) => t + Math.max(0, i.b - Math.max(i.a, ahoraMin ?? 0)), 0), caja = turnos.reduce((t, i) => t + (i.r.total || 0), 0);
+  const prox = st.todas.find(r => r.estado !== "cancelada" && r.inicio >= U.fh(new Date()));
+  let linea = "", puesta = ahoraMin === null;
+  for (const i of its) {
+    if (!puesta && i.a >= ahoraMin) { linea += `<div class="ahora">Ahora · ${aHora(ahoraMin)}</div>`; puesta = true; }
+    const pasado = ahoraMin !== null && i.b <= ahoraMin || st.dia < h;
+    if (i.tipo === "res") {
+      const r = i.r;
+      linea += `<button class="it ${r.estado === "pendiente" ? "pend" : ""} ${r.estado === "completada" || pasado ? "hecha" : ""} ${i.fuera ? "fuera" : ""}" data-res="${esc(r.id)}">
+        <span class="h"><b>${aHora(i.a)}</b>${aHora(i.b)}</span>
+        <span class="t"><b>${esc(r.nombre)}</b><small>${esc(r.servicios)}${i.fuera ? " · fuera de horario" : ""}</small></span>
+        <span class="chip ${r.estado}">${ESTADOS[r.estado]}</span></button>`;
+    } else if (i.tipo === "blo") {
+      const todo = i.a === 0 && i.b === 1440;
+      linea += `<button class="it blo" data-blo="${i.x.id}"><span class="h"><b>${todo ? "Todo" : aHora(i.a)}</b>${todo ? "el día" : aHora(i.b)}</span>
+        <span class="t"><b>Bloqueado</b><small>${esc(i.x.motivo || "Sin motivo")}</small></span><span class="chip completada">Quitar</span></button>`;
+    } else if (!pasado) {
+      linea += `<div class="it libre"><span class="h"><b>${aHora(i.a)}</b>${aHora(i.b)}</span>
+        <span class="t"><b>Libre · ${dur(i.b - i.a)}</b><small>Las clientas pueden reservar acá</small></span>
+        <span class="acc"><button class="btn btn-b btn-s" data-nuevo="${aHora(i.a)}">+ Turno</button><button class="btn btn-b btn-s" data-bloquear="${aHora(i.a)}-${aHora(i.b)}">Bloquear</button></span></div>`;
+    }
+  }
+  if (!puesta) linea += `<div class="ahora">Ahora · ${aHora(ahoraMin)}</div>`;
+  const cerrado = !franjasDe(st.dia).length;
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Agenda</h2><div class="acc"><button class="btn btn-b btn-s" data-bloquear="dia">Bloquear día</button><button class="btn btn-r btn-s" data-nuevo="">+ Turno</button></div></div>
+    <p class="mes-t"><span>${mesTxt}</span>${st.dia !== h ? `<button data-hoy>Ir a hoy</button>` : ""}</p>
+    <div class="semana"><button class="flecha" data-sem="-1" aria-label="Semana anterior">‹</button><div class="dias">${tira}</div><button class="flecha" data-sem="1" aria-label="Semana siguiente">›</button></div>
+    <div class="resumen"><div><b>${turnos.length}</b><small>turno${turnos.length === 1 ? "" : "s"}</small></div><div><b>${dur(minLibres) || "0"}</b><small>libre</small></div><div><b>${plata(caja)}</b><small>del día</small></div></div>
+    <p class="grupo">${largoDia(st.dia)}${st.dia === h ? " · hoy" : ""}</p>
+    <div class="linea">${linea || ""}${!its.length ? `<div class="vacio">${cerrado ? "Este día no atendés (según tu horario semanal)." : "Nada para este día."}</div>` : ""}</div>
+    ${!turnos.length && prox && st.dia === h ? `<p class="grupo">Tu próximo turno</p><button class="it ${prox.estado === "pendiente" ? "pend" : ""}" data-res="${esc(prox.id)}"><span class="h"><b>${hhmm(prox.inicio)}</b>${cortoDia(dkey(prox.inicio))}</span><span class="t"><b>${esc(prox.nombre)}</b><small>${esc(prox.servicios)}</small></span><span class="chip ${prox.estado}">${ESTADOS[prox.estado]}</span></button>` : ""}`;
+}
+$("#vista").addEventListener("click", async e => {
+  const t = e.target.closest("button,[data-res]"); if (!t) return;
+  if (t.dataset.dia) { st.dia = t.dataset.dia; vAgenda(); }
+  if (t.dataset.sem) { st.semana = sumar(st.semana, 7 * +t.dataset.sem); st.dia = st.semana <= hoyIso() && hoyIso() < sumar(st.semana, 7) ? hoyIso() : st.semana; await intento(cargarSemana); vAgenda(); }
+  if (t.hasAttribute("data-hoy")) { st.dia = hoyIso(); const l = lunes(st.dia); if (l !== st.semana) { st.semana = l; await intento(cargarSemana); } vAgenda(); }
+  if (t.dataset.res) hojaReserva(t.dataset.res);
+  if (t.dataset.blo) hojaVerBloqueo(+t.dataset.blo || t.dataset.blo);
+  if (t.dataset.nuevo !== undefined) hojaNuevoTurno(st.tab === "agenda" ? st.dia : hoyIso(), t.dataset.nuevo);
+  if (t.dataset.bloquear !== undefined) {
+    const v = t.dataset.bloquear, d = st.tab === "agenda" ? st.dia : hoyIso();
+    if (v === "dia") hojaBloqueo({ modo:"dia", desde:d });
+    else if (v.includes("-")) { const [a, b] = v.split("-"); hojaBloqueo({ modo:"horas", desde:d, ha:a, hb:b }); }
+    else hojaBloqueo({ modo:"horas", desde:d });
+  }
+  if (t.dataset.filtro) { st.filtro = t.dataset.filtro; vTurnos(); }
+  if (t.dataset.serv !== undefined) hojaServicio(t.dataset.serv ? st.servicios.find(s => String(s.id) === t.dataset.serv) : null);
+});
+
+/* ---------- detalle de un turno ---------- */
+const buscarRes = id => st.semRes.find(r => r.id === id) || st.todas.find(r => r.id === id);
+function msgCliente(r, tipo) {
+  const n = String(r.nombre).split(" ")[0], cuando = `${largoDia(dkey(r.inicio))} a las ${hhmm(r.inicio)} hs`;
+  if (tipo === "confirmar") return `¡Hola ${n}! Te confirmo tu turno en ABARU 💅\n\n${r.servicios}\n${cuando}\n📍 ${st.ajustes.direccion || ""}\n\n¡Te espero!`;
+  if (tipo === "recordar") return `¡Hola ${n}! Te recuerdo tu turno en ABARU 💅\n${cuando}\n\nCualquier cosa avisame. ¡Nos vemos!`;
+  if (tipo === "cancelar") return `Hola ${n}, te escribo por tu turno del ${cuando}. Lamentablemente no voy a poder atenderte en ese horario. ¿Te queda bien otro día? Podés elegir en la web 💗`;
+  return `¡Hola ${n}! `;
+}
+function hojaReserva(id) {
+  const r = buscarRes(id); if (!r) return;
+  const futuro = r.fin > U.fh(new Date()), activa = r.estado !== "cancelada";
+  abrirHoja(r.nombre, `
+    <p style="margin:-8px 0 12px"><span class="chip ${r.estado}">${ESTADOS[r.estado]}</span> ${r.origen === "manual" ? `<span class="chip manual">Cargado por vos</span>` : ""}</p>
+    <div class="det">
+      <div><span>Servicio</span><b>${esc(r.servicios)}</b></div>
+      <div><span>Día</span><b>${largoDia(dkey(r.inicio))}</b></div>
+      <div><span>Hora</span><b>${hhmm(r.inicio)} – ${hhmm(r.fin)} (${dur(r.minutos)})</b></div>
+      <div><span>Total</span><b>${plata(r.total)}${r.sena ? ` · seña ${plata(r.sena)}` : ""}</b></div>
+      ${r.telefono ? `<div><span>Celular</span><b><a href="tel:${esc(U.soloDig(r.telefono))}">${esc(r.telefono)}</a></b></div>` : ""}
+      ${r.origen === "web" ? `<div><span>Reservó</span><b>${new Date(r.creada).toLocaleString("es-UY", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })}</b></div>` : ""}
+    </div>
+    ${r.nota ? `<div class="nota-c">${esc(r.nota)}</div>` : ""}
+    ${r.inspo?.length ? `<p class="grupo" style="margin-top:4px">Inspo que eligió</p><div class="inspo">${r.inspo.map(s => `<i style="background-image:url('${esc(foto(s))}')"></i>`).join("")}</div>` : ""}
+    <div class="acciones">
+      ${activa && futuro && r.estado === "pendiente" && r.telefono ? `<a class="btn btn-w btn-full" href="${esc(wa(r.telefono, msgCliente(r, "confirmar")))}" target="_blank" rel="noopener" data-estado="confirmada">Confirmar y avisar por WhatsApp</a>` : ""}
+      ${activa && futuro && r.estado === "pendiente" ? `<button class="btn btn-r btn-full" data-estado="confirmada">Marcar confirmado</button>` : ""}
+      ${activa && futuro && r.estado === "confirmada" && r.telefono ? `<a class="btn btn-w btn-full" href="${esc(wa(r.telefono, msgCliente(r, "recordar")))}" target="_blank" rel="noopener">Mandar recordatorio</a>` : ""}
+      ${activa && !futuro && r.estado !== "completada" ? `<button class="btn btn-r btn-full" data-estado="completada">Marcar como hecho</button>` : ""}
+      ${activa ? `<div class="dos"><button class="btn btn-b" data-mover>Cambiar hora</button>${r.telefono ? `<a class="btn btn-b" href="${esc(wa(r.telefono, msgCliente(r)))}" target="_blank" rel="noopener">WhatsApp</a>` : `<span></span>`}</div>` : ""}
+      ${activa ? `<button class="btn btn-x btn-full" data-estado="cancelada">Cancelar turno (libera el horario)</button>` : `<button class="btn btn-b btn-full" data-estado="pendiente">Reactivar turno</button>`}
+      <div id="mover" hidden>
+        <div class="fila" style="margin-top:8px"><label class="campo">Día<input type="date" id="m-dia" value="${dkey(r.inicio)}"></label><label class="campo">Hora<input type="time" id="m-hora" step="300" value="${hhmm(r.inicio)}"></label></div>
+        <button class="btn btn-r btn-full" data-guardar-mover>Guardar nuevo horario</button>
+      </div>
+      <p class="err" id="h-err"></p>
+    </div>`, c => {
+    c.onclick = async e => {
+      const b = e.target.closest("[data-estado],[data-mover],[data-guardar-mover]"); if (!b) return;
+      if (b.hasAttribute("data-mover")) { $("#mover").hidden = !$("#mover").hidden; return; }
+      if (b.hasAttribute("data-guardar-mover")) {
+        const ini = `${$("#m-dia").value}T${$("#m-hora").value}:00`; if (!$("#m-dia").value || !$("#m-hora").value) return;
+        const fin = U.fh(new Date(fecha(ini).getTime() + r.minutos * 60e3));
+        ocupado(b, true);
+        const ok = await intento(() => A.actualizarReserva(r.id, { inicio:ini, fin }), "Horario cambiado");
+        ocupado(b, false);
+        if (ok) { cerrarHoja(); st.dia = dkey(ini); st.semana = lunes(st.dia); await intento(refrescar); }
+        return;
+      }
+      const nuevo = b.dataset.estado;
+      if (nuevo === "cancelada" && !confirm(`¿Cancelar el turno de ${r.nombre}? El horario vuelve a quedar libre en la web.`)) { e.preventDefault(); return; }
+      const ok = await intento(() => A.actualizarReserva(r.id, { estado:nuevo }), { confirmada:"Turno confirmado", completada:"¡Listo!", cancelada:"Turno cancelado", pendiente:"Turno reactivado" }[nuevo]);
+      if (!ok) return;
+      await intento(refrescar);
+      if (nuevo === "cancelada" && r.telefono && futuro) {
+        abrirHoja("Turno cancelado", `<p style="margin-bottom:14px;color:var(--gris)">El horario ya está libre otra vez. ¿Le avisás a ${esc(r.nombre.split(" ")[0])}?</p>
+          <div class="acciones"><a class="btn btn-w btn-full" href="${esc(wa(r.telefono, msgCliente(r, "cancelar")))}" target="_blank" rel="noopener">Avisarle por WhatsApp</a><button class="btn btn-b btn-full" onclick="document.getElementById('h-cerrar').click()">Ahora no</button></div>`);
+      } else cerrarHoja();
+    };
+  });
+}
+
+/* ---------- turno nuevo (cargado por ella) ---------- */
+function hojaNuevoTurno(dia, hora) {
+  const sel = new Set();
+  abrirHoja("Nuevo turno", `
+    <form id="f-nt" novalidate>
+      <p class="grupo" style="margin-top:0">Servicio</p>
+      <div class="ops" id="nt-ops">${st.servicios.filter(s => s.activo).map(s => `<button type="button" data-s="${s.id}" aria-pressed="false">${esc(s.nombre)}</button>`).join("")}</div>
+      <div class="fila"><label class="campo">Día<input type="date" id="nt-dia" value="${dia}" required></label><label class="campo">Hora<input type="time" id="nt-hora" step="300" value="${hora || ""}" required></label></div>
+      <div class="fila"><label class="campo">Duración (min)<input type="number" id="nt-min" min="5" step="5" inputmode="numeric" value="60"></label><label class="campo">Total ($)<input type="number" id="nt-tot" min="0" inputmode="numeric" value="0"></label></div>
+      <label class="campo">Nombre<input id="nt-nombre" autocomplete="off" required></label>
+      <label class="campo">Celular (opcional)<input id="nt-tel" type="tel" autocomplete="off"></label>
+      <label class="campo">Nota (opcional)<textarea id="nt-nota"></textarea></label>
+      <button class="btn btn-r btn-full" id="nt-btn">Agendar turno</button>
+      <p class="err" id="nt-err"></p>
+    </form>`, c => {
+    $("#nt-ops").onclick = e => {
+      const b = e.target.closest("[data-s]"); if (!b) return;
+      const id = +b.dataset.s || b.dataset.s; sel.has(id) ? sel.delete(id) : sel.add(id); b.setAttribute("aria-pressed", sel.has(id));
+      const ss = st.servicios.filter(s => sel.has(s.id));
+      if (ss.length) { $("#nt-min").value = ss.reduce((t, s) => t + s.minutos, 0); $("#nt-tot").value = ss.reduce((t, s) => t + s.precio, 0); }
+    };
+    $("#f-nt").onsubmit = async e => {
+      e.preventDefault();
+      const nombre = $("#nt-nombre").value.trim(), d = $("#nt-dia").value, h = $("#nt-hora").value, min = +$("#nt-min").value;
+      if (!nombre || !d || !h || !(min >= 5)) { $("#nt-err").textContent = "Completá servicio, día, hora y nombre."; return; }
+      const ss = st.servicios.filter(s => sel.has(s.id)), ini = `${d}T${h}:00`;
+      const o = { inicio:ini, fin:U.fh(new Date(fecha(ini).getTime() + min * 60e3)), servicio_ids:ss.map(s => s.id), servicios:ss.map(s => s.nombre).join(" + ") || "Turno",
+        minutos:min, total:+$("#nt-tot").value || 0, sena:ss.reduce((t, s) => t + (s.sena || 0), 0), nombre, telefono:$("#nt-tel").value.trim(), nota:$("#nt-nota").value.trim(), estado:"confirmada", origen:"manual" };
+      ocupado($("#nt-btn"), true);
+      try { await A.crearReserva(o); toast("Turno agendado"); cerrarHoja(); st.dia = d; st.semana = lunes(d); await intento(refrescar); }
+      catch (err) { if (err.code === "SESION") return mostrarLogin(err.message); $("#nt-err").textContent = err.code === "OCUPADO" ? "Ese horario se pisa con otro turno." : err.message; }
+      ocupado($("#nt-btn"), false);
+    };
+    setTimeout(() => $("#nt-ops button")?.focus(), 80);
+  });
+}
+
+/* =========================================================
+   TURNOS
+   ========================================================= */
+function vTurnos() {
+  const ahora = U.fh(new Date());
+  const F = {
+    nuevos: r => r.estado === "pendiente" && r.fin >= ahora,
+    proximos: r => r.estado !== "cancelada" && r.fin >= ahora,
+    pasados: r => r.estado !== "cancelada" && r.fin < ahora,
+    cancelados: r => r.estado === "cancelada",
+  };
+  const n = k => st.todas.filter(F[k]).length;
+  let lista = st.todas.filter(F[st.filtro]);
+  if (st.filtro === "pasados" || st.filtro === "cancelados") lista = lista.reverse();
+  let html = "", ult = "";
+  for (const r of lista) {
+    const d = dkey(r.inicio);
+    if (d !== ult) { html += `<p class="grupo">${largoDia(d)}${d === hoyIso() ? " · hoy" : ""}</p>`; ult = d; }
+    html += `<button class="it ${r.estado === "pendiente" ? "pend" : ""} ${r.estado === "completada" ? "hecha" : ""}" data-res="${esc(r.id)}" style="margin-bottom:8px">
+      <span class="h"><b>${hhmm(r.inicio)}</b>${hhmm(r.fin)}</span><span class="t"><b>${esc(r.nombre)}</b><small>${esc(r.servicios)} · ${plata(r.total)}</small></span>
+      <span class="chip ${r.estado}">${ESTADOS[r.estado]}</span></button>`;
+  }
+  const vacios = { nuevos:"No hay turnos nuevos para confirmar. 🎉", proximos:"No hay turnos próximos.", pasados:"Todavía no hay turnos pasados.", cancelados:"No hay turnos cancelados." };
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Turnos</h2><div class="acc"><button class="btn btn-r btn-s" data-nuevo="">+ Turno</button></div></div>
+    <div class="seg">${[["nuevos","Nuevos"],["proximos","Próximos"],["pasados","Pasados"],["cancelados","Cancelados"]].map(([k, t]) => `<button data-filtro="${k}" aria-pressed="${st.filtro === k}">${t}<span>${n(k)}</span></button>`).join("")}</div>
+    ${st.filtro === "nuevos" && lista.length ? `<p class="ayuda" style="margin:-4px 4px 12px">Reservaron desde la web. El horario ya está apartado; confirmales por WhatsApp.</p>` : ""}
+    <div>${html || `<div class="vacio">${vacios[st.filtro]}</div>`}</div>`;
+}
+
+/* =========================================================
+   BLOQUEOS
+   ========================================================= */
+function textoBloqueo(b) {
+  const i = dkey(b.inicio), f = dkey(b.fin), hi = hhmm(b.inicio), hf = hhmm(b.fin);
+  if (hi === "00:00" && hf === "00:00") { const ult = sumar(f, -1); return ult === i ? `${largoDia(i)} · todo el día` : `Del ${cortoDia(i)} al ${cortoDia(ult)} · días completos`; }
+  return i === f ? `${largoDia(i)} · ${hi} a ${hf}` : `${cortoDia(i)} ${hi} → ${cortoDia(f)} ${hf}`;
+}
+function vBloqueos() {
+  const futuros = st.bloqs.filter(b => b.fin > U.fh(new Date()));
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Bloqueos</h2><div class="acc"><button class="btn btn-r btn-s" data-bloquear="">+ Bloquear</button></div></div>
+    <p class="ayuda" style="margin:-4px 4px 14px">Horas o días en que no querés o no podés atender. En la web no aparecen como disponibles.</p>
+    <div class="caja">${futuros.length ? futuros.map(b => `<button class="fila-l" data-blo="${b.id}"><span class="t"><b>${esc(textoBloqueo(b))}</b><small>${esc(b.motivo || "Sin motivo")}</small></span><span class="chip completada">Quitar</span></button>`).join("")
+      : `<div class="vacio">No tenés bloqueos próximos.</div>`}</div>
+    <div class="caja"><h3>Atajos</h3><div class="acciones">
+      <button class="btn btn-b btn-full" data-bloquear="dia">Bloquear un día completo</button>
+      <button class="btn btn-b btn-full" data-atajo="vacaciones">Bloquear varios días (vacaciones)</button></div></div>`;
+  $("[data-atajo]").onclick = () => hojaBloqueo({ modo:"varios", desde:hoyIso() });
+}
+function hojaBloqueo({ modo = "horas", desde = hoyIso(), ha = "", hb = "" } = {}) {
+  const fr = franjasDe(desde);
+  ha = ha || (fr[0] ? aHora(fr[0][0]) : "09:00"); hb = hb || (fr.length ? aHora(fr[fr.length - 1][1]) : "19:00");
+  let confirmado = false;
+  abrirHoja("Bloquear", `
+    <form id="f-b" novalidate>
+      <div class="ops" id="b-modo">${[["horas","Unas horas"],["dia","Día completo"],["varios","Varios días"]].map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === modo}">${t}</button>`).join("")}</div>
+      <div class="fila"><label class="campo"><span id="b-l1">Día</span><input type="date" id="b-d1" value="${desde}"></label><label class="campo" id="b-c2"><span>Hasta (inclusive)</span><input type="date" id="b-d2" value="${desde}"></label></div>
+      <div class="fila" id="b-hs"><label class="campo">Desde<input type="time" id="b-h1" step="300" value="${ha}"></label><label class="campo">Hasta<input type="time" id="b-h2" step="300" value="${hb}"></label></div>
+      <label class="campo">Motivo (solo lo ves vos)<input id="b-mot" placeholder="Ej: médico, vacaciones, curso…" maxlength="120"></label>
+      <div id="b-aviso"></div>
+      <button class="btn btn-r btn-full" id="b-btn">Bloquear</button>
+      <p class="err" id="b-err"></p>
+    </form>`, () => {
+    const pintar = () => {
+      $("#b-c2").hidden = modo !== "varios"; $("#b-hs").hidden = modo !== "horas"; $("#b-l1").textContent = modo === "varios" ? "Desde" : "Día";
+      $$("#b-modo button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === modo));
+      confirmado = false; $("#b-aviso").innerHTML = ""; $("#b-btn").textContent = "Bloquear";
+    };
+    pintar();
+    $("#b-modo").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { modo = b.dataset.m; pintar(); } };
+    $("#f-b").oninput = () => { confirmado = false; $("#b-aviso").innerHTML = ""; $("#b-btn").textContent = "Bloquear"; };
+    $("#f-b").onsubmit = async e => {
+      e.preventDefault();
+      const d1 = $("#b-d1").value, d2 = modo === "varios" ? $("#b-d2").value : d1;
+      if (!d1 || !d2 || d2 < d1) { $("#b-err").textContent = "Revisá las fechas."; return; }
+      const ini = modo === "horas" ? `${d1}T${$("#b-h1").value}:00` : `${d1}T00:00:00`;
+      const fin = modo === "horas" ? `${d1}T${$("#b-h2").value}:00` : `${sumar(d2, 1)}T00:00:00`;
+      if (fin <= ini) { $("#b-err").textContent = "La hora de fin tiene que ser después del inicio."; return; }
+      $("#b-err").textContent = "";
+      if (!confirmado) { // ¿hay clientas en ese rango?
+        const rs = await intento(() => A.reservas(sumar(d1, -1), sumar(d2, 1))); if (rs === false) return;
+        const pisan = rs.filter(r => r.estado !== "cancelada" && r.inicio < fin && ini < r.fin);
+        if (pisan.length) {
+          confirmado = true; $("#b-btn").textContent = "Bloquear igual";
+          $("#b-aviso").innerHTML = `<div class="aviso"><b>Ojo: ${pisan.length === 1 ? "hay 1 turno" : `hay ${pisan.length} turnos`} en ese rango.</b> El bloqueo no los cancela; avisales y cancelalos desde la agenda.<ul>${pisan.map(r => `<li>${cortoDia(dkey(r.inicio))} ${hhmm(r.inicio)} · ${esc(r.nombre)}</li>`).join("")}</ul></div>`;
+          return;
+        }
+      }
+      ocupado($("#b-btn"), true);
+      const ok = await intento(() => A.crearBloqueo({ inicio:ini, fin, motivo:$("#b-mot").value.trim() }), "Bloqueado");
+      ocupado($("#b-btn"), false);
+      if (ok) { cerrarHoja(); await intento(refrescar); }
+    };
+  });
+}
+function hojaVerBloqueo(id) {
+  const b = st.semBlo.find(x => x.id === id) || st.bloqs.find(x => x.id === id); if (!b) return;
+  abrirHoja("Bloqueo", `<div class="det"><div><span>Cuándo</span><b>${esc(textoBloqueo(b))}</b></div><div><span>Motivo</span><b>${esc(b.motivo || "—")}</b></div></div>
+    <div class="acciones"><button class="btn btn-x btn-full" id="qb">Quitar bloqueo (vuelve a estar disponible)</button></div>`, () => {
+    $("#qb").onclick = async () => { ocupado($("#qb"), true, "Quitando…"); const ok = await intento(() => A.borrarBloqueo(b.id), "Bloqueo quitado"); if (ok) { cerrarHoja(); await intento(refrescar); } else ocupado($("#qb"), false); };
+  });
+}
+
+/* =========================================================
+   SERVICIOS
+   ========================================================= */
+function vServicios() {
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Servicios</h2><div class="acc"><button class="btn btn-r btn-s" data-serv="">+ Nuevo</button></div></div>
+    <p class="ayuda" style="margin:-4px 4px 14px">Lo que cambies acá se ve al instante en la web. La duración define qué horarios se ofrecen.</p>
+    <div class="caja">${st.servicios.length ? st.servicios.map(s => `
+      <button class="fila-l ${s.activo ? "" : "off"}" data-serv="${s.id}"><span class="ft" style="background-image:url('${esc(foto(s.foto))}')"></span>
+        <span class="t"><b>${esc(s.nombre)}</b><small>${dur(s.minutos)}${s.sena ? ` · seña ${plata(s.sena)}` : ""}${s.activo ? "" : " · oculto"}</small></span><span class="pr">${plata(s.precio)}</span></button>`).join("")
+      : `<div class="vacio">Todavía no hay servicios.</div>`}</div>`;
+}
+function hojaServicio(s) {
+  const n = s || { nombre:"", descripcion:"", minutos:60, precio:0, sena:0, foto:FOTOS[0], orden:(st.servicios.at(-1)?.orden || 0) + 1, activo:true };
+  let fotoSel = n.foto;
+  abrirHoja(s ? "Editar servicio" : "Nuevo servicio", `
+    <form id="f-s" novalidate>
+      <label class="campo">Nombre<input id="s-nombre" value="${esc(n.nombre)}" maxlength="80" required></label>
+      <label class="campo">Descripción corta<input id="s-desc" value="${esc(n.descripcion)}" maxlength="140"></label>
+      <div class="fila3"><label class="campo">Precio ($)<input type="number" id="s-precio" min="0" inputmode="numeric" value="${n.precio}"></label>
+        <label class="campo">Duración (min)<input type="number" id="s-min" min="5" step="5" inputmode="numeric" value="${n.minutos}"></label>
+        <label class="campo">Seña ($)<input type="number" id="s-sena" min="0" inputmode="numeric" value="${n.sena}"></label></div>
+      <p class="grupo" style="margin-top:2px">Foto</p>
+      <div class="fotos" id="s-fotos">${FOTOS.map(f => `<button type="button" data-f="${f}" aria-pressed="${f === fotoSel}" style="background-image:url('${esc(foto(f))}')" aria-label="Foto"></button>`).join("")}</div>
+      <label class="campo">Orden en la lista<input type="number" id="s-orden" inputmode="numeric" value="${n.orden}"></label>
+      <label class="sw">Visible en la web<input type="checkbox" id="s-activo" ${n.activo ? "checked" : ""}></label>
+      <div class="acciones"><button class="btn btn-r btn-full" id="s-btn">Guardar</button>${s ? `<button type="button" class="btn btn-x btn-full" id="s-borrar">Eliminar servicio</button>` : ""}</div>
+      <p class="err" id="s-err"></p>
+    </form>`, () => {
+    $("#s-fotos").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; fotoSel = b.dataset.f; $$("#s-fotos button").forEach(x => x.setAttribute("aria-pressed", x === b)); };
+    $("#f-s").onsubmit = async e => {
+      e.preventDefault();
+      const o = { nombre:$("#s-nombre").value.trim(), descripcion:$("#s-desc").value.trim(), precio:Math.max(0, +$("#s-precio").value || 0), minutos:+$("#s-min").value,
+        sena:Math.max(0, +$("#s-sena").value || 0), foto:fotoSel, orden:+$("#s-orden").value || 0, activo:$("#s-activo").checked };
+      if (!o.nombre || !(o.minutos >= 5)) { $("#s-err").textContent = "Poné un nombre y una duración de al menos 5 minutos."; return; }
+      if (s) o.id = s.id;
+      ocupado($("#s-btn"), true);
+      const ok = await intento(() => A.guardarServicio(o), "Servicio guardado");
+      ocupado($("#s-btn"), false);
+      if (ok) { st.servicios = await A.servicios(); cerrarHoja(); vServicios(); }
+    };
+    $("#s-borrar") && ($("#s-borrar").onclick = async () => {
+      if (!confirm(`¿Eliminar "${s.nombre}"? Si solo querés que no aparezca en la web, apagá "Visible en la web".`)) return;
+      const ok = await intento(() => A.borrarServicio(s.id), "Servicio eliminado");
+      if (ok) { st.servicios = await A.servicios(); cerrarHoja(); vServicios(); }
+    });
+  });
+}
+
+/* =========================================================
+   AJUSTES
+   ========================================================= */
+let edHor = null;
+function vAjustes() {
+  const a = st.ajustes;
+  edHor = [0,1,2,3,4,5,6].map(d => st.horarios.filter(h => h.dia === d).map(h => [h.inicio, h.fin]));
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Ajustes</h2></div>
+    <div class="caja"><h3>Horario semanal</h3><p class="ayuda" style="margin:-6px 0 4px">Las franjas en que atendés. Podés tener varias por día (ej. mañana y tarde).</p>
+      <div id="ed-hor"></div><button class="btn btn-r btn-full" id="g-hor" style="margin-top:12px">Guardar horario</button></div>
+    <div class="caja"><h3>Reglas de reserva</h3>
+      <div class="fila"><label class="campo">Turnos cada (min)<select id="a-int">${[15,20,30,45,60].map(v => `<option ${v === a.intervalo_min ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+        <label class="campo">Anticipación (horas)<input type="number" id="a-ant" min="0" max="720" inputmode="numeric" value="${a.anticipacion_horas}"></label></div>
+      <div class="fila"><label class="campo">Reservas hasta (días)<input type="number" id="a-dias" min="1" max="365" inputmode="numeric" value="${a.dias_adelante}"></label>
+        <label class="campo">Turnos por celular<input type="number" id="a-max" min="1" max="50" inputmode="numeric" value="${a.max_reservas_por_telefono}"></label></div>
+      <button class="btn btn-r btn-full" id="g-reglas">Guardar reglas</button></div>
+    <div class="caja"><h3>Datos de contacto</h3>
+      <label class="campo">WhatsApp (con 598, sin + ni espacios)<input id="a-wa" inputmode="numeric" placeholder="59899123456" value="${esc(a.whatsapp)}"></label>
+      <label class="campo">Instagram (link)<input id="a-ig" placeholder="https://instagram.com/abaru" value="${esc(a.instagram)}"></label>
+      <label class="campo">Dirección<input id="a-dir" value="${esc(a.direccion)}"></label>
+      <label class="campo">Link de Google Maps<input id="a-maps" value="${esc(a.maps_link)}"></label>
+      <label class="campo">Nota de precios<input id="a-nota" value="${esc(a.nota_precios)}"></label>
+      <button class="btn btn-r btn-full" id="g-contacto">Guardar datos</button></div>
+    <div class="caja"><h3>Tu cuenta</h3><p class="ayuda" style="margin:-6px 0 10px">${esc(API.sesion()?.email || "")}</p>
+      <label class="campo">Nueva contraseña<input type="password" id="a-clave" autocomplete="new-password" minlength="8"></label>
+      <button class="btn btn-b btn-full" id="g-clave">Cambiar contraseña</button></div>`;
+  pintarHor();
+  $("#ed-hor").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = +b.dataset.d;
+    if (b.dataset.add !== undefined) { const ult = edHor[d].at(-1); edHor[d].push(ult ? [ult[1], aHora(Math.min(aMin(ult[1]) + 180, 1439))] : ["09:00", "13:00"]); }
+    if (b.dataset.del !== undefined) edHor[d].splice(+b.dataset.del, 1);
+    pintarHor();
+  };
+  $("#ed-hor").oninput = e => { const i = e.target; if (i.dataset.d !== undefined) edHor[+i.dataset.d][+i.dataset.i][+i.dataset.k] = i.value; };
+  $("#g-hor").onclick = async () => {
+    const lista = [];
+    for (let d = 0; d < 7; d++) {
+      const fr = edHor[d].filter(([a, b]) => a && b).sort((x, y) => aMin(x[0]) - aMin(y[0]));
+      for (let i = 0; i < fr.length; i++) {
+        if (aMin(fr[i][1]) <= aMin(fr[i][0])) return toast(`${DIAS[d]}: la franja ${fr[i][0]}–${fr[i][1]} termina antes de empezar.`, true);
+        if (i && aMin(fr[i][0]) < aMin(fr[i-1][1])) return toast(`${DIAS[d]}: hay franjas que se pisan.`, true);
+        lista.push({ dia:d, inicio:fr[i][0], fin:fr[i][1] });
+      }
+    }
+    ocupado($("#g-hor"), true);
+    const ok = await intento(() => A.guardarHorarios(lista), "Horario guardado");
+    ocupado($("#g-hor"), false);
+    if (ok) st.horarios = await A.horarios();
+  };
+  const guardarA = async (btn, c) => { ocupado(btn, true); const r = await intento(() => A.guardarAjustes(c), "Guardado"); ocupado(btn, false); if (r) st.ajustes = { ...st.ajustes, ...c }; };
+  $("#g-reglas").onclick = e => guardarA(e.target, { intervalo_min:+$("#a-int").value, anticipacion_horas:Math.max(0, +$("#a-ant").value || 0), dias_adelante:Math.max(1, +$("#a-dias").value || 45), max_reservas_por_telefono:Math.max(1, +$("#a-max").value || 3) });
+  $("#g-contacto").onclick = e => guardarA(e.target, { whatsapp:U.soloDig($("#a-wa").value), instagram:$("#a-ig").value.trim(), direccion:$("#a-dir").value.trim(), maps_link:$("#a-maps").value.trim(), nota_precios:$("#a-nota").value.trim() });
+  $("#g-clave").onclick = async e => {
+    const c = $("#a-clave").value; if (c.length < 8) return toast("La contraseña tiene que tener al menos 8 caracteres.", true);
+    ocupado(e.target, true); const ok = await intento(() => API.cambiarClave(c), "Contraseña cambiada"); ocupado(e.target, false); if (ok) $("#a-clave").value = "";
+  };
+}
+function pintarHor() {
+  $("#ed-hor").innerHTML = [1,2,3,4,5,6,0].map(d => `
+    <div class="hd"><div class="hd-t"><b>${DIAS[d]}</b><small>${edHor[d].length ? "" : "No atendés"}</small></div>
+      ${edHor[d].map(([a, b], i) => `<div class="fr"><input type="time" step="300" value="${a}" data-d="${d}" data-i="${i}" data-k="0" aria-label="${DIAS[d]} desde"><span>a</span>
+        <input type="time" step="300" value="${b}" data-d="${d}" data-i="${i}" data-k="1" aria-label="${DIAS[d]} hasta"><button data-d="${d}" data-del="${i}" aria-label="Quitar franja">×</button></div>`).join("")}
+      <button class="mas-fr" data-d="${d}" data-add>+ Agregar franja</button></div>`).join("");
+}
+
+/* ---------- se mantiene al día sola ---------- */
+setInterval(() => { if (!document.hidden && st.cargado && !$("#app").hidden && !$("#velo").classList.contains("on") && ["agenda","turnos"].includes(st.tab)) refrescar().catch(() => {}); }, 60e3);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && st.cargado && !$("#app").hidden) refrescar().catch(() => {}); });
+
+/* ---------- arranque ---------- */
+API.sesion() ? entrarApp() : mostrarLogin();
+}
+</script>
+</body>
+</html>
