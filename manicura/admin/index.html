@@ -86,8 +86,8 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 @keyframes gira{to{transform:rotate(360deg)}}
 
 /* tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;font-size:11px;color:var(--gris);font-weight:500}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:10px;letter-spacing:-.01em;color:var(--gris);font-weight:500}
 .tabs svg{width:23px;height:23px}
 .tabs button[aria-current="page"]{color:var(--rosa-o)}
 .tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--rosa);color:#fff;font-size:10.5px;line-height:18px;font-weight:600}
@@ -174,6 +174,8 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 .det b{font-weight:500;text-align:right}
 .acciones{display:grid;gap:8px;margin-top:6px}
 .acciones .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acciones .dos>*{min-width:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis}
+.acciones,.hoja form{min-width:0}
 .inspo{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}
 .inspo i{width:62px;height:62px;border-radius:14px;background:center/cover #eee}
 .nota-c{background:var(--rosa-xs);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px;white-space:pre-wrap}
@@ -251,6 +253,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
     <button data-tab="turnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 6h12M8 12h12M8 18h12" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>Turnos<span class="badge" id="badge" hidden></span></button>
     <button data-tab="bloqueos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12" stroke-linecap="round"/></svg>Bloqueos</button>
     <button data-tab="servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 21V11a3 3 0 0 1 6 0v10M7 21h10M12 8V3" stroke-linecap="round"/></svg>Servicios</button>
+    <button data-tab="tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 10 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 14 8 12 8z" stroke-linejoin="round"/></svg>Tarjetas</button>
     <button data-tab="resenas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Reseñas</button>
     <button data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke-linecap="round"/></svg>Ajustes</button>
   </nav>
@@ -267,6 +270,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 
 <script src="../config.js"></script>
 <script src="../js/api.js"></script>
+<script src="../js/tarjeta.js"></script>
 <script>
 {
 const API = window.AbaruAPI, A = API.admin, U = API.util;
@@ -292,7 +296,7 @@ const wa = (tel, txt) => `https://wa.me/${waNum(tel)}?text=${encodeURIComponent(
 const linkResena = id => new URL("../index.html?resena=" + encodeURIComponent(id), location.href).href;
 const ESTADOS = { pendiente:"Nuevo", confirmada:"Confirmado", completada:"Hecho", cancelada:"Cancelado" };
 
-const st = { tab:"agenda", dia:hoyIso(), semana:lunes(hoyIso()), ajustes:{}, horarios:[], servicios:[], semRes:[], semBlo:[], todas:[], bloqs:[], resenas:[], filtro:"nuevos", cargado:false };
+const st = { tab:"agenda", dia:hoyIso(), semana:lunes(hoyIso()), ajustes:{}, horarios:[], servicios:[], semRes:[], semBlo:[], todas:[], bloqs:[], resenas:[], tarjetas:[], filtro:"nuevos", cargado:false };
 
 /* ---------- utilidades de interfaz ---------- */
 let tToast;
@@ -315,8 +319,8 @@ const ocupado = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.txt 
 
 /* ---------- datos ---------- */
 async function cargarBase() {
-  const [a, h, s, rs] = await Promise.all([A.ajustes(), A.horarios(), A.servicios(), A.resenas()]);
-  st.ajustes = a; st.horarios = h; st.servicios = s; st.resenas = rs;
+  const [a, h, s, rs, tj] = await Promise.all([A.ajustes(), A.horarios(), A.servicios(), A.resenas(), A.tarjetas()]);
+  st.ajustes = a; st.horarios = h; st.servicios = s; st.resenas = rs; st.tarjetas = tj;
 }
 async function cargarSemana() {
   const desde = st.semana, hasta = sumar(st.semana, 7);
@@ -359,10 +363,14 @@ $("#salir").onclick = async () => { await API.salir(); mostrarLogin(); };
 $("#reset-demo").onclick = async () => { if (!confirm("¿Volver a los datos de ejemplo? Se borra lo que cargaste en la demo.")) return; API.reiniciarDemo(); await cargarBase(); await refrescar(); toast("Demo reiniciada"); };
 
 /* ---------- navegación ---------- */
-$$(".tabs button").forEach(b => b.onclick = () => { st.tab = b.dataset.tab; render(); scrollTo({ top:0 }); });
+$$(".tabs button").forEach(b => b.onclick = async () => {
+  st.tab = b.dataset.tab; render(); scrollTo({ top:0 });
+  if (["agenda", "turnos"].includes(st.tab)) await intento(refrescar);
+  if (st.tab === "tarjetas") { const t = await intento(() => A.tarjetas()); if (t) { st.tarjetas = t; if (st.tab === "tarjetas") vTarjetas(); } }
+});
 function render() {
   $$(".tabs button").forEach(b => b.dataset.tab === st.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  ({ agenda:vAgenda, turnos:vTurnos, bloqueos:vBloqueos, servicios:vServicios, resenas:vResenas, ajustes:vAjustes })[st.tab]();
+  ({ agenda:vAgenda, turnos:vTurnos, bloqueos:vBloqueos, servicios:vServicios, tarjetas:vTarjetas, resenas:vResenas, ajustes:vAjustes })[st.tab]();
 }
 
 /* =========================================================
@@ -473,6 +481,7 @@ function hojaReserva(id) {
       <div><span>Día</span><b>${largoDia(dkey(r.inicio))}</b></div>
       <div><span>Hora</span><b>${hhmm(r.inicio)} – ${hhmm(r.fin)} (${dur(r.minutos)})</b></div>
       <div><span>Total</span><b>${plata(r.total)}${r.sena ? ` · seña ${plata(r.sena)}` : ""}</b></div>
+      ${r.tarjeta ? `<div><span>Tarjeta de regalo</span><b>${esc(r.tarjeta)}</b></div>` : ""}
       ${r.telefono ? `<div><span>Celular</span><b><a href="tel:${esc(U.soloDig(r.telefono))}">${esc(r.telefono)}</a></b></div>` : ""}
       ${r.origen === "web" ? `<div><span>Reservó</span><b>${new Date(r.creada).toLocaleString("es-UY", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })}</b></div>` : ""}
     </div>
@@ -485,6 +494,7 @@ function hojaReserva(id) {
       ${activa && !futuro && r.estado !== "completada" ? `<button class="btn btn-r btn-full" data-estado="completada">Marcar como hecho</button>` : ""}
       ${activa && !futuro && r.telefono && !st.resenas.some(x => x.reserva_id === r.id) ? `<a class="btn btn-w btn-full" href="${esc(wa(r.telefono, msgCliente(r, "resena")))}" target="_blank" rel="noopener">⭐ Pedir reseña por WhatsApp</a>` : ""}
       ${st.resenas.some(x => x.reserva_id === r.id) ? `<p class="ayuda" style="text-align:center">⭐ Ya dejó su reseña.</p>` : ""}
+      ${r.tarjeta && activa ? `<button class="btn btn-b btn-full" data-usar-tj>🎁 Descontar de su tarjeta</button>` : ""}
       ${activa ? `<div class="dos"><button class="btn btn-b" data-mover>Cambiar hora</button>${r.telefono ? `<a class="btn btn-b" href="${esc(wa(r.telefono, msgCliente(r)))}" target="_blank" rel="noopener">WhatsApp</a>` : `<span></span>`}</div>` : ""}
       ${activa ? `<button class="btn btn-x btn-full" data-estado="cancelada">Cancelar turno (libera el horario)</button>` : `<button class="btn btn-b btn-full" data-estado="pendiente">Reactivar turno</button>`}
       <div id="mover" hidden>
@@ -494,6 +504,7 @@ function hojaReserva(id) {
       <p class="err" id="h-err"></p>
     </div>`, c => {
     c.onclick = async e => {
+      if (e.target.closest("[data-usar-tj]")) { const t = st.tarjetas.find(x => x.codigo === r.tarjeta); if (!t) return toast("No encontré esa tarjeta en tu lista.", true); return hojaTarjeta(t, { descontar:Math.min(r.total || 0, t.saldo), reserva:r.id, nota:r.servicios }); }
       const b = e.target.closest("[data-estado],[data-mover],[data-guardar-mover]"); if (!b) return;
       if (b.hasAttribute("data-mover")) { $("#mover").hidden = !$("#mover").hidden; return; }
       if (b.hasAttribute("data-guardar-mover")) {
@@ -705,6 +716,115 @@ function hojaServicio(s) {
       const ok = await intento(() => A.borrarServicio(s.id), "Servicio eliminado");
       if (ok) { st.servicios = await A.servicios(); cerrarHoja(); vServicios(); }
     });
+  });
+}
+
+/* =========================================================
+   TARJETAS DE REGALO
+   ========================================================= */
+const linkTarjeta = c => new URL("../index.html?tarjeta=" + encodeURIComponent(c), location.href).href;
+const tjEstado = t => !t.activa ? ["cancelada", "Anulada"] : t.saldo === 0 ? ["completada", "Usada"] : t.vence && t.vence < hoyIso() ? ["cancelada", "Vencida"] : t.saldo < t.saldo_inicial ? ["pendiente", "En uso"] : ["confirmada", "Activa"];
+function vTarjetas() {
+  const vivas = st.tarjetas.filter(t => tjEstado(t)[1] === "Activa" || tjEstado(t)[1] === "En uso");
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Tarjetas</h2><div class="acc"><button class="btn btn-r btn-s" id="tj-nueva">+ Nueva</button></div></div>
+    <p class="ayuda" style="margin:-4px 4px 14px">Cuando alguien te compra una tarjeta de regalo, creala acá: se genera un código único y la imagen para mandar. El saldo queda guardado y lo descontás cuando la usan.</p>
+    <div class="resumen"><div><b>${vivas.length}</b><small>con saldo</small></div><div><b>${plata(vivas.reduce((t, x) => t + x.saldo, 0))}</b><small>a favor de clientas</small></div><div><b>${plata(st.tarjetas.reduce((t, x) => t + x.saldo_inicial, 0))}</b><small>vendido</small></div></div>
+    <div class="caja">${st.tarjetas.length ? st.tarjetas.map(t => { const [c, l] = tjEstado(t); return `
+      <button class="fila-l" data-tj="${t.id}"><span class="ft" style="background:linear-gradient(135deg,#2b2230,#5a3550 60%,#c96a98);display:grid;place-items:center;color:#fff;font-family:Italiana,serif;font-size:13px">ABARU</span>
+        <span class="t"><b>${esc(t.para || "Sin nombre")}${t.de ? ` <small>de ${esc(t.de)}</small>` : ""}</b><small style="letter-spacing:.05em">${esc(t.codigo)}</small></span>
+        <span style="text-align:right"><span class="pr">${plata(t.saldo)}</span><br><span class="chip ${c}">${l}</span></span></button>`; }).join("")
+      : `<div class="vacio">Todavía no creaste tarjetas.</div>`}</div>`;
+  $("#tj-nueva").onclick = hojaNuevaTarjeta;
+  $$("[data-tj]").forEach(b => b.onclick = () => hojaTarjeta(st.tarjetas.find(t => String(t.id) === b.dataset.tj)));
+}
+function hojaNuevaTarjeta() {
+  const sel = new Set(), en6 = (() => { const d = new Date(); d.setMonth(d.getMonth() + 6); return U.fd(d); })();
+  abrirHoja("Nueva tarjeta", `
+    <form id="f-tj" novalidate>
+      <p class="grupo" style="margin-top:0">Servicios que regalan (opcional)</p>
+      <div class="ops" id="tj-ops">${st.servicios.filter(s => s.activo).map(s => `<button type="button" data-s="${s.id}" aria-pressed="false">${esc(s.nombre)}</button>`).join("")}</div>
+      <label class="campo">Monto de la tarjeta ($)<input type="number" id="tj-monto" min="1" inputmode="numeric" placeholder="Ej: 1500" required></label>
+      <div class="fila"><label class="campo">Para<input id="tj-para" maxlength="40" placeholder="Quien la recibe"></label><label class="campo">De parte de<input id="tj-de" maxlength="40" placeholder="Quien la regala"></label></div>
+      <label class="campo">Mensaje (opcional)<input id="tj-msg" maxlength="120" placeholder="¡Feliz cumple!"></label>
+      <label class="campo">Vence (opcional)<input type="date" id="tj-vence" value="${en6}"><span class="ayuda">Dejalo vacío si no vence.</span></label>
+      <div id="tj-prev" style="margin:4px 0 14px"></div>
+      <button class="btn btn-r btn-full" id="tj-btn">Crear tarjeta</button>
+      <p class="err" id="tj-err"></p>
+    </form>`, () => {
+    const datos = () => { const ss = st.servicios.filter(s => sel.has(s.id));
+      return { servicios:ss.length ? ss.map(s => s.nombre).join(" + ") : "Tarjeta de regalo", saldo_inicial:Math.round(+$("#tj-monto").value || 0), para:$("#tj-para").value.trim(), de:$("#tj-de").value.trim(), mensaje:$("#tj-msg").value.trim(), vence:$("#tj-vence").value || null }; };
+    const prev = () => { const d = datos(); $("#tj-prev").innerHTML = AbaruTarjeta.html({ ...d, saldo:d.saldo_inicial, codigo:"ABARU-····-····" }, "../"); };
+    prev();
+    $("#f-tj").oninput = prev;
+    $("#tj-ops").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; const id = st.servicios.find(s => String(s.id) === b.dataset.s).id;
+      sel.has(id) ? sel.delete(id) : sel.add(id); b.setAttribute("aria-pressed", sel.has(id));
+      const tot = st.servicios.filter(s => sel.has(s.id)).reduce((t, s) => t + s.precio, 0); if (tot) $("#tj-monto").value = tot; prev(); };
+    $("#f-tj").onsubmit = async e => {
+      e.preventDefault(); const d = datos();
+      if (!(d.saldo_inicial > 0)) { $("#tj-err").textContent = "Poné el monto de la tarjeta."; return; }
+      ocupado($("#tj-btn"), true, "Creando…");
+      const t = await intento(() => A.crearTarjeta(d), "Tarjeta creada");
+      ocupado($("#tj-btn"), false);
+      if (t) { st.tarjetas = await A.tarjetas(); if (st.tab === "tarjetas") vTarjetas(); hojaTarjeta(t); }
+    };
+  });
+}
+function hojaTarjeta(t, pre = {}) {
+  const [c, l] = tjEstado(t);
+  const txt = `🎁 ¡${t.para ? `Hola ${t.para.split(" ")[0]}! Te` : "Te"} regalaron un momento en ABARU${t.de ? `, de parte de ${t.de}` : ""}!
+
+Tenés ${plata(t.saldo)} a favor${t.servicios && t.servicios !== "Tarjeta de regalo" ? ` (${t.servicios})` : ""}.
+Tu código: *${t.codigo}*${t.vence ? `
+Vence: ${t.vence.split("-").reverse().join("/")}` : ""}
+
+Reservá tu turno y ponelo al confirmar 💅
+${linkTarjeta(t.codigo)}`;
+  abrirHoja("Tarjeta de regalo", `
+    <div id="tj-card" style="margin-bottom:12px">${AbaruTarjeta.html(t, "../")}</div>
+    <p style="margin:-2px 0 12px"><span class="chip ${c}">${l}</span></p>
+    <div class="acciones">
+      <button class="btn btn-r btn-full" id="tj-compartir">Enviar imagen</button>
+      <div class="dos"><button class="btn btn-b" id="tj-bajar">Descargar</button><a class="btn btn-w" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Mandar texto</a></div>
+      <button class="btn btn-b btn-full" id="tj-copiar">Copiar código ${esc(t.codigo)}</button>
+    </div>
+    ${t.activa ? `<p class="grupo">Usar saldo</p>
+    <form id="f-mov" class="caja" style="padding:12px;margin-bottom:10px" novalidate>
+      <div class="fila"><label class="campo">Monto ($)<input type="number" id="mv-monto" min="1" inputmode="numeric" value="${pre.descontar || ""}" placeholder="Ej: 800"></label><label class="campo">Detalle<input id="mv-nota" maxlength="80" value="${esc(pre.nota || "")}" placeholder="Servicio"></label></div>
+      <div class="dos" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-r" data-signo="-1">Descontar</button><button class="btn btn-b" type="button" data-signo="1">Cargar saldo</button></div>
+      <p class="err" id="mv-err"></p>
+    </form>` : ""}
+    <p class="grupo">Movimientos</p><div class="det" id="tj-movs"><div><span>Cargando…</span></div></div>
+    <div class="acciones" style="margin-top:10px">${t.activa ? `<button class="btn btn-x btn-full" id="tj-anular">Anular tarjeta</button>` : `<button class="btn btn-b btn-full" id="tj-reactivar">Reactivar tarjeta</button>`}</div>`, async () => {
+    const recargar = async () => { st.tarjetas = await A.tarjetas(); const n = st.tarjetas.find(x => x.id === t.id); if (st.tab === "tarjetas") vTarjetas(); return n; };
+    const imagen = async () => { const b = await AbaruTarjeta.png(t, "../"); return new File([b], `ABARU-tarjeta-${t.codigo}.png`, { type:"image/png" }); };
+    const bajar = async () => { try { const f = await imagen(), u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast("Imagen descargada"); } catch (e) { toast("No se pudo crear la imagen", true); console.error(e); } };
+    $("#tj-bajar").onclick = bajar;
+    $("#tj-compartir").onclick = async () => {
+      try { const f = await imagen();
+        if (navigator.canShare?.({ files:[f] })) await navigator.share({ files:[f], text:txt });
+        else { await bajar(); window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
+      } catch (e) { if (e.name !== "AbortError") { toast("No se pudo compartir; probá descargar la imagen", true); console.error(e); } }
+    };
+    $("#tj-copiar").onclick = async () => { try { await navigator.clipboard.writeText(t.codigo); toast("Código copiado"); } catch { prompt("Copiá el código:", t.codigo); } };
+    const pintarMovs = async () => { const ms = await intento(() => A.movimientos(t.id)); if (ms === false) return;
+      $("#tj-movs").innerHTML = `<div><span>${new Date(t.creada).toLocaleDateString("es-UY", { day:"numeric", month:"short", year:"numeric" })} · se creó</span><b>${plata(t.saldo_inicial)}</b></div>` +
+        ms.map(m => `<div><span>${new Date(m.creado).toLocaleDateString("es-UY", { day:"numeric", month:"short" })} · ${esc(m.nota || (m.monto < 0 ? "Uso" : "Carga"))}</span><b style="color:${m.monto < 0 ? "var(--rojo)" : "var(--verde)"}">${m.monto < 0 ? "−" : "+"}${plata(Math.abs(m.monto))}</b></div>`).join("") +
+        `<div><span><b>Saldo</b></span><b>${plata(t.saldo)}</b></div>`; };
+    pintarMovs();
+    $("#f-mov") && ($("#f-mov").onclick = async e => {
+      const b = e.target.closest("[data-signo]"); if (!b) return; e.preventDefault();
+      const m = Math.round(+$("#mv-monto").value || 0); if (!(m > 0)) { $("#mv-err").textContent = "Poné un monto."; return; }
+      if (+b.dataset.signo < 0 && m > t.saldo) { $("#mv-err").textContent = `La tarjeta tiene ${plata(t.saldo)}. El resto (${plata(m - t.saldo)}) se paga aparte.`; $("#mv-monto").value = t.saldo; return; }
+      ocupado(b, true);
+      const r = await intento(() => A.moverTarjeta(t.id, m * +b.dataset.signo, $("#mv-nota").value.trim(), pre.reserva), +b.dataset.signo < 0 ? "Saldo descontado" : "Saldo cargado");
+      ocupado(b, false);
+      if (r !== false) { const n = await recargar(); hojaTarjeta(n); }
+    });
+    const anular = async activa => { if (!activa && !confirm("¿Anular la tarjeta? Ya no se va a poder usar.")) return;
+      if (await intento(() => A.actualizarTarjeta(t.id, { activa }), activa ? "Tarjeta reactivada" : "Tarjeta anulada")) { const n = await recargar(); hojaTarjeta(n); } };
+    $("#tj-anular") && ($("#tj-anular").onclick = () => anular(false));
+    $("#tj-reactivar") && ($("#tj-reactivar").onclick = () => anular(true));
   });
 }
 

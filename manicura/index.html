@@ -174,17 +174,7 @@ a{color:inherit} button{font:inherit;color:inherit}
 .regalo p{color:rgba(43,34,48,.72)}
 .rg-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-o);font-weight:600}
 .rg-t{margin:22px 0 10px;font-size:12px;letter-spacing:.2em;font-weight:600;color:var(--ink)!important}
-.gcard{position:relative;aspect-ratio:1.6;max-width:420px;border-radius:24px;padding:20px 22px;color:#fff;overflow:hidden;
-  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.45),transparent 55%),linear-gradient(135deg,#2b2230,#5a3550 60%,#c96a98);box-shadow:0 26px 50px -24px rgba(90,30,60,.65);display:flex;flex-direction:column}
-.gcard::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;background:url(img/isotipo-a.png) center/contain no-repeat;opacity:.16}
-.gc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.gc-top b{font-family:Italiana,serif;font-size:30px;font-weight:400;letter-spacing:.04em}
-.gc-top img{height:26px;filter:brightness(0) invert(1);opacity:.9}
-.gc-sv{font-size:13px;opacity:.85;margin-top:2px;min-height:1.3em}
-.gc-saldo{margin-top:auto}
-.gc-saldo small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.gc-saldo b{display:block;font-size:30px;font-weight:500;line-height:1.1}
-.gc-pie{display:flex;justify-content:space-between;font-size:11.5px;opacity:.75;margin-top:8px;letter-spacing:.06em}
+.gcard{max-width:420px}
 .rg-der{background:rgba(255,255,255,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .rg-l{font-size:13px;font-weight:500;color:var(--ink)!important}
 .rg-ops{display:flex;flex-wrap:wrap;gap:6px}
@@ -194,6 +184,14 @@ a{color:inherit} button{font:inherit;color:inherit}
 .rg-campos label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--gris)}
 .rg-campos input{height:44px;border:1px solid var(--borde);border-radius:14px;padding:0 12px;font:inherit;font-size:14px;background:#fff;min-width:0}
 .rg-nota{font-size:12px;text-align:center}
+.rg-saldo{border-top:1px solid rgba(0,0,0,.07);padding-top:12px;margin-top:2px;display:flex;flex-direction:column;gap:8px}
+.rg-saldo div{display:flex;gap:8px}
+.rg-saldo input{flex:1;height:44px;border:1px solid var(--borde);border-radius:14px;padding:0 12px;font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:#fff;min-width:0}
+.rg-saldo .btn{min-height:44px;font-size:14px;border:1px solid var(--borde)}
+.rg-saldo .err{min-height:0}
+.tj-ok{font-size:13px;color:#2f8f6b;margin-top:-4px}
+.tj-ver{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.tj-ver .gcard{margin:0 auto}
 .rg-der .btn[aria-disabled="true"]{opacity:.55}
 @media(min-width:760px){.regalo{grid-template-columns:1.1fr 1fr;padding:40px;align-items:center}.regalo h2{font-size:48px}}
 /* reseña: estrellas grandes */
@@ -337,7 +335,7 @@ footer .acceso{display:inline-block;margin-top:10px;font-size:12px;color:var(--g
         <h2>Regalá un momento en ABARU</h2>
         <p>Para cumpleaños, fechas especiales o porque sí. Elegí servicios o un monto y lo coordinamos por WhatsApp.</p>
         <p class="rg-t">TUS UÑAS EN ABARU</p>
-        <div class="gcard" id="gcard" aria-live="polite"></div>
+        <div id="gcard" aria-live="polite"></div>
       </div>
       <div class="rg-der">
         <p class="rg-l">¿Qué regalás?</p>
@@ -349,7 +347,12 @@ footer .acceso{display:inline-block;margin-top:10px;font-size:12px;color:var(--g
           <label>De parte de<input id="rg-de" placeholder="Tu nombre" maxlength="40"></label>
         </div>
         <a class="btn btn-r" id="rg-btn" href="#" target="_blank" rel="noopener">Pedir tarjeta por WhatsApp</a>
-        <p class="rg-nota">Se paga y se entrega coordinando con nosotras. Vale para usar en cualquier turno.</p>
+        <p class="rg-nota">Se paga y se entrega coordinando con nosotras. Te llega una imagen con un código para usar en cualquier turno.</p>
+        <form class="rg-saldo" id="rg-saldo" novalidate>
+          <p class="rg-l">¿Te regalaron una tarjeta?</p>
+          <div><input id="rg-cod" placeholder="ABARU-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="20" aria-label="Código de la tarjeta"><button class="btn btn-v" id="rg-ver">Ver saldo</button></div>
+          <p class="err" id="rg-err"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -380,6 +383,7 @@ footer .acceso{display:inline-block;margin-top:10px;font-size:12px;color:var(--g
 
 <script src="config.js"></script>
 <script src="js/api.js"></script>
+<script src="js/tarjeta.js"></script>
 <script>
 {
 /* =========================================================
@@ -454,7 +458,7 @@ $("#anio").textContent = new Date().getFullYear();
 
 /* ---------- estado ---------- */
 const est = { serv:new Set(), fecha:null, hora:null, inspo:new Set(), favs:new Set(), filtro:null, soloFavs:false, nombre:"", tel:"", nota:"",
-              listo:null, cargando:true, errorCarga:false, enviando:false, aviso:"" };
+              listo:null, cargando:true, errorCarga:false, enviando:false, aviso:"", tarjeta:null, codTj:"" };
 try { JSON.parse(localStorage.getItem("abaru-favs") || "[]").forEach(i => est.favs.add(i)); } catch {}
 const hoy = new Date(); hoy.setHours(0,0,0,0);
 let limite = new Date(hoy);
@@ -491,7 +495,7 @@ function mensaje(r) {
   return [
     "¡Hola! Acabo de reservar un turno por la web 💅", "",
     `*Servicio:* ${r.servicios}`, `*Día:* ${resumen(r)}`, `*Total:* ${plata(r.total)}${r.sena ? ` (seña ${plata(r.sena)})` : ""}`,
-    ...(r.inspo.length ? [`*Inspo:* ${r.inspo.join(", ")}`] : []), `*Nombre:* ${r.nombre}`,
+    ...(r.inspo.length ? [`*Inspo:* ${r.inspo.join(", ")}`] : []), ...(r.tarjeta ? [`*Tarjeta de regalo:* ${r.tarjeta}`] : []), `*Nombre:* ${r.nombre}`,
   ].join("\n");
 }
 
@@ -508,7 +512,7 @@ function renderTicket() {
     const r = est.listo;
     $("#reserva").innerHTML = `<div class="tk"><div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Turno reservado!</h3>
       <p class="ok-det"><b>${esc(r.servicios)}</b><br>${esc(resumen(r))}</p>
-      <p>El horario ya quedó a tu nombre. Te escribimos al ${esc(r.tel)} para confirmarlo.${r.sena ? ` Para confirmar se pide una seña de ${plata(r.sena)}.` : ""}</p>
+      <p>El horario ya quedó a tu nombre. Te escribimos al ${esc(r.tel)} para confirmarlo.${r.sena ? ` Para confirmar se pide una seña de ${plata(r.sena)}.` : ""}${r.tarjeta ? ` Usás tu tarjeta de regalo (${plata(r.tjSaldo)} a favor).` : ""}</p>
       ${CONFIG.whatsapp ? `<a class="btn btn-r" href="${esc(waLink(mensaje(r)))}" target="_blank" rel="noopener">Avisar por WhatsApp</a>` : ""}
       <button class="btn btn-v" data-accion="otra" style="margin-top:8px">Hacer otra reserva</button></div></div>`;
     renderFlota(); return;
@@ -556,10 +560,10 @@ async function confirmar() {
   if (est.enviando || falta()) return;
   est.enviando = true; renderTicket(); renderPanel();
   const s = elegidos(), r = { fecha:est.fecha, hora:est.hora, servicios:s.map(x => x.nombre).join(" + "), total:totPr(), sena:totSena(),
-    nombre:est.nombre.trim(), tel:est.tel.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].tag) };
+    nombre:est.nombre.trim(), tel:est.tel.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].tag), tarjeta:est.codTj.trim() ? API.util.normCodigo(est.codTj) : "", tjSaldo:est.tarjeta?.saldo || 0 };
   try {
     await API.reservar({ inicio:`${iso(est.fecha)}T${est.hora}:00`, servicios:s.map(x => x.id), nombre:r.nombre, telefono:r.tel,
-      nota:est.nota.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].src) });
+      nota:est.nota.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].src), tarjeta:est.codTj.trim() });
     est.enviando = false; est.listo = r;
     if (panelActual) cerrar(); else renderTicket();
     $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" });
@@ -569,6 +573,8 @@ async function confirmar() {
     if (err.code === "OCUPADO" || err.code === "FUERA_DE_HORARIO") {
       try { await cargarOcupado(); } catch {}
       est.hora = null; est.aviso = err.message; abrir("fecha");
+    } else if (err.code === "TARJETA") {
+      est.tarjeta = null; if (panelActual !== "datos") abrir("datos"); renderPanel(); $("#err").textContent = err.message;
     } else if (err.code === "SERVICIO") {
       try { aplicar(await API.cargar()); pintarFijos(); } catch {}
       est.serv.clear(); est.aviso = err.message; abrir("servicio");
@@ -609,9 +615,7 @@ function renderRegalo() {
   $("#rg-ops").innerHTML = CONFIG.servicios.map(x => `<button data-rgs="${x.id}" aria-pressed="${rg.serv.has(x.id)}">${esc(x.nombre)}</button>`).join("");
   $("#rg-montos").innerHTML = MONTOS.map(m => `<button data-rgm="${m}" aria-pressed="${rg.monto === m}">${plata(m)}</button>`).join("");
   const para = $("#rg-para").value.trim(), de = $("#rg-de").value.trim();
-  $("#gcard").innerHTML = `<div class="gc-top"><div><b>ABARU</b><div class="gc-sv">${esc(ss.length ? ss.map(x => x.nombre).join(" + ") : rg.monto ? "Monto libre" : "Elegí servicios o un monto")}</div></div><img src="img/destello.png" alt=""></div>
-    <div class="gc-saldo"><small>Saldo</small><b>UY${plata(saldo)}</b></div>
-    <div class="gc-pie"><span>${para ? "Para " + esc(para) : "Código ABARU · REGALO"}</span><span>${de ? "De " + esc(de) : "soft beauty care"}</span></div>`;
+  $("#gcard").innerHTML = AbaruTarjeta.html({ servicios: ss.length ? ss.map(x => x.nombre).join(" + ") : "Monto libre", saldo, para, de, codigo: "ABARU-····-····" });
   const ok = saldo > 0, b = $("#rg-btn");
   b.setAttribute("aria-disabled", String(!ok));
   b.href = ok ? waLink(["¡Hola! Quiero una tarjeta de regalo de ABARU 🎁", "",
@@ -625,6 +629,22 @@ $("#regalo").addEventListener("click", e => {
   if (b && b.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#rg-ops button")?.focus(); }
 });
 $("#regalo").addEventListener("input", renderRegalo);
+
+/* ---------- consultar una tarjeta ---------- */
+const tjParam = new URLSearchParams(location.search).get("tarjeta");
+let tjVista = null;
+async function verTarjeta(cod) {
+  const t = await API.verTarjeta(cod);
+  tjVista = t; abrir("tarjeta");
+}
+$("#rg-saldo").addEventListener("submit", async e => {
+  e.preventDefault(); const c = $("#rg-cod").value.trim(), b = $("#rg-ver");
+  if (!c) { $("#rg-err").textContent = "Escribí el código de tu tarjeta."; return; }
+  b.disabled = true; $("#rg-err").textContent = "";
+  try { await verTarjeta(c); } catch (err) { $("#rg-err").textContent = err.message; }
+  b.disabled = false;
+});
+const tjUsable = t => t && t.activa && t.saldo > 0 && (!t.vence || t.vence >= iso(hoy));
 
 /* ---------- dejar una reseña (link ?resena=ID que manda ella) ---------- */
 const rv = { id:new URLSearchParams(location.search).get("resena"), info:null, n:0, texto:"", estado:"cargando", msg:"" };
@@ -665,7 +685,7 @@ function abrir(cual) {
   if (est.cargando || est.errorCarga) return;
   const nuevo = panelActual !== cual;
   panelActual = cual;
-  $("#p-tit").textContent = cual === "servicio" ? "Servicio" : cual === "fecha" ? "Día y hora" : cual === "resena" ? "Tu reseña" : "Tus datos";
+  $("#p-tit").textContent = cual === "servicio" ? "Servicio" : cual === "fecha" ? "Día y hora" : cual === "resena" ? "Tu reseña" : cual === "tarjeta" ? "Tu tarjeta" : "Tus datos";
   renderPanel();
   $("#velo").classList.add("on"); $("#velo").setAttribute("aria-hidden","false"); document.body.classList.add("bloq");
   if (nuevo) setTimeout(() => $("#cerrar").focus(), 50);
@@ -700,6 +720,13 @@ function renderPanel() {
       <div class="cal">${cal}</div>${horas}
       <div class="pie"><button class="btn btn-r" data-sig ${est.fecha && est.hora ? "" : 'aria-disabled="true"'}>${est.fecha && est.hora ? `Continuar · ${corta(est.fecha)} ${est.hora}` : "Elegí día y hora"}</button></div>`;
   }
+  if (panelActual === "tarjeta" && tjVista) {
+    const t = tjVista, ok = tjUsable(t);
+    c.innerHTML = `<div class="tj-ver">${AbaruTarjeta.html(t)}
+      <p>${!t.activa ? "Esta tarjeta ya no está activa." : t.saldo === 0 ? "Esta tarjeta ya se usó completa. ¡Esperamos que la hayas disfrutado!" : t.vence && t.vence < iso(hoy) ? "Esta tarjeta venció." :
+        `Tenés <b>${plata(t.saldo)}</b> a favor${t.para ? `, ${esc(t.para)}` : ""}. Usala en tu próximo turno.`}</p></div>
+      <div class="pie">${ok ? `<button class="btn btn-r" data-usar-tj>Reservar con esta tarjeta</button>` : `<button class="btn btn-v" data-cerrar-p>Cerrar</button>`}</div>`;
+  }
   if (panelActual === "resena") {
     if (rv.estado === "cargando") c.innerHTML = `<p class="sinhora" style="text-align:center;padding:30px 0">Cargando…</p>`;
     else if (rv.estado === "error") c.innerHTML = `<div class="listo-tk"><p>${esc(rv.msg)}</p><button class="btn btn-r" data-cerrar-p>Ir a la web</button></div>`;
@@ -717,13 +744,22 @@ function renderPanel() {
       <div class="res-mini"><b>${esc(elegidos().map(x => x.nombre).join(" + "))}</b><span>${est.fecha ? esc(corta(est.fecha)) + " · " + est.hora + " hs" : ""} · ${plata(totPr())}</span></div>
       <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez" value="${esc(est.nombre)}" maxlength="80"></label>
       <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX" value="${esc(est.tel)}" maxlength="20"></label>
+      <label>Tarjeta de regalo (opcional)<input id="f-tj" placeholder="ABARU-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="20" value="${esc(est.codTj)}" style="text-transform:uppercase;letter-spacing:.06em"></label>
+      <p class="tj-ok" id="tj-ok">${est.tarjeta ? `✓ Tarjeta con ${plata(est.tarjeta.saldo)} a favor${est.tarjeta.saldo < totPr() ? ` · pagás ${plata(totPr() - est.tarjeta.saldo)}` : ""}` : ""}</p>
       <label>Comentario (opcional)<textarea id="f-nota" placeholder="Largo, forma, si venís con trabajo de otro lugar…" maxlength="500">${esc(est.nota)}</textarea></label></form>
       <div class="pie"><button class="btn btn-r" id="p-enviar" ${est.enviando ? 'aria-busy="true" disabled' : datosOk() ? "" : 'aria-disabled="true"'}>${est.enviando ? "Reservando…" : `Confirmar turno · ${plata(totPr())}`}</button><p class="err" id="err">${esc(viejo)}</p></div>`;
     $("#form").addEventListener("input", () => {
       est.nombre = $("#f-nombre").value; est.tel = $("#f-tel").value; est.nota = $("#f-nota").value;
+      if ($("#f-tj").value !== est.codTj) { est.codTj = $("#f-tj").value; est.tarjeta = null; $("#tj-ok").textContent = ""; }
       $("#p-enviar").setAttribute("aria-disabled", String(!datosOk())); $("#err").textContent = "";
     });
     $("#form").addEventListener("submit", e => { e.preventDefault(); $("#p-enviar").click(); });
+    $("#f-tj").addEventListener("change", async () => {
+      const c = est.codTj.trim(); if (!c) return;
+      try { const t = await API.verTarjeta(c); if (!tjUsable(t)) throw new API.ApiError("TARJETA"); est.tarjeta = t; est.codTj = t.codigo; $("#f-tj").value = t.codigo;
+        $("#tj-ok").textContent = `✓ Tarjeta con ${plata(t.saldo)} a favor${t.saldo < totPr() ? ` · pagás ${plata(totPr() - t.saldo)}` : ""}`; $("#err").textContent = ""; }
+      catch (err) { est.tarjeta = null; $("#tj-ok").textContent = ""; $("#err").textContent = err.message; }
+    });
   }
 }
 
@@ -743,6 +779,7 @@ $("#p-cuerpo").addEventListener("click", e => {
   if (es) { rv.n = +es.dataset.estrella; renderPanel(); }
   if (e.target.closest("#r-enviar")) enviarResena(e.target.closest("#r-enviar"));
   if (e.target.closest("[data-cerrar-p]")) cerrar();
+  if (e.target.closest("[data-usar-tj]")) { est.tarjeta = tjVista; est.codTj = tjVista.codigo; history.replaceState(null, "", location.pathname + location.hash); siguiente(); }
   if (env && !env.disabled) {
     if (!datosOk()) { $("#err").textContent = "Completá tu nombre y un celular válido."; ($("#f-nombre").value.trim().length < 2 ? $("#f-nombre") : $("#f-tel")).focus(); return; }
     confirmar();
@@ -755,7 +792,7 @@ document.addEventListener("click", e => {
   if (el && !est.cargando) { est.listo = null; est.serv = new Set([+el.dataset.elegir]); est.hora = null; renderTicket(); $("#reserva").scrollIntoView({ behavior:"smooth", block:"center" }); setTimeout(() => abrir("fecha"), 450); }
   if (acc?.dataset.accion === "confirmar") confirmar();
   if (acc?.dataset.accion === "reintentar") iniciar();
-  if (acc?.dataset.accion === "otra") { est.serv.clear(); est.inspo.clear(); est.fecha = est.hora = null; est.listo = null; renderInspo(); renderTicket(); }
+  if (acc?.dataset.accion === "otra") { est.serv.clear(); est.inspo.clear(); est.fecha = est.hora = null; est.listo = null; est.tarjeta = null; est.codTj = ""; renderInspo(); renderTicket(); }
 });
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { est.filtro = est.filtro === b.dataset.t ? null : b.dataset.t; renderInspo(); } });
 $("#solo-favs").onclick = () => { est.soloFavs = !est.soloFavs; renderInspo(); };
@@ -781,6 +818,7 @@ async function iniciar() {
   renderInspo(); renderTicket();
   cargarResenas();
   if (rv.id && !est.errorCarga) abrirResena();
+  else if (tjParam && !est.errorCarga) verTarjeta(tjParam).catch(err => { $("#rg-cod").value = tjParam; $("#rg-err").textContent = err.message; $("#regalo").scrollIntoView(); });
 }
 if (API.modo === "demo") $("#demo").hidden = false;
 renderInspo();

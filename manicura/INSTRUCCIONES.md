@@ -2,6 +2,7 @@
 
 - **`/`**: la web para las clientas. Eligen servicio, día y hora, y reservan. Solo ven los horarios **libres**.
 - **`/admin`**: el panel de ella. Tiene:
+  - las tarjetas de regalo (crear, enviar la imagen y descontar saldo);
   - la agenda del día, con turnos, bloqueos y huecos libres;
   - los turnos nuevos para confirmar por WhatsApp;
   - los bloqueos de horas o días;
@@ -40,6 +41,11 @@ Mientras `config.js` esté vacío, todo funciona en **modo demo**: los datos que
   - Si en ese rango ya hay clientas, el panel avisa a quiénes contactar.
 - **Le reservan por teléfono o en persona**: con **+ Turno** lo carga ella misma, y esa hora deja de ofrecerse en la web.
 - **Cancelar** un turno libera el horario al instante.
+- **Tarjetas de regalo**:
+  1. Cuando alguien compra una, ella la crea en **Tarjetas → + Nueva** con el monto, para quién, de quién y el mensaje. Se genera un código único (ej. `ABARU-7K2M-9XQP`).
+  2. **Enviar imagen** abre "Compartir" del celular con la imagen y el texto, listos para WhatsApp. En la compu la descarga.
+  3. Quien la recibe ve su saldo con el link o en la web ("¿Te regalaron una tarjeta?") y puede poner el código al reservar.
+  4. Cuando la usan: en el turno aparece **"🎁 Descontar de su tarjeta"**. Cada movimiento queda registrado y el saldo nunca queda negativo.
 
 ## Notas
 
