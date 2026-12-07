@@ -89,6 +89,13 @@ a{color:inherit} button{font:inherit;color:inherit}
 .tk .btn{width:calc(100% - 24px);margin:4px 12px 0}
 .tk .nota{font-size:12px;color:var(--gris);text-align:center;margin:12px 18px 0}
 .listo-tk{text-align:center;padding:14px 10px 4px}
+.tira{display:flex;align-items:center;gap:10px;background:#fff5f9;border:1px solid var(--rosa-s);border-radius:20px;padding:10px 12px;margin:0 0 14px}
+.tira .tx{flex:1;min-width:0;font-size:13px;line-height:1.3}.tira .tx b{display:block;font-size:14px}.tira .tx small{color:var(--gris)}
+.tira .fs{display:flex;gap:6px;flex-wrap:wrap}
+.tira .f{position:relative;width:52px;height:52px;border-radius:14px;background:#eee center/cover;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(130,60,95,.2);animation:entra .3s ease}
+.tira .f button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:12px;line-height:20px;cursor:pointer;padding:0}
+.tira.vacia{background:transparent;border-style:dashed}.tira.vacia button{border:0;background:none;color:var(--rosa-o);font:600 13px Poppins,sans-serif;cursor:pointer;padding:0}
+.listo-tk .fs{display:flex;gap:8px;justify-content:center;margin:-4px 0 12px}.listo-tk .fs i{width:48px;height:48px;border-radius:14px;background:#eee center/cover}
 .listo-tk img{height:70px}
 .listo-tk h3{font-size:32px;margin:6px 0}
 .listo-tk p{color:var(--gris);font-size:14px;margin-bottom:14px}
@@ -564,6 +571,7 @@ function renderTicket() {
     const r = est.listo;
     $("#reserva").innerHTML = `<div class="tk"><div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Turno reservado!</h3>
       <p class="ok-det"><b>${esc(r.servicios)}</b><br>${esc(resumen(r))}</p>
+      ${r.fotos?.length ? `<div class="fs" aria-label="Tu inspo">${r.fotos.map(f => `<i style="${bg(f)}"></i>`).join("")}</div>` : ""}
       <p>El horario ya quedó a tu nombre. Te escribimos al ${esc(r.tel)} para confirmarlo.${r.sena ? ` Para confirmar se pide una seña de ${plata(r.sena)}.` : ""}${r.tarjeta ? ` Usás tu tarjeta de regalo (${plata(r.tjSaldo)} a favor).` : ""}</p>
       ${CONFIG.whatsapp ? `<a class="btn btn-r" href="${esc(waLink(mensaje(r)))}" target="_blank" rel="noopener">Avisar por WhatsApp</a>` : ""}
       <button class="btn btn-v" data-accion="otra" style="margin-top:8px">Hacer otra reserva</button></div></div>`;
@@ -612,7 +620,7 @@ async function confirmar() {
   if (est.enviando || falta()) return;
   est.enviando = true; renderTicket(); renderPanel();
   const s = elegidos(), r = { fecha:est.fecha, hora:est.hora, servicios:s.map(x => x.nombre).join(" + "), total:totPr(), sena:totSena(),
-    nombre:est.nombre.trim(), tel:est.tel.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].tag), tarjeta:est.codTj.trim() ? API.util.normCodigo(est.codTj) : "", tjSaldo:est.tarjeta?.saldo || 0 };
+    nombre:est.nombre.trim(), tel:est.tel.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].tag), fotos:[...est.inspo].map(i => CONFIG.galeria[i].src), tarjeta:est.codTj.trim() ? API.util.normCodigo(est.codTj) : "", tjSaldo:est.tarjeta?.saldo || 0 };
   try {
     await API.reservar({ inicio:`${iso(est.fecha)}T${est.hora}:00`, servicios:s.map(x => x.id), nombre:r.nombre, telefono:r.tel,
       nota:est.nota.trim(), inspo:[...est.inspo].map(i => CONFIG.galeria[i].src), tarjeta:est.codTj.trim() });
@@ -754,6 +762,12 @@ if (matchMedia("(hover:hover)").matches && !matchMedia("(prefers-reduced-motion:
 
 /* ---------- paneles ---------- */
 let panelActual = null;
+function tiraInspo() {
+  const ins = [...est.inspo];
+  if (!ins.length) return `<div class="tira vacia"><span class="tx"><b>¿Tenés un diseño en mente?</b><small>Sumá fotos con ⊕ en Inspo y le llegan a ABARU con tu turno.</small></span><button type="button" data-ver-inspo>Ver Inspo</button></div>`;
+  return `<div class="tira"><span class="tx"><b>Tu inspo · ${ins.length} foto${ins.length > 1 ? "s" : ""}</b><small>Le llega a ABARU con tu turno</small></span>
+    <span class="fs">${ins.map(i => `<span class="f" style="${bg(CONFIG.galeria[i].src)}"><button type="button" data-quitar="${i}" aria-label="Quitar ${esc(CONFIG.galeria[i].tag)}">×</button></span>`).join("")}</span></div>`;
+}
 function abrir(cual) {
   if (est.cargando || est.errorCarga) return;
   const nuevo = panelActual !== cual;
@@ -771,7 +785,7 @@ function siguiente() { const p = falta(); p ? abrir(p) : cerrar(); }
 function renderPanel() {
   const c = $("#p-cuerpo"), aviso = est.aviso ? `<p class="aviso" role="alert">${esc(est.aviso)}</p>` : "";
   if (panelActual === "servicio") {
-    c.innerHTML = aviso + `<div class="ops">${CONFIG.servicios.map((s,i) => `
+    c.innerHTML = aviso + tiraInspo() + `<div class="ops">${CONFIG.servicios.map((s,i) => `
       <button class="op" data-i="${i}" aria-pressed="${est.serv.has(i)}"><span class="ft" style="${bg(s.foto)}"></span>
       <span class="t"><b>${esc(s.nombre)}</b><small>${plata(s.precio)} · ${dur(s.min)}</small></span><span class="ck"></span></button>`).join("")}</div>
       <div class="pie"><button class="btn btn-r" data-sig ${est.serv.size ? "" : 'aria-disabled="true"'}>${est.serv.size ? `Continuar · ${plata(totPr())}` : "Elegí al menos uno"}</button></div>`;
@@ -788,7 +802,7 @@ function renderPanel() {
       const hs = horarios(est.fecha); if (!hs.includes(est.hora)) est.hora = null;
       horas = `<p class="horas-t">Horarios libres del ${DIAS[est.fecha.getDay()].toLowerCase()} ${est.fecha.getDate()}</p><div class="horas">${hs.length ? hs.map(h => `<button class="${h === est.hora ? "sel" : ""}" data-h="${h}">${h}</button>`).join("") : `<p class="sinhora">No quedan horarios este día.</p>`}</div>`;
     }
-    c.innerHTML = aviso + `<p class="sinhora" style="margin:-6px 0 12px">Tu turno dura ${dur(totMin())}. Solo ves horarios libres donde entra completo.</p>
+    c.innerHTML = aviso + tiraInspo() + `<p class="sinhora" style="margin:0 0 12px">Tu turno dura ${dur(totMin())}. Solo ves horarios libres donde entra completo.</p>
       <div class="cal-c"><button data-mes="-1" ${y === hoy.getFullYear() && mo === hoy.getMonth() ? "disabled" : ""} aria-label="Mes anterior">‹</button><b>${MESES[mo]} ${y}</b><button data-mes="1" ${new Date(y,mo+1,1) > limite ? "disabled" : ""} aria-label="Mes siguiente">›</button></div>
       <div class="cal">${cal}</div>${horas}
       <div class="pie"><button class="btn btn-r" data-sig ${est.fecha && est.hora ? "" : 'aria-disabled="true"'}>${est.fecha && est.hora ? `Continuar · ${corta(est.fecha)} ${est.hora}` : "Elegí día y hora"}</button></div>`;
@@ -815,6 +829,7 @@ function renderPanel() {
     const viejo = $("#err")?.textContent || "";
     c.innerHTML = `<form class="campos" id="form" novalidate>
       <div class="res-mini"><b>${esc(elegidos().map(x => x.nombre).join(" + "))}</b><span>${est.fecha ? esc(corta(est.fecha)) + " · " + est.hora + " hs" : ""} · ${plata(totPr())}</span></div>
+      ${tiraInspo()}
       <label>Nombre y apellido<input id="f-nombre" autocomplete="name" placeholder="Sofía Pérez" value="${esc(est.nombre)}" maxlength="80"></label>
       <label>Celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="09X XXX XXX" value="${esc(est.tel)}" maxlength="20"></label>
       <label>Tarjeta de regalo (opcional)<input id="f-tj" placeholder="ABARU-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="20" value="${esc(est.codTj)}" style="text-transform:uppercase;letter-spacing:.06em"></label>
@@ -843,6 +858,9 @@ addEventListener("keydown", e => { if (e.key === "Escape" && panelActual) cerrar
 $("#p-cuerpo").addEventListener("click", e => {
   const op = e.target.closest(".op"), d = e.target.closest("[data-d]"), h = e.target.closest("[data-h]"), m = e.target.closest("[data-mes]"), sig = e.target.closest("[data-sig]"), env = e.target.closest("#p-enviar");
   if (op || d || h) est.aviso = "";
+  const q = e.target.closest("[data-quitar]");
+  if (q) { est.inspo.delete(+q.dataset.quitar); renderPanel(); renderInspo(); renderTicket(); return; }
+  if (e.target.closest("[data-ver-inspo]")) { cerrar(); $("#inspo").scrollIntoView({ behavior:"smooth" }); return; }
   if (op) { const i = +op.dataset.i; est.serv.has(i) ? est.serv.delete(i) : est.serv.add(i); if (est.fecha && !horarios(est.fecha).includes(est.hora)) est.hora = null; renderPanel(); }
   if (d && !d.disabled) { est.fecha = new Date(est.mes.getFullYear(), est.mes.getMonth(), +d.dataset.d); renderPanel(); $(".horas-t")?.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
   if (h) { est.hora = h.dataset.h; renderPanel(); $(".pie .btn")?.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
