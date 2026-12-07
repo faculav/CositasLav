@@ -47,6 +47,34 @@ Mientras `config.js` esté vacío, todo funciona en **modo demo**: los datos que
   3. Quien la recibe ve su saldo con el link o en la web ("¿Te regalaron una tarjeta?") y puede poner el código al reservar.
   4. Cuando la usan: en el turno aparece **"🎁 Descontar de su tarjeta"**. Cada movimiento queda registrado y el saldo nunca queda negativo.
 
+## WhatsApp automático a la clienta (opcional)
+
+Cuando se agenda un turno, desde la web o con "+ Turno" en el panel, a la clienta le llega solo un WhatsApp del número de ABARU:
+
+> Hola Sofía 💅 Tu turno en ABARU quedó agendado para el **jueves 10 de diciembre** a las **15:30** hs (Soft gel). Te esperamos en Lomas de Solymar. Si no podés venir, avisanos por acá 💗
+
+WhatsApp solo permite mensajes automáticos con su **API oficial (Meta)**: no alcanza con la app común. Se configura una sola vez:
+
+1. **Meta**: en business.facebook.com creá la cuenta comercial. En developers.facebook.com creá una app tipo *Business* y agregale **WhatsApp**. Después registrá el número de ABARU: con la opción *coexistencia* puede seguir usando la app WhatsApp Business en el celular. Si no, usá un número aparte.
+2. **Plantilla**: en *WhatsApp Manager → Plantillas*, creá una nueva:
+   - Nombre: `turno_agendado`.
+   - Categoría: **Utilidad**.
+   - Idioma: Español (`es`).
+   - Texto: `Hola {{1}} 💅 Tu turno en ABARU quedó agendado para el {{2}} a las {{3}} hs ({{4}}). Te esperamos en Lomas de Solymar. Si no podés venir, avisanos por acá 💗`
+
+   Meta la aprueba en minutos u horas.
+3. **Token**: en *Configuración del negocio → Usuarios del sistema*, creá un usuario con permiso `whatsapp_business_messaging` y generá un token **permanente**. Anotá también el *Phone number ID* (aparece en la app, en WhatsApp → Configuración de la API).
+4. **Supabase → Edge Functions**: subí la función `supabase/functions/aviso-turno`, ya sea con `supabase functions deploy aviso-turno --no-verify-jwt` o pegando el código en el editor web. En *Secrets*, cargá:
+   - `WA_TOKEN`: el token del paso 3.
+   - `WA_PHONE_ID`: el Phone number ID.
+   - `AVISO_SECRETO`: cualquier clave larga que inventes.
+5. **Supabase → Database → Webhooks → Create**:
+   - Tabla `reservas`, evento **Insert**.
+   - Tipo *Supabase Edge Function*: `aviso-turno`.
+   - Header `x-abaru-secreto` con la misma clave que pusiste en `AVISO_SECRETO`.
+
+**Costo**: los mensajes de utilidad son pagos y se cobran por mensaje, con tarifa por país (Uruguay ronda unos centavos de dólar). Se paga con tarjeta en Meta. Los teléfonos se aceptan como los escriben (`093 407 510`, `+598…`). Si un número no es válido, el turno se guarda igual y simplemente no sale el mensaje.
+
 ## Notas
 
 - Las fotos de *Inspo* están en `img/trabajos/` y la lista está en `index.html` (`galeria`).
