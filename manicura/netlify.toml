@@ -1,0 +1,25 @@
+# Netlify: publica esta carpeta tal cual (no hay paso de compilación).
+[build]
+  publish = "."
+
+# El panel y el manual no aparecen en Google.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/manual/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Las fotos casi no cambian: que el navegador las guarde una semana.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

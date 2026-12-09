@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de ABARU</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Manual de uso de la web de reservas de un estudio de uñas y de su panel de administración. Explica, con capturas de celular, cómo reservan las clientas, cómo se manejan la agenda, los turnos, los bloqueos, los servicios, las tarjetas de regalo y las reseñas. Estética rosa y elegante, como un folleto del salón.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno y prolijo, como la carta impresa del salón; voseo, frases cortas.
+   IDEA: el folleto de ABARU que se deja en el mostrador: tapa rosa, páginas con el celular en la mano.
+   PICTURE: capturas reales de la web y del panel dentro de celulares, con el paso explicado al lado.
+   COLOUR and TYPE: rosa ABARU dominante, tinta ciruela de apoyo, destello blanco; Italiana para títulos, Poppins para leer.
+   LAYOUT: tapa a lo ancho, índice en una fila, cada sección: celular a un lado y pasos numerados al otro; en celular se apila. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf4f7,#1d161f);--papel:light-dark(#ffffff,#28202b);--ink:light-dark(#2b2230,#f6eef3);--gris:light-dark(#7d7182,#b9adbf);
+  --rosa:#f27fb2;--rosa-o:light-dark(#d9558f,#f59cc4);--rosa-s:light-dark(#f8cfe0,#4a2d3d);--borde:light-dark(#f0dbe5,#3a2e3e);--tel:#2b2230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Italiana,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,48px);margin-bottom:10px}
+h3{font-size:28px;margin:0 0 8px}
+p{margin:0 0 12px}
+a{color:var(--rosa-o)}
+b{font-weight:600}
+.ancho{max-width:1140px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+
+/* tapa */
+.tapa{background:linear-gradient(160deg,#f7a9cb 0%,#f27fb2 55%,#e5659d 100%);color:#fff;position:relative;overflow:hidden}
+.tapa::after{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),transparent 65%)}
+.tapa .ancho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;position:relative;z-index:1}
+.tapa .marca{font-family:Italiana,serif;font-size:22px;letter-spacing:.02em;opacity:.95}
+.tapa h1{font-size:clamp(52px,8vw,92px);margin:8px 0 14px}
+.tapa .bajada{font-size:17px;max-width:30em;opacity:.95}
+.tapa .datos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tapa .datos span{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font-size:13px}
+.duo{position:relative;height:500px}
+.duo .tel{position:absolute;width:230px}
+.duo .tel:first-child{left:4%;top:0;transform:rotate(-5deg)}
+.duo .tel:last-child{right:4%;top:46px;transform:rotate(4deg)}
+
+/* celular */
+.tel{border:7px solid var(--tel);border-radius:34px;overflow:hidden;background:var(--tel);box-shadow:0 30px 60px -24px rgba(90,30,60,.55);flex:none}
+.tel img{display:block;width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;background:#f6e9ef}
+.tel.libre img{aspect-ratio:auto}
+.tel.chico{width:200px}
+.cap{display:block;width:100%;max-width:330px;border-radius:24px;box-shadow:0 24px 50px -26px rgba(90,30,60,.5);border:1px solid var(--borde)}
+
+/* índice */
+.indice{background:var(--papel);border-bottom:1px solid var(--borde);z-index:5}
+.indice .scroll{display:flex;gap:6px;padding:12px max(5vw,18px);max-width:1240px;margin:0 auto}
+.indice a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--borde);min-height:40px;display:flex;align-items:center}
+.indice a:hover,.indice a:focus-visible{background:var(--rosa-s);outline:none}
+@media(min-width:900px){.indice{position:sticky;top:0}}
+.scroll{overflow-x:auto}
+
+/* resumen */
+.flujo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;counter-reset:f}
+.flujo div{background:var(--papel);border:1px solid var(--borde);border-radius:24px;padding:18px;position:relative}
+.flujo div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rosa);color:#fff;font-weight:600;margin-bottom:10px}
+.flujo b{display:block;margin-bottom:4px}
+.flujo small{color:var(--gris);font-size:14px;line-height:1.45;display:block}
+.nota{background:var(--rosa-s);border-radius:20px;padding:14px 18px;margin-top:18px;font-size:15px}
+
+/* secciones con celular */
+.parte{border-top:1px solid var(--borde)}
+.parte .intro{max-width:44em;color:var(--gris);font-size:17px;margin-bottom:26px}
+.paso{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start;padding:26px 0;border-top:1px dashed var(--borde)}
+.paso:first-of-type{border-top:0}
+.paso .tel{width:240px}
+.paso ol,.paso ul{margin:0 0 12px;padding-left:1.2em}
+.paso li{margin-bottom:6px}
+.paso li::marker{color:var(--rosa-o);font-weight:600}
+.etq{display:inline-block;font-size:13px;font-weight:500;color:var(--rosa-o);margin-bottom:4px}
+.btnx{display:inline-block;background:var(--rosa);color:#fff;border-radius:999px;padding:1px 10px;font-size:14px;font-weight:500;white-space:nowrap}
+.btnv{display:inline-block;border:1px solid var(--borde);background:var(--papel);border-radius:999px;padding:0 10px;font-size:14px;white-space:nowrap}
+.ok{color:var(--gris);font-size:15px}
+
+/* recetas */
+.recetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.receta{background:var(--papel);border:1px solid var(--borde);border-radius:24px;padding:18px 20px}
+.receta b{display:block;font-size:16px;margin-bottom:6px}
+.receta p{font-size:14.5px;color:var(--gris);margin:0}
+
+/* faq */
+details{background:var(--papel);border:1px solid var(--borde);border-radius:20px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:500;padding:12px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--gris);font-size:15px}
+.pie{text-align:center;color:var(--gris);font-size:14px;padding:40px 18px 56px}
+.pie .marca{font-family:Italiana,serif;font-size:30px;color:var(--rosa-o);display:block}
+
+@media(max-width:860px){
+  .tapa .ancho{grid-template-columns:1fr}
+  .duo{height:430px;max-width:420px;width:100%;margin:0 auto}
+  .duo .tel{width:190px}
+  .flujo{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .paso{grid-template-columns:1fr}
+  .paso .tel{width:min(250px,80%);margin:0 auto}
+  .flujo{grid-template-columns:1fr}
+  .duo{height:380px}.duo .tel{width:165px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .duo .tel{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}
+  .duo .tel:last-child{animation-delay:.15s}
+  @keyframes sube{from{opacity:0;translate:0 30px}}
+}
+@media print{.indice{display:none}.tel{box-shadow:none}.paso{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="tapa band">
+  <div class="ancho">
+    <div>
+      <div class="marca">ABARU · Nails</div>
+      <h1>Manual de uso</h1>
+      <p class="bajada">Todo lo que hace tu web, explicado simple: cómo reservan tus clientas y cómo manejás tu agenda desde el celular, sin usar ningún otro sistema.</p>
+      <div class="datos"><span>Web para clientas</span><span>Panel del estudio</span><span>Tarjetas de regalo</span><span>Reseñas</span></div>
+    </div>
+    <div class="duo" aria-hidden="true">
+      <div class="tel"><img src="img/w-portada.jpg" alt=""></div>
+      <div class="tel"><img src="img/a-agenda.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Secciones"><div class="scroll">
+  <a href="#resumen">Cómo funciona</a><a href="#web">La web</a><a href="#reservar">Reservar</a><a href="#regalo">Tarjetas de regalo</a>
+  <a href="#panel">Tu panel</a><a href="#agenda">Agenda y turnos</a><a href="#bloqueos">Bloqueos</a><a href="#servicios">Servicios</a>
+  <a href="#tarjetas">Tarjetas</a><a href="#resenas">Reseñas</a><a href="#ajustes">Ajustes</a><a href="#recetas">Cómo hago para…</a><a href="#faq">Preguntas</a>
+</div></nav>
+
+<main>
+<section class="band" id="resumen">
+  <div class="ancho">
+    <h2>Cómo funciona todo</h2>
+    <p class="intro" style="color:var(--gris);font-size:17px;max-width:44em">Tu web tiene dos partes que comparten la misma agenda: la <b>web</b>, que ven tus clientas, y el <b>panel</b>, que solo ves vos con tu email y contraseña. Lo que pasa en una se ve al instante en la otra.</p>
+    <div class="flujo">
+      <div><b>La clienta elige</b><small>Servicio, día y hora. Solo ve los horarios libres donde entra su turno completo.</small></div>
+      <div><b>El horario queda tomado</b><small>Apenas confirma, ese horario desaparece para todas las demás. Es imposible que dos se superpongan.</small></div>
+      <div><b>Te aparece en el panel</b><small>Como turno <b>Nuevo</b>, con su nombre, celular, servicio y la inspo que eligió.</small></div>
+      <div><b>Lo confirmás</b><small>Con un toque le mandás el WhatsApp de confirmación ya escrito, y queda <b>Confirmado</b>.</small></div>
+    </div>
+    <p class="nota">Las clientas <b>nunca</b> ven nombres ni turnos de otras personas: solo ven qué horarios están libres. Los días y horas que bloqueás tampoco aparecen.</p>
+  </div>
+</section>
+
+<section class="band parte" id="web">
+  <div class="ancho">
+    <h2>La web para tus clientas</h2>
+    <p class="intro">Es tu vidriera y tu agenda abierta las 24 horas. Funciona en celular y en compu.</p>
+
+    <div class="paso">
+      <div class="tel"><img src="img/w-portada.jpg" alt="Portada de la web con el cartel de neón" loading="lazy"></div>
+      <div><span class="etq">Arriba de todo</span><h3>Portada y ticket de reserva</h3>
+        <p>Primero se ve tu cartel de neón y, debajo, el <b>ticket de reserva</b>: una tarjeta con tu foto, tu puntaje de reseñas y el próximo horario libre.</p>
+        <p>El ticket se va completando a medida que la clienta elige servicio, día y fotos de inspo. El botón rosa siempre le dice qué le falta.</p>
+        <p class="ok">Abajo de la pantalla queda fija una barrita con el resumen y el botón <span class="btnx">Reservar</span>, para que nunca tenga que volver a subir.</p></div>
+    </div>
+
+    <div class="paso">
+      <div class="tel"><img src="img/w-inspo.jpg" alt="Grilla de inspo con corazones y botones más" loading="lazy"></div>
+      <div><span class="etq">Inspo</span><h3>Fotos de tus trabajos</h3>
+        <p>Una grilla con tus trabajos que se puede filtrar (Nude, Cat eye, French, Diseños). Cada foto tiene dos botones:</p>
+        <ul>
+          <li><b>♥ Corazón</b>: la guarda en sus favoritos, en su propio celular. El corazón de arriba muestra cuántas guardó y filtra solo esas.</li>
+          <li><b>⊕ Más</b>: la suma a su turno. La foto queda marcada “✓ En tu turno” y <b>te llega a vos</b> junto con la reserva, para que sepas qué diseño quiere.</li>
+        </ul>
+        <p class="ok">Cada vez que toca uno, aparece un aviso abajo confirmando que se guardó.</p></div>
+    </div>
+
+    <div class="paso">
+      <div class="tel"><img src="img/w-servicios.jpg" alt="Lista de servicios con precio y duración" loading="lazy"></div>
+      <div><span class="etq">Servicios, vos y reseñas</span><h3>Lo que ofrecés</h3>
+        <p><b>Servicios</b>: cada uno con su foto, precio y duración. Tocando uno se empieza a reservar con ese servicio ya elegido.</p>
+        <p><b>Sobre vos</b>: tu foto y una presentación.</p>
+        <p><b>Reseñas</b>: las opiniones de tus clientas con estrellas. Solo puede opinar alguien que vino a un turno real, y una sola vez por turno. Si todavía no hay ninguna, la sección no se muestra.</p>
+        <p><b>Info</b>: horarios, dirección, WhatsApp e Instagram, que salen de lo que cargues en <b>Ajustes</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="reservar">
+  <div class="ancho">
+    <h2>Cómo reserva una clienta</h2>
+    <p class="intro">Son tres pasos, en una ventanita que se abre desde abajo. Lleva menos de un minuto.</p>
+
+    <div class="paso">
+      <div class="tel"><img src="img/w-servicio.jpg" alt="Paso 1: elegir servicio" loading="lazy"></div>
+      <div><span class="etq">Paso 1</span><h3>Servicio</h3>
+        <p>Elige uno o varios servicios. Se suman el precio y la duración. Arriba ve las fotos de inspo que eligió, y puede sacar alguna con la ×.</p></div>
+    </div>
+    <div class="paso">
+      <div class="tel"><img src="img/w-fecha.jpg" alt="Paso 2: calendario y horarios libres" loading="lazy"></div>
+      <div><span class="etq">Paso 2</span><h3>Día y hora</h3>
+        <p>El calendario solo deja tocar días en que atendés. Al elegir un día aparecen <b>solo los horarios libres donde entra el turno completo</b>: si dura 2 horas, no le ofrece un hueco de 1 hora.</p>
+        <p class="ok">Se tienen en cuenta tus turnos, tus bloqueos, la anticipación mínima y hasta cuántos días adelante se puede reservar (todo eso se cambia en Ajustes).</p></div>
+    </div>
+    <div class="paso">
+      <div class="tel"><img src="img/w-datos.jpg" alt="Paso 3: nombre y celular" loading="lazy"></div>
+      <div><span class="etq">Paso 3</span><h3>Sus datos</h3>
+        <p>Nombre, celular y una nota opcional (por ejemplo “vengo con acrílico de otro lado”). Si le regalaron una tarjeta, pone el código y ve el saldo al instante.</p>
+        <p>Al tocar <span class="btnx">Confirmar turno</span> el horario queda reservado. Si justo otra persona lo tomó un segundo antes, le avisa y le muestra los horarios que quedan.</p></div>
+    </div>
+    <div class="paso">
+      <div class="tel libre"><img src="img/w-listo.jpg" alt="Turno reservado" loading="lazy"></div>
+      <div><span class="etq">Listo</span><h3>¡Turno reservado!</h3>
+        <p>Ve el resumen de su turno y un botón para avisarte por WhatsApp con todos los datos. El turno ya está en tu panel aunque no te escriba.</p>
+        <p class="ok">Para evitar reservas en broma, cada celular puede tener como máximo una cantidad de turnos futuros (3 por defecto).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="regalo">
+  <div class="ancho">
+    <h2>Tarjetas de regalo en la web</h2>
+    <div class="paso">
+      <div class="tel libre"><img src="img/w-regalo.jpg" alt="Sección de tarjeta de regalo" loading="lazy"></div>
+      <div>
+        <p>Cualquiera puede armar una tarjeta: elige servicios o un monto, para quién y de parte de quién, y ve cómo queda. El botón <span class="btnx">Pedir tarjeta por WhatsApp</span> te manda el pedido a vos.</p>
+        <p><b>El pago lo coordinás vos</b> (transferencia, efectivo, como prefieras). Cuando está pago, creás la tarjeta en tu panel y se la mandás como imagen. Más abajo, en <a href="#tarjetas">Tarjetas</a>, está cómo se hace.</p>
+        <p>Quien la recibe puede ver su saldo en la web con el código (“¿Te regalaron una tarjeta?”) y usarlo al reservar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="panel">
+  <div class="ancho">
+    <h2>Tu panel del estudio</h2>
+    <p class="intro">Es donde manejás todo. Se abre desde el link del panel, o al final de tu web en <b>“Acceso estudio”</b>. Guardalo en la pantalla de inicio del celular y queda como una app.</p>
+    <div class="paso">
+      <div class="tel"><img src="img/a-login.jpg" alt="Pantalla de ingreso al panel" loading="lazy"></div>
+      <div><span class="etq">Entrar</span><h3>Tu email y contraseña</h3>
+        <p>Solo entran los emails que estén habilitados como dueña del estudio. Nadie puede crearse una cuenta desde afuera.</p>
+        <p>Abajo tenés siete secciones: <b>Agenda, Turnos, Bloqueos, Servicios, Tarjetas, Reseñas y Ajustes</b>. El número rosa sobre “Turnos” son los turnos nuevos que todavía no confirmaste.</p>
+        <p class="ok">La contraseña la cambiás cuando quieras en Ajustes. El botón <b>Salir</b> está arriba a la derecha.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="agenda">
+  <div class="ancho">
+    <h2>Agenda y turnos</h2>
+    <div class="paso">
+      <div class="tel"><img src="img/a-agenda.jpg" alt="Agenda del día" loading="lazy"></div>
+      <div><span class="etq">Agenda</span><h3>Tu día, de un vistazo</h3>
+        <ul>
+          <li>Arriba, la <b>semana</b>: los puntitos bajo cada día son los turnos que tiene.</li>
+          <li>Tres números: turnos del día, horas libres y plata del día.</li>
+          <li>La <b>línea del día</b> muestra tus turnos, tus bloqueos y los <b>huecos libres</b>. En cada hueco tenés <span class="btnv">+ Turno</span> (para cargar a alguien que te escribió) y <span class="btnv">Bloquear</span>.</li>
+          <li>Abajo, <b>“Tu próximo turno”</b>.</li>
+        </ul></div>
+    </div>
+    <div class="paso">
+      <div class="tel"><img src="img/a-turno.jpg" alt="Detalle de un turno con acciones" loading="lazy"></div>
+      <div><span class="etq">Tocando un turno</span><h3>Todo lo que podés hacer</h3>
+        <ul>
+          <li><span class="btnx" style="background:#25b35a">Confirmar y avisar por WhatsApp</span>: abre WhatsApp con el mensaje de confirmación ya escrito para la clienta, y marca el turno como confirmado.</li>
+          <li><b>Marcar confirmado</b>: si ya hablaron por otro lado.</li>
+          <li><b>Mandar recordatorio</b>: el día antes, un mensaje listo para recordarle el turno.</li>
+          <li><b>Cambiar hora</b>: ponés el día y la hora nuevos. Si choca con otro turno, te avisa y no lo guarda.</li>
+          <li><b>Cancelar turno</b>: libera el horario al instante para otra clienta. Con el botón <b>WhatsApp</b> le escribís.</li>
+          <li>Cuando ya pasó: <b>Marcar como hecho</b> y <b>⭐ Pedir reseña por WhatsApp</b>, que le manda un link para dejar su opinión.</li>
+          <li>Si reservó con tarjeta de regalo: <b>🎁 Descontar de su tarjeta</b>.</li>
+        </ul>
+        <p class="ok">También ves la nota que dejó y las fotos de inspo que eligió.</p></div>
+    </div>
+    <div class="paso">
+      <div class="tel"><img src="img/a-turnos.jpg" alt="Lista de turnos" loading="lazy"></div>
+      <div><span class="etq">Turnos</span><h3>La lista completa</h3>
+        <p>Separados en <b>Nuevos</b> (falta confirmar), <b>Próximos</b>, <b>Pasados</b> y <b>Cancelados</b>. Los nuevos tienen una etiqueta amarilla. Tocá cualquiera para ver sus acciones.</p>
+        <p>Con <span class="btnx">+ Turno</span> cargás un turno a mano (alguien que te llamó o te escribió). Ese horario también desaparece de la web.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="bloqueos">
+  <div class="ancho">
+    <h2>Bloqueos</h2>
+    <div class="paso">
+      <div class="tel"><img src="img/a-bloqueos.jpg" alt="Lista de bloqueos" loading="lazy"></div>
+      <div>
+        <p>Para los momentos en que no querés o no podés atender: un trámite, un feriado, vacaciones.</p>
+        <ul>
+          <li><b>Bloquear un día completo</b> o <b>varios días</b> (vacaciones).</li>
+          <li>Unas horas: desde la Agenda, en un hueco libre, con <span class="btnv">Bloquear</span>.</li>
+          <li>Le podés poner un motivo (“Navidad”). La clienta no lo ve: para ella ese horario simplemente no existe.</li>
+        </ul>
+        <p class="ok">Si bloqueás un momento donde ya hay un turno, el panel te avisa para que lo muevas o lo canceles. El turno no se borra solo.</p>
+        <p>Para sacar un bloqueo, tocá <span class="btnv">Quitar</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="servicios">
+  <div class="ancho">
+    <h2>Servicios y precios</h2>
+    <div class="paso">
+      <div class="tel"><img src="img/a-servicios.jpg" alt="Lista de servicios del panel" loading="lazy"></div>
+      <div>
+        <p>Tocá un servicio para cambiarlo, o <span class="btnx">+ Nuevo</span> para agregar uno. De cada servicio cargás:</p>
+        <ul>
+          <li><b>Nombre</b> y <b>descripción corta</b>.</li>
+          <li><b>Precio</b>.</li>
+          <li><b>Duración en minutos</b>: es lo más importante, porque define qué horarios se ofrecen. Si un servicio dura 120, la web solo ofrece huecos de 2 horas.</li>
+          <li><b>Seña</b> (opcional): si ponés un monto, la clienta ve que para confirmar se pide esa seña.</li>
+          <li><b>Foto</b>, <b>orden</b> en la lista y <b>Visible en la web</b>.</li>
+        </ul>
+        <p class="ok">Los cambios se ven en la web al instante. Si un servicio no lo hacés por un tiempo, apagá “Visible en la web” en vez de borrarlo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="tarjetas">
+  <div class="ancho">
+    <h2>Tarjetas de regalo</h2>
+    <p class="intro">Cada tarjeta tiene un código único (por ejemplo ABARU-TRC6-22MA) que guarda el saldo. Se puede usar en varias visitas hasta que se termine.</p>
+    <div class="paso">
+      <div class="tel"><img src="img/a-tarjeta-nueva.jpg" alt="Crear tarjeta nueva" loading="lazy"></div>
+      <div><span class="etq">1 · Crearla</span><h3>Cuando alguien te compra una</h3>
+        <ol>
+          <li>En <b>Tarjetas</b>, tocá <span class="btnx">+ Nueva</span>.</li>
+          <li>Elegí los servicios que regalan (opcional), el <b>monto</b>, para quién, de parte de quién y un mensaje.</li>
+          <li>Opcional: una fecha de vencimiento (viene puesta a 6 meses; dejala vacía si no vence).</li>
+          <li>Abajo ves cómo queda. Tocá <span class="btnx">Crear tarjeta</span> y se genera el código.</li>
+        </ol></div>
+    </div>
+    <div class="paso">
+      <div class="tel"><img src="img/a-tarjeta.jpg" alt="Tarjeta creada con opciones para enviar" loading="lazy"></div>
+      <div><span class="etq">2 · Mandarla y usarla</span><h3>Imagen, código y saldo</h3>
+        <ul>
+          <li><span class="btnx">Enviar imagen</span>: abre “Compartir” del celular con la tarjeta como imagen y el link, lista para mandar por WhatsApp.</li>
+          <li><b>Descargar</b> guarda la imagen. <b>Mandar texto</b> manda solo el texto con el código y el link. <b>Copiar código</b> lo copia.</li>
+          <li><b>Usar saldo</b>: ponés el monto y tocás <b>Descontar</b> cuando la usan, o <b>Cargar saldo</b> si le suman plata. El saldo nunca puede quedar negativo.</li>
+          <li><b>Movimientos</b>: el historial de cada descuento y carga.</li>
+          <li><b>Anular</b> o <b>Reactivar</b> la tarjeta.</li>
+        </ul>
+        <p class="ok">Si la clienta puso el código al reservar, en el turno te aparece <b>🎁 Descontar de su tarjeta</b> y lo hacés desde ahí.</p></div>
+    </div>
+    <div class="paso">
+      <div class="tel"><img src="img/a-tarjetas.jpg" alt="Lista de tarjetas" loading="lazy"></div>
+      <div><span class="etq">La lista</span><h3>Cuánto vendiste y cuánto queda</h3>
+        <p>Arriba ves cuántas tarjetas tienen saldo, cuánta plata está a favor de clientas y cuánto vendiste en total. Cada tarjeta muestra si está <b>Activa</b>, <b>Usada</b>, <b>Vencida</b> o <b>Anulada</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="resenas">
+  <div class="ancho">
+    <h2>Reseñas</h2>
+    <div class="paso">
+      <div class="tel"><img src="img/a-resenas.jpg" alt="Reseñas en el panel" loading="lazy"></div>
+      <div>
+        <ol>
+          <li>Después de un turno, tocalo y elegí <b>⭐ Pedir reseña por WhatsApp</b>. A la clienta le llega un link único.</li>
+          <li>Ella elige las estrellas y escribe. La reseña se publica sola, con su nombre abreviado (“Sofía R.”).</li>
+          <li>Desde <b>Reseñas</b> podés <b>Ocultar</b> una (deja de verse en la web) o <b>Borrarla</b>.</li>
+        </ol>
+        <p class="ok">Como cada link sirve para un solo turno, nadie puede inventar reseñas. Las que dicen “ejemplo” son de muestra y desaparecen cuando llegan las reales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="ajustes">
+  <div class="ancho">
+    <h2>Ajustes</h2>
+    <div class="paso">
+      <div class="tel"><img src="img/a-ajustes.jpg" alt="Ajustes de horario" loading="lazy"></div>
+      <div>
+        <p><b>Horario semanal</b>: las franjas en que atendés cada día. Podés poner varias por día (mañana y tarde) con <b>+ Agregar franja</b>, o dejar un día sin franjas si no trabajás.</p>
+        <p><b>Reglas de reserva</b>:</p>
+        <ul>
+          <li><b>Turnos cada (min)</b>: cada cuántos minutos se ofrecen horarios (30 por defecto: 8:00, 8:30, 9:00…).</li>
+          <li><b>Anticipación (horas)</b> (3 por defecto: nadie puede reservar para dentro de una hora).</li>
+          <li><b>Reservas hasta</b> cuántos días adelante (45 por defecto).</li>
+          <li><b>Turnos por celular</b>: máximo de turnos futuros por número (3 por defecto).</li>
+        </ul>
+        <p><b>Contacto</b>: WhatsApp (con 598 adelante, ej. 59893407510), Instagram, dirección y link de Google Maps.</p>
+        <p><b>Contraseña</b>: para cambiarla, mínimo 8 caracteres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="recetas">
+  <div class="ancho">
+    <h2>Cómo hago para…</h2>
+    <p class="intro">Las tareas de todos los días, en una línea.</p>
+    <div class="recetas">
+      <div class="receta"><b>Confirmar un turno nuevo</b><p>Turnos → Nuevos → tocalo → Confirmar y avisar por WhatsApp → Enviar.</p></div>
+      <div class="receta"><b>Anotar a alguien que me escribió</b><p>Agenda → en el hueco libre, + Turno → servicio, nombre y celular → Agendar turno.</p></div>
+      <div class="receta"><b>Mover un turno</b><p>Tocá el turno → Cambiar hora → día y hora nuevos → Guardar nuevo horario. Después avisale por WhatsApp.</p></div>
+      <div class="receta"><b>Cancelar un turno</b><p>Tocá el turno → Cancelar turno. El horario vuelve a estar libre en la web.</p></div>
+      <div class="receta"><b>Irme de vacaciones</b><p>Bloqueos → Bloquear varios días (vacaciones) → desde, hasta y motivo → Bloquear.</p></div>
+      <div class="receta"><b>No atender una tarde</b><p>Agenda → elegí el día → en el hueco, Bloquear.</p></div>
+      <div class="receta"><b>Cambiar un precio o la duración</b><p>Servicios → tocá el servicio → cambiá precio o minutos → Guardar.</p></div>
+      <div class="receta"><b>Cobrar una seña</b><p>Servicios → tocá el servicio → Seña ($). La clienta lo ve al reservar.</p></div>
+      <div class="receta"><b>Vender una tarjeta de regalo</b><p>Cuando esté paga: Tarjetas → + Nueva → monto y nombres → Crear → Enviar imagen.</p></div>
+      <div class="receta"><b>Cobrar con tarjeta de regalo</b><p>En el turno, 🎁 Descontar de su tarjeta. O en Tarjetas → la tarjeta → Usar saldo → Descontar.</p></div>
+      <div class="receta"><b>Conseguir reseñas</b><p>Después del turno: tocalo → ⭐ Pedir reseña por WhatsApp.</p></div>
+      <div class="receta"><b>Cambiar mis horarios de atención</b><p>Ajustes → Horario semanal → cambiá las franjas → Guardar horario.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band parte" id="faq">
+  <div class="ancho">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Puede pasar que dos clientas reserven el mismo horario?</summary><p>No. La base de datos lo impide: si dos tocan “Confirmar” a la vez, la segunda recibe el aviso de que ese horario se acaba de ocupar y elige otro.</p></details>
+    <details><summary>¿Las clientas ven quién más tiene turno?</summary><p>No. La web solo sabe qué horarios están libres. Los nombres, celulares y notas solo se ven en tu panel.</p></details>
+    <details><summary>¿Tengo que confirmar cada turno?</summary><p>El horario ya queda apartado apenas reservan. Confirmar es para que la clienta sepa que lo viste. Recomendado: hacerlo el mismo día con el botón de WhatsApp.</p></details>
+    <details><summary>¿Le llega un WhatsApp automático a la clienta?</summary><p>Está preparado, pero se activa aparte: necesita la cuenta de WhatsApp Business de Meta y cada mensaje cuesta unos centavos de dólar. Mientras tanto, el botón “Confirmar y avisar por WhatsApp” te deja el mensaje escrito y solo tocás Enviar.</p></details>
+    <details><summary>¿Qué pasa si una clienta no viene?</summary><p>Podés dejarlo como está o cancelarlo. Si una persona reserva de más, el límite de turnos por celular lo frena.</p></details>
+    <details><summary>¿Dónde se guardan los favoritos (♥) de las clientas?</summary><p>En el celular de cada clienta: son su lista personal y vos no los ves. Las fotos que suman con ⊕ sí te llegan con la reserva.</p></details>
+    <details><summary>¿Puedo usar el panel desde la compu y el celular?</summary><p>Sí, desde cualquier dispositivo con tu email y contraseña. Todo está sincronizado.</p></details>
+    <details><summary>Me olvidé la contraseña</summary><p>Avisale a quien te armó la web: se resetea desde Supabase (el lugar donde se guardan los datos) en un minuto.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><span class="marca">ABARU</span>Lomas de Solymar · Uruguay<br>Las capturas son de la versión de prueba, con datos de ejemplo.</footer>
+
+</body>
+</html>
