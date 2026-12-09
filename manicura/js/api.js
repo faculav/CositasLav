@@ -162,6 +162,7 @@
       ["Kapping", "Refuerzo sobre tu uña natural.", 90, 950, "img/trabajos/trabajo-1.jpg"],
       ["Esmaltado semipermanente", "Color de larga duración con brillo.", 60, 800, "img/trabajos/trabajo-3.jpg"],
       ["Manicuría rusa + esmaltado común", "Limpieza profunda de cutículas.", 60, 550, "img/trabajos/trabajo-5.jpg"],
+      ["Estética de pie", "Limpieza, limado, cutículas e hidratación de pies.", 60, 800, "img/servicio-pies.jpg"],
     ].map(([nombre, descripcion, minutos, precio, foto], i) => ({ id: i + 1, nombre, descripcion, minutos, precio, sena: 0, foto, orden: i + 1, activo: true }));
 
     function semilla() {
@@ -169,7 +170,7 @@
         ajustes: { id: 1, whatsapp: "59893407510", instagram: "https://www.instagram.com/abaru_nails/", direccion: "Lomas de Solymar, km 26 sobre Av. Giannattasio. Manzana 305, Solar 7.",
           maps_link: "https://www.google.com/maps/search/?api=1&query=Lomas+de+Solymar+Giannattasio+km+26+Canelones", nota_precios: "Precios base: pueden variar según el diseño y el largo.",
           intervalo_min: 30, anticipacion_horas: 3, dias_adelante: 45, max_reservas_por_telefono: 3 },
-        horarios: HOR, servicios: SERV, reservas: [], bloqueos: [], sec: { horarios: 9, servicios: 6, bloqueos: 1 },
+        horarios: HOR, servicios: SERV, reservas: [], bloqueos: [], sec: { horarios: 9, servicios: SERV.length + 1, bloqueos: 1 },
       };
       // turnos de ejemplo para que la agenda no arranque vacía
       const gente = [["Lucía Fernández", "099 412 330", 1, "Almendradas, largo medio"], ["Sofía Rodríguez", "098 225 117", 4, ""], ["Camila Pereira", "091 734 662", 2, "Vengo con acrílico de otro lado"],
@@ -210,6 +211,9 @@
       if (!memoria || !memoria.resenas) { memoria = semilla(); grabar(); }
       if (!memoria.tarjetas) { memoria.tarjetas = []; memoria.movs = []; memoria.sec.tarjetas = 1; memoria.sec.movs = 1; grabar(); }
       if (memoria.ajustes.whatsapp === "59899000000") { memoria.ajustes.whatsapp = "59893407510"; grabar(); }
+      if (!memoria.migPies) { memoria.migPies = true;
+        if (!memoria.servicios.some(x => /pie/i.test(x.nombre))) { const n = SERV.find(x => /pie/i.test(x.nombre)); memoria.servicios.push({ ...n, id: Math.max(0, ...memoria.servicios.map(x => x.id)) + 1, orden: Math.max(0, ...memoria.servicios.map(x => x.orden)) + 1 }); memoria.sec.servicios = Math.max(memoria.sec.servicios || 1, ...memoria.servicios.map(x => x.id + 1)); }
+        grabar(); }
       if (memoria.ajustes.instagram === "https://instagram.com/") { memoria.ajustes.instagram = "https://www.instagram.com/abaru_nails/"; grabar(); }
       return memoria;
     };

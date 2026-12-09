@@ -16,7 +16,7 @@
    LAYOUT: tapa a lo ancho, índice en una fila, cada sección: celular a un lado y pasos numerados al otro; en celular se apila. */
 :root{color-scheme:light dark;
   --bg:light-dark(#fbf4f7,#1d161f);--papel:light-dark(#ffffff,#28202b);--ink:light-dark(#2b2230,#f6eef3);--gris:light-dark(#7d7182,#b9adbf);
-  --rosa:#f27fb2;--rosa-o:light-dark(#d9558f,#f59cc4);--rosa-s:light-dark(#f8cfe0,#4a2d3d);--borde:light-dark(#f0dbe5,#3a2e3e);--tel:#2b2230}
+  --rosa:#f27fb2;--cel:#5cc6d6;--cel-o:light-dark(#2a9fb3,#7fd6e3);--rosa-o:light-dark(#d9558f,#f59cc4);--rosa-s:light-dark(#f8cfe0,#4a2d3d);--borde:light-dark(#f0dbe5,#3a2e3e);--tel:#2b2230}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -31,7 +31,7 @@ b{font-weight:600}
 .band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
 
 /* tapa */
-.tapa{background:linear-gradient(160deg,#f7a9cb 0%,#f27fb2 55%,#e5659d 100%);color:#fff;position:relative;overflow:hidden}
+.tapa{background:linear-gradient(160deg,#f7a9cb 0%,#f27fb2 50%,#e5659d 78%,#b98fc4 100%);color:#fff;position:relative;overflow:hidden}
 .tapa::after{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),transparent 65%)}
 .tapa .ancho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;position:relative;z-index:1}
 .tapa .marca{font-family:Italiana,serif;font-size:22px;letter-spacing:.02em;opacity:.95}
@@ -62,10 +62,10 @@ b{font-weight:600}
 /* resumen */
 .flujo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;counter-reset:f}
 .flujo div{background:var(--papel);border:1px solid var(--borde);border-radius:24px;padding:18px;position:relative}
-.flujo div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rosa);color:#fff;font-weight:600;margin-bottom:10px}
-.flujo b{display:block;margin-bottom:4px}
+.flujo div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rosa),var(--cel));color:#fff;font-weight:600;margin-bottom:10px}
+.flujo b{display:block;margin-bottom:4px}.flujo small b{display:inline;margin:0}
 .flujo small{color:var(--gris);font-size:14px;line-height:1.45;display:block}
-.nota{background:var(--rosa-s);border-radius:20px;padding:14px 18px;margin-top:18px;font-size:15px}
+.nota{background:linear-gradient(120deg,var(--rosa-s),light-dark(#d6f1f5,#24414a));border-radius:20px;padding:14px 18px;margin-top:18px;font-size:15px}
 
 /* secciones con celular */
 .parte{border-top:1px solid var(--borde)}
@@ -76,7 +76,7 @@ b{font-weight:600}
 .paso ol,.paso ul{margin:0 0 12px;padding-left:1.2em}
 .paso li{margin-bottom:6px}
 .paso li::marker{color:var(--rosa-o);font-weight:600}
-.etq{display:inline-block;font-size:13px;font-weight:500;color:var(--rosa-o);margin-bottom:4px}
+.etq{display:inline-block;font-size:13px;font-weight:500;color:var(--cel-o);margin-bottom:4px}
 .btnx{display:inline-block;background:var(--rosa);color:#fff;border-radius:999px;padding:1px 10px;font-size:14px;font-weight:500;white-space:nowrap}
 .btnv{display:inline-block;border:1px solid var(--borde);background:var(--papel);border-radius:999px;padding:0 10px;font-size:14px;white-space:nowrap}
 .ok{color:var(--gris);font-size:15px}
@@ -92,7 +92,7 @@ details{background:var(--papel);border:1px solid var(--borde);border-radius:20px
 summary{cursor:pointer;font-weight:500;padding:12px 0;min-height:44px;list-style-position:outside}
 details p{color:var(--gris);font-size:15px}
 .pie{text-align:center;color:var(--gris);font-size:14px;padding:40px 18px 56px}
-.pie .marca{font-family:Italiana,serif;font-size:30px;color:var(--rosa-o);display:block}
+.pie .marca{font-family:Italiana,serif;font-size:30px;color:var(--cel-o);display:block}
 
 @media(max-width:860px){
   .tapa .ancho{grid-template-columns:1fr}
@@ -111,7 +111,7 @@ details p{color:var(--gris);font-size:15px}
   .duo .tel:last-child{animation-delay:.15s}
   @keyframes sube{from{opacity:0;translate:0 30px}}
 }
-@media print{.indice{display:none}.tel{box-shadow:none}.paso{break-inside:avoid}}
+@media print{.indice{display:none}.tel{box-shadow:none}.paso,.flujo,.receta,details,.nota{break-inside:avoid}h2,h3,.intro{break-after:avoid}.parte{break-before:page}.duo .tel{animation:none!important}.band{padding:28px 36px}.tapa{min-height:1120px;display:flex;align-items:center}.tapa .duo{height:560px}#resumen{break-before:page}}
 </style>
 </head>
 <body>

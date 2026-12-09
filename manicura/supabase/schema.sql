@@ -431,3 +431,9 @@ select * from (values
   ('Esmaltado semipermanente', 'Color de larga duración con brillo.', 60, 800, 0, 'img/trabajos/trabajo-3.jpg', 4),
   ('Manicuría rusa + esmaltado común', 'Limpieza profunda de cutículas.', 60, 550, 0, 'img/trabajos/trabajo-5.jpg', 5)
 ) v where not exists (select 1 from public.servicios);
+
+-- Estética de pie (agregado después: se suma también a bases ya creadas)
+insert into public.servicios (nombre, descripcion, minutos, precio, sena, foto, orden)
+select 'Estética de pie', 'Limpieza, limado, cutículas e hidratación de pies.', 60, 800, 0, 'img/servicio-pies.jpg',
+       coalesce((select max(orden) from public.servicios), 0) + 1
+where not exists (select 1 from public.servicios where nombre ilike '%pie%');

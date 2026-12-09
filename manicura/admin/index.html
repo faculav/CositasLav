@@ -289,7 +289,7 @@ const largoDia = iso => { const d = fecha(iso); return `${DIAS[d.getDay()]} ${d.
 const cortoDia = iso => { const d = fecha(iso); return `${DIAS[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}`; };
 const lunes = iso => { const d = fecha(iso); return sumar(iso, -((d.getDay() + 6) % 7)); };
 const foto = f => !f ? "" : /^(https?:|data:|\/)/.test(f) ? f : "../" + f;
-const FOTOS = [1,2,3,4,5,6].map(i => `img/trabajos/trabajo-${i}.jpg`);
+const FOTOS = [...[1,2,3,4,5,6].map(i => `img/trabajos/trabajo-${i}.jpg`), "img/servicio-pies.jpg"];
 // celular uruguayo → formato de WhatsApp (598…)
 const waNum = t => { let d = U.soloDig(t); if (d.startsWith("00")) d = d.slice(2); if (d.length === 9 && d[0] === "0") d = "598" + d.slice(1); else if (d.length === 8 && d[0] === "9") d = "598" + d; return d; };
 const wa = (tel, txt) => `https://wa.me/${waNum(tel)}?text=${encodeURIComponent(txt)}`;
