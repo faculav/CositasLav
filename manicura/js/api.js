@@ -58,13 +58,27 @@
     const borrarSes = () => { ses = null; try { localStorage.removeItem(SES); } catch {} };
     let renovando = null;
 
-    async function http(path, { method = "GET", body, auth = false, prefer, base = "/rest/v1" } = {}) {
+    async function http(path, { method = "GET", body, auth = false, prefer, base = "/rest/v1", reintentar } = {}) {
       const headers = { apikey: KEY, "Content-Type": "application/json", Authorization: "Bearer " + KEY };
       if (auth) { await asegurar(); headers.Authorization = "Bearer " + ses.access_token; }
       if (prefer) headers.Prefer = prefer;
+      // lecturas: hasta 4 intentos con espera creciente y 9 s de límite cada uno (la red del celular falla a veces)
+      const intentos = reintentar ?? (method === "GET" ? 4 : 1);
       let r;
-      try { r = await fetch(BASE + base + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }); }
-      catch (e) { throw new ApiError("RED", e.message); }
+      for (let i = 0; ; i++) {
+        const ctl = typeof AbortController === "function" ? new AbortController() : null;
+        const t = ctl && setTimeout(() => ctl.abort(), 9000);
+        try {
+          r = await fetch(BASE + base + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: ctl?.signal, cache: "no-store" });
+          clearTimeout(t);
+          if (r.status >= 500 && i + 1 < intentos) throw new Error("HTTP " + r.status);
+          break;
+        } catch (e) {
+          clearTimeout(t);
+          if (i + 1 >= intentos) throw new ApiError("RED", e.message);
+          await new Promise(ok => setTimeout(ok, [500, 1200, 2500][i] || 2500));
+        }
+      }
       const txt = await r.text(); let j = null;
       try { j = txt ? JSON.parse(txt) : null; } catch {}
       if (!r.ok) {
@@ -97,13 +111,13 @@
         ]);
         return { ajustes: a[0] || {}, horarios: conHoras(h), servicios: s };
       },
-      async ocupado(desde, hasta) { return conFechas(await http("/rpc/ocupado", { method: "POST", body: { desde, hasta } }) || []); },
+      async ocupado(desde, hasta) { return conFechas(await http("/rpc/ocupado", { method: "POST", body: { desde, hasta }, reintentar: 4 }) || []); },
       reservar: p => http("/rpc/reservar", { method: "POST", body: {
         p_inicio: p.inicio, p_servicios: p.servicios, p_nombre: p.nombre, p_telefono: p.telefono, p_nota: p.nota || "", p_inspo: p.inspo || [], p_tarjeta: p.tarjeta || "" } }),
-      async verTarjeta(c) { const r = await http("/rpc/ver_tarjeta", { method: "POST", body: { p_codigo: c } }); if (!r?.length) throw new ApiError("TARJETA"); return r[0]; },
+      async verTarjeta(c) { const r = await http("/rpc/ver_tarjeta", { method: "POST", body: { p_codigo: c }, reintentar: 3 }); if (!r?.length) throw new ApiError("TARJETA"); return r[0]; },
 
-      resenas: () => http("/rpc/resenas_publicas", { method: "POST", body: {} }),
-      async turnoParaResena(id) { const r = await http("/rpc/turno_para_resena", { method: "POST", body: { p_reserva: id } }); if (!r?.length) throw new ApiError("RESENA_NO_DISPONIBLE"); return { ...r[0], inicio: norm(r[0].inicio) }; },
+      resenas: () => http("/rpc/resenas_publicas", { method: "POST", body: {}, reintentar: 3 }),
+      async turnoParaResena(id) { const r = await http("/rpc/turno_para_resena", { method: "POST", body: { p_reserva: id }, reintentar: 3 }); if (!r?.length) throw new ApiError("RESENA_NO_DISPONIBLE"); return { ...r[0], inicio: norm(r[0].inicio) }; },
       dejarResena: (id, estrellas, texto) => http("/rpc/dejar_resena", { method: "POST", body: { p_reserva: id, p_estrellas: estrellas, p_texto: texto || "" } }),
 
       sesion: () => ses && { email: ses.email },

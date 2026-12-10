@@ -234,6 +234,8 @@ footer img{height:60px;margin-bottom:8px}
 /* barra flotante */
 .flota{position:fixed;left:50%;bottom:14px;transform:translate(-50%,150%);z-index:40;width:min(560px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(130,60,95,.25);transition:transform .3s}
 .flota.on{transform:translate(-50%,0)}
+.flota{bottom:calc(14px + var(--badge,0px));transition:transform .35s,bottom .25s}
+.aviso-t{bottom:calc(88px + var(--badge,0px))}
 .flota small{display:block;font-size:11px;color:var(--gris)}
 .flota b{font-weight:600;font-size:14px;white-space:nowrap}
 .flota .btn{min-height:46px;padding:0 22px;font-size:15px}
@@ -455,6 +457,7 @@ body{background:radial-gradient(1200px 600px at 100% 30%,rgba(92,198,214,.10),tr
 </div>
 
 <script src="config.js"></script>
+<script>try{const u=(window.ABARU_CONFIG||{}).supabaseUrl;if(u){const l=document.createElement("link");l.rel="preconnect";l.href=u;l.crossOrigin="";document.head.appendChild(l)}}catch(e){}</script>
 <script src="js/api.js"></script>
 <script src="js/tarjeta.js"></script>
 <script>
@@ -576,7 +579,7 @@ function mensaje(r) {
 function renderTicket() {
   if (est.cargando || est.errorCarga) {
     $("#reserva").innerHTML = `<div class="tk"><div class="listo-tk">${est.errorCarga
-      ? `<h3>Uy…</h3><p>No pudimos cargar la agenda. Revisá tu conexión.</p><button class="btn btn-r" data-accion="reintentar">Reintentar</button>
+      ? `<h3>Uy…</h3><p>La conexión está lenta. Seguimos intentando solos; si querés, tocá Reintentar.</p><button class="btn btn-r" data-accion="reintentar">Reintentar</button>
          <a class="btn btn-v" data-wa href="${esc(waLink("¡Hola! Quería reservar un turno 💅"))}" target="_blank" rel="noopener" style="margin-top:8px">Reservar por WhatsApp</a>`
       : `<span class="spin" aria-hidden="true"></span><p style="margin:12px 0 4px">Cargando la agenda…</p>`}</div></div>`;
     renderFlota(); return;
@@ -774,6 +777,21 @@ if (matchMedia("(hover:hover)").matches && !matchMedia("(prefers-reduced-motion:
   });
 }
 
+// Netlify (plan gratis) agrega su botón "Powered by Netlify" abajo a la derecha.
+// Si se cruza con nuestra barra de reservar, la subimos justo por encima.
+function ajustarBadge() {
+  const f = document.getElementById("nl-badge-frame"), fl = $("#flota");
+  let h = 0;
+  if (f && getComputedStyle(f).display !== "none" && getComputedStyle(f).visibility !== "hidden") {
+    const r = f.getBoundingClientRect(), w = fl.getBoundingClientRect();
+    if (r.height > 0 && r.left < w.right && r.top < innerHeight) h = Math.ceil(innerHeight - r.top) - 6;
+  }
+  document.documentElement.style.setProperty("--badge", Math.max(0, h) + "px");
+}
+let rafBadge = 0; const pedirBadge = () => { if (!rafBadge) rafBadge = requestAnimationFrame(() => { rafBadge = 0; ajustarBadge(); }); };
+new MutationObserver(pedirBadge).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:["style","class","hidden"] });
+addEventListener("resize", pedirBadge); [800, 2000, 4000, 8000].forEach(t => setTimeout(ajustarBadge, t));
+
 /* ---------- paneles ---------- */
 let panelActual = null;
 function tiraInspo() {
@@ -923,16 +941,32 @@ $("#fl-btn").onclick = () => { if (est.listo || !falta() || est.cargando) $("#re
 const obsTk = new IntersectionObserver(([en]) => $("#flota").classList.toggle("on", !en.isIntersecting && en.boundingClientRect.top < 0), { threshold:0 });
 obsTk.observe($("#reserva"));
 // si vuelve a la pestaña después de un rato, refresco lo ocupado
+window.addEventListener("online", () => { if (est.errorCarga) iniciar(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !est.cargando && !est.errorCarga) cargarOcupado().then(() => { panelActual === "fecha" ? renderPanel() : renderTicket(); }).catch(() => {}); });
 
+// Servicios, horarios y datos de contacto se guardan en el celular: la próxima visita se ven al instante,
+// aunque la red tarde. Lo OCUPADO nunca se guarda: siempre se pide fresco, para no ofrecer horarios tomados.
+const CACHE = "abaru-catalogo-v1";
+const leerCache = () => { try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); return c && c.modo === API.modo ? c.datos : null; } catch { return null; } };
+let tReintento;
 async function iniciar() {
+  clearTimeout(tReintento);
   est.cargando = true; est.errorCarga = false; renderTicket();
+  const cache = leerCache();
+  if (cache && !CONFIG.servicios.length) { aplicar(cache); pintarFijos(); renderRegalo(); }
   try {
-    aplicar(await API.cargar());
+    let datos;
+    try { datos = await API.cargar(); try { localStorage.setItem(CACHE, JSON.stringify({ modo:API.modo, datos })); } catch {} }
+    catch (e) { if (!cache) throw e; datos = cache; }
+    aplicar(datos);
     limite = new Date(hoy); limite.setDate(limite.getDate() + CONFIG.diasAdelante);
+    pintarFijos(); renderRegalo();
     await cargarOcupado();
-    est.cargando = false; pintarFijos(); renderRegalo();
-  } catch (e) { est.cargando = false; est.errorCarga = true; }
+    est.cargando = false;
+  } catch (e) {
+    est.cargando = false; est.errorCarga = true;
+    tReintento = setTimeout(iniciar, 6000);   // sigue intentando sola
+  }
   renderInspo(); renderTicket();
   cargarResenas();
   if (rv.id && !est.errorCarga) abrirResena();
