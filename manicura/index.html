@@ -171,6 +171,12 @@ a{color:inherit} button{font:inherit;color:inherit}
 /* reseñas */
 .res-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .res-cab p{color:var(--gris)}
+.res-nota[hidden]{display:none}
+.res-lista:has(.res-vacia){grid-auto-flow:row;grid-auto-columns:auto}
+.res-vacia{width:100%}
+.res-dejar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.res-dejar small{color:var(--gris);font-size:13px}
+.res-vacia{grid-column:1/-1;text-align:center;color:var(--gris);background:var(--hoja);border:1px dashed var(--borde);border-radius:22px;padding:26px 18px}
 .res-nota{display:flex;align-items:center;gap:12px;background:var(--hoja);border:1px solid var(--borde);border-radius:22px;padding:10px 16px}
 .res-nota b{font-family:Italiana,serif;font-size:44px;font-weight:400;line-height:1}
 .res-nota small{display:block;color:var(--gris);font-size:12px}
@@ -279,6 +285,7 @@ footer img{height:60px;margin-bottom:8px}
 .sinhora{color:var(--gris);font-size:14px}
 .campos{display:grid;gap:10px}
 .campos label{display:grid;gap:5px;font-size:13px;color:var(--gris)}
+.campos .ayuda-c{font-size:11.5px;color:var(--gris);opacity:.85}
 .campos input,.campos textarea{min-height:52px;padding:12px 18px;border-radius:20px;border:1px solid rgba(43,34,48,.1);background:#fff;font:16px Poppins,sans-serif;color:var(--ink)}
 .campos textarea{min-height:84px;resize:vertical}
 .err{font-size:13px;color:var(--rosa-o);text-align:center;margin-top:8px;min-height:1em}
@@ -394,12 +401,13 @@ body{background:radial-gradient(1200px 600px at 100% 30%,rgba(92,198,214,.10),tr
       </div>
     </div>
   </section>
-  <section class="bloque ancho" id="resenas" hidden>
+  <section class="bloque ancho" id="resenas">
     <div class="res-cab">
-      <div><h2>Reseñas</h2><p>Verificadas: solo pueden opinar clientas que vinieron al estudio.</p></div>
-      <div class="res-nota" id="res-nota"></div>
+      <div><h2>Reseñas</h2><p>Lo que cuentan las clientas del estudio.</p></div>
+      <div class="res-nota" id="res-nota" hidden></div>
     </div>
     <div class="res-lista" id="res-lista"></div>
+    <div class="res-dejar"><button class="btn btn-b" id="dejar-resena" type="button">★ Dejar mi reseña</button><small>¿Ya viniste? Contanos cómo te fue.</small></div>
   </section>
 
   <section class="bloque ancho" id="regalo">
@@ -675,12 +683,12 @@ function hace(f) {
 }
 async function cargarResenas() { try { resenas = await API.resenas(); } catch { resenas = []; } renderResenas(); }
 function renderResenas() {
-  $("#resenas").hidden = !resenas.length;
-  if (!resenas.length) return;
-  $("#res-nota").innerHTML = `<b>${promedio()}</b><div>${estrellas(Math.round(resenas.reduce((t, r) => t + r.estrellas, 0) / resenas.length))}<small>${resenas.length} reseña${resenas.length > 1 ? "s" : ""} verificada${resenas.length > 1 ? "s" : ""}</small></div>`;
+  $("#res-nota").hidden = !resenas.length;
+  if (!resenas.length) { $("#res-lista").innerHTML = `<p class="res-vacia">Todavía no hay reseñas publicadas. ¿Viniste al estudio? Sé la primera en contar cómo te fue 💅</p>`; if (!est.cargando && !est.listo) renderTicket(); return; }
+  $("#res-nota").innerHTML = `<b>${promedio()}</b><div>${estrellas(Math.round(resenas.reduce((t, r) => t + r.estrellas, 0) / resenas.length))}<small>${resenas.length} reseña${resenas.length > 1 ? "s" : ""}</small></div>`;
   $("#res-lista").innerHTML = resenas.map(r => `<article class="rs">
     <div class="rs-c"><i aria-hidden="true">${esc(r.nombre.charAt(0).toUpperCase())}</i><div><b>${esc(r.nombre)}</b><small>${hace(r.creada)}</small></div></div>
-    ${estrellas(r.estrellas)}${r.ejemplo ? `<span class="ej">Ejemplo</span>` : ""}
+    ${estrellas(r.estrellas)}
     ${r.texto ? `<p>${esc(r.texto)}</p>` : ""}${r.servicio ? `<span class="sv">${esc(r.servicio)}</span>` : ""}</article>`).join("");
   if (!est.cargando && !est.listo) renderTicket();
 }
@@ -725,7 +733,8 @@ $("#rg-saldo").addEventListener("submit", async e => {
 const tjUsable = t => t && t.activa && t.saldo > 0 && (!t.vence || t.vence >= iso(hoy));
 
 /* ---------- dejar una reseña (link ?resena=ID que manda ella) ---------- */
-const rv = { id:new URLSearchParams(location.search).get("resena"), info:null, n:0, texto:"", estado:"cargando", msg:"" };
+const rv = { id:new URLSearchParams(location.search).get("resena"), web:false, info:null, n:0, texto:"", nombre:"", tel:"", estado:"cargando", msg:"", res:"" };
+function abrirResenaWeb() { Object.assign(rv, { id:null, web:true, info:null, estado:"form", msg:"", res:"" }); abrir("resena"); }
 async function abrirResena() {
   abrir("resena");
   try { rv.info = await API.turnoParaResena(rv.id); rv.estado = "form"; }
@@ -734,11 +743,13 @@ async function abrirResena() {
 }
 async function enviarResena(btn) {
   if (!rv.n) { $("#err").textContent = "Elegí cuántas estrellas le das."; return; }
+  if (rv.web && (rv.nombre.trim().length < 2 || rv.tel.replace(/\D/g, "").length < 8)) { $("#err").textContent = "Poné tu nombre y tu celular."; return; }
   btn.disabled = true; btn.textContent = "Enviando…";
   try {
+    if (rv.web) { rv.res = await API.dejarResenaWeb(rv.nombre, rv.tel, rv.n, $("#r-texto").value); rv.estado = "listo"; rv.n = 0; rv.texto = ""; cargarResenas(); renderPanel(); return; }
     await API.dejarResena(rv.id, rv.n, $("#r-texto").value);
     rv.estado = "listo"; history.replaceState(null, "", location.pathname + location.hash); cargarResenas();
-  } catch (e) { rv.estado = e.code === "RESENA_YA_EXISTE" || e.code === "RESENA_NO_DISPONIBLE" ? "error" : "form"; rv.msg = e.message; if (rv.estado === "form") { renderPanel(); $("#err").textContent = e.message; return; } }
+  } catch (e) { rv.estado = !rv.web && (e.code === "RESENA_YA_EXISTE" || e.code === "RESENA_NO_DISPONIBLE") ? "error" : "form"; rv.msg = e.message; if (rv.estado === "form") { renderPanel(); $("#err").textContent = e.message; return; } }
   renderPanel();
 }
 
@@ -835,13 +846,16 @@ function renderPanel() {
   if (panelActual === "resena") {
     if (rv.estado === "cargando") c.innerHTML = `<p class="sinhora" style="text-align:center;padding:30px 0">Cargando…</p>`;
     else if (rv.estado === "error") c.innerHTML = `<div class="listo-tk"><p>${esc(rv.msg)}</p><button class="btn btn-r" data-cerrar-p>Ir a la web</button></div>`;
-    else if (rv.estado === "listo") c.innerHTML = `<div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Gracias!</h3><p>Tu reseña ya está publicada. Nos ayuda muchísimo 💗</p><button class="btn btn-r" data-cerrar-p>Ver la web</button></div>`;
-    else c.innerHTML = `<p style="text-align:center;margin-bottom:4px">¿Cómo te fue con tu <b>${esc(rv.info.servicio)}</b>, ${esc(rv.info.nombre)}?</p>
+    else if (rv.estado === "listo") c.innerHTML = `<div class="listo-tk"><img src="img/destello.png" alt=""><h3>¡Gracias!</h3><p>${rv.res === "pendiente" ? "Recibimos tu reseña. ABARU la revisa y aparece en la web en breve 💗" : "Tu reseña ya está publicada. Nos ayuda muchísimo 💗"}</p><button class="btn btn-r" data-cerrar-p>Ver la web</button></div>`;
+    else c.innerHTML = `${rv.web ? `<p style="text-align:center;margin-bottom:4px">¿Cómo te fue en el estudio?</p>` : `<p style="text-align:center;margin-bottom:4px">¿Cómo te fue con tu <b>${esc(rv.info.servicio)}</b>, ${esc(rv.info.nombre)}?</p>`}
       <div class="estrellas" role="radiogroup" aria-label="Puntaje">${[1,2,3,4,5].map(n => `<button class="${n <= rv.n ? "on" : ""}" data-estrella="${n}" role="radio" aria-checked="${n === rv.n}" aria-label="${n} estrella${n > 1 ? "s" : ""}">★</button>`).join("")}</div>
-      <form class="campos" novalidate onsubmit="return false"><label>Contanos (opcional)<textarea id="r-texto" maxlength="600" placeholder="¿Qué te gustó? ¿Cómo quedaron tus uñas?">${esc(rv.texto)}</textarea></label></form>
+      <form class="campos" novalidate onsubmit="return false">${rv.web ? `<label>Nombre y apellido<input id="r-nombre" autocomplete="name" maxlength="60" placeholder="Sofía Pérez" value="${esc(rv.nombre)}"></label>
+        <label>Celular<input id="r-tel" type="tel" autocomplete="tel" maxlength="20" placeholder="09X XXX XXX" value="${esc(rv.tel)}"><small class="ayuda-c">No se publica. Sirve para saber que viniste al estudio.</small></label>` : ""}<label>Contanos (opcional)<textarea id="r-texto" maxlength="600" placeholder="¿Qué te gustó? ¿Cómo quedaron tus uñas?">${esc(rv.texto)}</textarea></label></form>
       <p class="sinhora" style="text-align:center;margin-top:8px">Se publica con tu nombre y la inicial de tu apellido.</p>
       <div class="pie"><button class="btn btn-r" id="r-enviar">Publicar reseña</button><p class="err" id="err"></p></div>`;
     $("#r-texto")?.addEventListener("input", e => rv.texto = e.target.value);
+    $("#r-nombre")?.addEventListener("input", e => { rv.nombre = e.target.value; $("#err").textContent = ""; });
+    $("#r-tel")?.addEventListener("input", e => { rv.tel = e.target.value; $("#err").textContent = ""; });
   }
   if (panelActual === "datos") {
     const viejo = $("#err")?.textContent || "";
@@ -894,6 +908,7 @@ $("#p-cuerpo").addEventListener("click", e => {
     confirmar();
   }
 });
+$("#dejar-resena").addEventListener("click", abrirResenaWeb);
 document.addEventListener("click", e => {
   const ab = e.target.closest("[data-abrir]"), irA = e.target.closest("[data-ir]"), el = e.target.closest("[data-elegir]"), acc = e.target.closest("[data-accion]");
   if (ab) { if (ab.dataset.abrir === "fecha" && !est.serv.size) abrir("servicio"); else abrir(ab.dataset.abrir); }

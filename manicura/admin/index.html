@@ -254,7 +254,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px calc(120px + var(--bp
     <button data-tab="bloqueos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12" stroke-linecap="round"/></svg>Bloqueos</button>
     <button data-tab="servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 21V11a3 3 0 0 1 6 0v10M7 21h10M12 8V3" stroke-linecap="round"/></svg>Servicios</button>
     <button data-tab="tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 10 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 14 8 12 8z" stroke-linejoin="round"/></svg>Tarjetas</button>
-    <button data-tab="resenas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Reseñas</button>
+    <button data-tab="resenas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Reseñas<span class="badge" id="badge-rs" hidden></span></button>
     <button data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke-linecap="round"/></svg>Ajustes</button>
   </nav>
 </div>
@@ -321,8 +321,9 @@ const ocupado = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.txt 
 /* ---------- datos ---------- */
 async function cargarBase() {
   const [a, h, s, rs, tj] = await Promise.all([A.ajustes(), A.horarios(), A.servicios(), A.resenas(), A.tarjetas()]);
-  st.ajustes = a; st.horarios = h; st.servicios = s; st.resenas = rs; st.tarjetas = tj;
+  st.ajustes = a; st.horarios = h; st.servicios = s; st.resenas = rs; st.tarjetas = tj; marcarResenas();
 }
+function marcarResenas() { const n = st.resenas.filter(r => r.pendiente).length; $("#badge-rs").hidden = !n; $("#badge-rs").textContent = n; }
 async function cargarSemana() {
   const desde = st.semana, hasta = sumar(st.semana, 7);
   const [r, b] = await Promise.all([A.reservas(desde, hasta), A.bloqueos(desde, hasta)]);
@@ -833,23 +834,53 @@ ${linkTarjeta(t.codigo)}`;
    RESEÑAS
    ========================================================= */
 const estr = n => `<span style="color:var(--rosa);letter-spacing:1px">${"★".repeat(n)}</span><span style="color:#e6d3dc;letter-spacing:1px">${"★".repeat(5 - n)}</span>`;
+let rsNueva = null;
 function vResenas() {
-  const vis = st.resenas.filter(r => r.visible), prom = vis.length ? (vis.reduce((t, r) => t + r.estrellas, 0) / vis.length).toFixed(1).replace(".", ",") : "—";
-  $("#vista").innerHTML = `
-    <div class="titulo"><h2>Reseñas</h2></div>
-    <p class="ayuda" style="margin:-4px 4px 14px">Solo pueden opinar clientas que vinieron: desde un turno pasado tocá <b>“Pedir reseña por WhatsApp”</b> y le llega un link único. Si alguna no te gusta, ocultala.</p>
-    <div class="resumen"><div><b>${prom}</b><small>promedio</small></div><div><b>${vis.length}</b><small>en la web</small></div><div><b>${st.resenas.length - vis.length}</b><small>ocultas</small></div></div>
-    <div class="caja">${st.resenas.length ? st.resenas.map(r => `
-      <div class="fila-l ${r.visible ? "" : "off"}" style="align-items:flex-start">
-        <span class="t"><b>${esc(r.nombre)} · ${estr(r.estrellas)}</b><small>${esc(r.servicio)} · ${new Date(r.creada).toLocaleDateString("es-UY", { day:"numeric", month:"short" })}${r.ejemplo ? " · ejemplo" : ""}</small>
+  marcarResenas();
+  const pend = st.resenas.filter(r => r.pendiente), resto = st.resenas.filter(r => !r.pendiente);
+  const vis = resto.filter(r => r.visible), prom = vis.length ? (vis.reduce((t, r) => t + r.estrellas, 0) / vis.length).toFixed(1).replace(".", ",") : "—";
+  const cuando = r => new Date(r.creada).toLocaleDateString("es-UY", { day:"numeric", month:"short" });
+  const origen = r => r.origen === "estudio" ? "cargada por vos" : r.origen === "web" ? "desde la web" : "de un turno";
+  const fila = (r, botones) => `
+      <div class="fila-l ${r.visible || r.pendiente ? "" : "off"}" style="align-items:flex-start">
+        <span class="t"><b>${esc(r.nombre)} · ${estr(r.estrellas)}</b><small>${[r.servicio, cuando(r), origen(r), r.pendiente && r.telefono ? "cel. " + r.telefono : ""].filter(Boolean).map(esc).join(" · ")}</small>
           ${r.texto ? `<span style="display:block;font-size:14px;margin-top:4px">${esc(r.texto)}</span>` : ""}</span>
-        <span style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-b btn-s" data-rvis="${r.id}">${r.visible ? "Ocultar" : "Mostrar"}</button><button class="btn btn-x btn-s" data-rdel="${r.id}">Borrar</button></span>
-      </div>`).join("") : `<div class="vacio">Todavía no hay reseñas. Pedíselas a tus clientas después del turno ✨</div>`}</div>`;
+        <span style="display:flex;flex-direction:column;gap:6px">${botones}</span>
+      </div>`;
+  const f = rsNueva;
+  $("#vista").innerHTML = `
+    <div class="titulo"><h2>Reseñas</h2><button class="btn btn-r btn-s" id="rs-mas">+ Agregar reseña</button></div>
+    <p class="ayuda" style="margin:-4px 4px 14px">Las clientas opinan con el botón <b>“Dejar mi reseña”</b> de la web, o con el link de <b>“Pedir reseña por WhatsApp”</b> de un turno pasado. Si el celular coincide con un turno suyo, se publica sola; si no, te queda acá para que la apruebes.</p>
+    ${f ? `<div class="caja"><h3>Agregar una reseña que te mandaron</h3>
+      <p class="ayuda" style="margin:-6px 0 10px">Para opiniones reales que te llegaron por WhatsApp, Instagram o en persona. Copiá el texto tal cual y poné el nombre con la inicial del apellido.</p>
+      <div class="fila"><label class="campo">Nombre<input id="rn-nom" maxlength="60" placeholder="Sofía P." value="${esc(f.nombre)}"></label>
+        <label class="campo">Servicio (opcional)<select id="rn-serv"><option value="">—</option>${st.servicios.map(x => `<option ${x.nombre === f.servicio ? "selected" : ""}>${esc(x.nombre)}</option>`).join("")}</select></label></div>
+      <label class="campo">Estrellas<select id="rn-est">${[5,4,3,2,1].map(n => `<option value="${n}" ${n === f.estrellas ? "selected" : ""}>${"★".repeat(n)}</option>`).join("")}</select></label>
+      <label class="campo">Lo que te escribió<textarea id="rn-txt" maxlength="600" rows="3">${esc(f.texto)}</textarea></label>
+      <div class="fila"><button class="btn btn-b" id="rn-no">Cancelar</button><button class="btn btn-r" id="rn-ok">Publicar en la web</button></div></div>` : ""}
+    ${pend.length ? `<div class="caja"><h3>Esperando tu aprobación · ${pend.length}</h3>
+      <p class="ayuda" style="margin:-6px 0 4px">Llegaron desde la web con un celular que no tiene turnos. Publicá solo las de clientas reales.</p>
+      ${pend.map(r => fila(r, `<button class="btn btn-r btn-s" data-rok="${r.id}">Publicar</button><button class="btn btn-x btn-s" data-rdel="${r.id}">Borrar</button>`)).join("")}</div>` : ""}
+    <div class="resumen"><div><b>${prom}</b><small>promedio</small></div><div><b>${vis.length}</b><small>en la web</small></div><div><b>${resto.length - vis.length}</b><small>ocultas</small></div></div>
+    <div class="caja">${resto.length ? resto.map(r => fila(r, `<button class="btn btn-b btn-s" data-rvis="${r.id}">${r.visible ? "Ocultar" : "Mostrar"}</button><button class="btn btn-x btn-s" data-rdel="${r.id}">Borrar</button>`)).join("")
+      : `<div class="vacio">Todavía no hay reseñas publicadas. Pedíselas a tus clientas después del turno, o cargá las que ya te mandaron con “+ Agregar reseña” ✨</div>`}</div>`;
+  const recargar = async () => { st.resenas = await A.resenas(); vResenas(); };
+  $("#rs-mas").onclick = () => { rsNueva = rsNueva || { nombre:"", servicio:"", estrellas:5, texto:"" }; vResenas(); $("#rn-nom").focus(); };
+  if (f) {
+    const leer = () => Object.assign(f, { nombre:$("#rn-nom").value, servicio:$("#rn-serv").value, estrellas:+$("#rn-est").value, texto:$("#rn-txt").value });
+    $("#rn-no").onclick = () => { rsNueva = null; vResenas(); };
+    $("#rn-ok").onclick = async () => { leer();
+      const nombre = f.nombre.trim().replace(/\s+/g, " ");
+      if (nombre.length < 2) { toast("Poné el nombre de la clienta"); return; }
+      if (await intento(() => A.agregarResena({ nombre, servicio:f.servicio, estrellas:f.estrellas, texto:f.texto.trim() }), "Reseña publicada")) { rsNueva = null; await recargar(); } };
+  }
+  $$("[data-rok]").forEach(b => b.onclick = async () => {
+    if (await intento(() => A.actualizarResena(+b.dataset.rok, { visible:true, pendiente:false }), "Reseña publicada")) await recargar(); });
   $$("[data-rvis]").forEach(b => b.onclick = async () => { const r = st.resenas.find(x => String(x.id) === b.dataset.rvis);
-    if (await intento(() => A.actualizarResena(r.id, { visible:!r.visible }), r.visible ? "Reseña oculta" : "Reseña visible")) { st.resenas = await A.resenas(); vResenas(); } });
+    if (await intento(() => A.actualizarResena(r.id, { visible:!r.visible }), r.visible ? "Reseña oculta" : "Reseña visible")) await recargar(); });
   $$("[data-rdel]").forEach(b => b.onclick = async () => { const r = st.resenas.find(x => String(x.id) === b.dataset.rdel);
     if (!confirm(`¿Borrar la reseña de ${r.nombre}? No se puede deshacer.`)) return;
-    if (await intento(() => A.borrarResena(r.id), "Reseña borrada")) { st.resenas = await A.resenas(); vResenas(); } });
+    if (await intento(() => A.borrarResena(r.id), "Reseña borrada")) await recargar(); });
 }
 
 /* =========================================================

@@ -93,6 +93,15 @@ create table if not exists public.resenas (
   visible     boolean not null default true,
   creada      timestamptz not null default now()
 );
+-- Reseñas sin link de turno: las deja cualquiera desde el botón de la web (quedan para que ella
+-- las apruebe, salvo que el celular coincida con un turno ya hecho) o las carga ella desde el panel.
+alter table public.resenas alter column reserva_id drop not null;
+alter table public.resenas add column if not exists origen    text    not null default 'turno';
+alter table public.resenas add column if not exists pendiente boolean not null default false;
+alter table public.resenas add column if not exists telefono  text    not null default '';
+do $$ begin
+  alter table public.resenas add constraint resenas_origen_ok check (origen in ('turno','web','estudio'));
+exception when duplicate_object then null; end $$;
 
 -- Tarjetas de regalo. El código es la "llave": quien lo tiene puede ver el saldo.
 -- El saldo solo cambia con mover_tarjeta() (queda cada movimiento registrado).
@@ -357,7 +366,7 @@ create or replace function public.resenas_publicas()
 returns table (nombre text, servicio text, estrellas smallint, texto text, creada timestamptz)
 language sql stable security definer set search_path = public as $$
   select r.nombre, r.servicio, r.estrellas, r.texto, r.creada
-    from public.resenas r where r.visible order by r.creada desc limit 60
+    from public.resenas r where r.visible and not r.pendiente order by r.creada desc limit 60
 $$;
 
 -- Datos mínimos para mostrar el formulario de reseña de un turno.
@@ -394,6 +403,47 @@ begin
   exception when unique_violation then raise exception 'RESENA_YA_EXISTE';
   end;
 end $$;
+
+-- Botón "Dejar mi reseña" de la web. Si el celular coincide con un turno ya hecho y sin reseña,
+-- se publica al instante como verificada; si no, queda esperando que ella la apruebe en el panel.
+-- Devuelve 'publicada' o 'pendiente'. Errores: DATOS, RESENA_YA_EXISTE, RESENAS_LLENO.
+create or replace function public.dejar_resena_web(p_nombre text, p_telefono text, p_estrellas int, p_texto text default '')
+returns text
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  v_tel text := regexp_replace(coalesce(p_telefono, ''), '\D', '', 'g');
+  v_nom text := regexp_replace(trim(coalesce(p_nombre, '')), '\s+', ' ', 'g');
+  v_txt text := trim(coalesce(p_texto, ''));
+  v_ahora timestamp := now() at time zone 'America/Montevideo';
+  r public.reservas;
+  v_corto text;
+begin
+  if length(v_nom) not between 2 and 60 or length(v_tel) not between 8 and 15
+     or p_estrellas is null or p_estrellas not between 1 and 5 or length(v_txt) > 600 then
+    raise exception 'DATOS';
+  end if;
+  v_tel := regexp_replace(v_tel, '^(00)?598', '');  v_tel := regexp_replace(v_tel, '^0', '');
+  -- ¿vino a un turno con ese celular y todavía no opinó?
+  select x.* into r from public.reservas x
+   where right(regexp_replace(x.telefono, '\D', '', 'g'), 8) = right(v_tel, 8)
+     and x.estado <> 'cancelada' and x.inicio < v_ahora
+     and not exists (select 1 from public.resenas z where z.reserva_id = x.id)
+   order by x.inicio desc limit 1;
+  v_corto := upper(left(split_part(v_nom, ' ', 1), 1)) || substr(split_part(v_nom, ' ', 1), 2) || coalesce(' ' || nullif(upper(left(split_part(v_nom, ' ', 2), 1)), '') || '.', '');
+  if r.id is not null then
+    insert into public.resenas (reserva_id, nombre, servicio, estrellas, texto, origen, telefono)
+    values (r.id, v_corto, r.servicios, p_estrellas, v_txt, 'turno', v_tel);
+    return 'publicada';
+  end if;
+  -- sin turno: una sola en espera por celular, y como mucho 30 en espera en total (evita spam)
+  if exists (select 1 from public.resenas where telefono = v_tel and pendiente) then raise exception 'RESENA_YA_EXISTE'; end if;
+  if (select count(*) from public.resenas where pendiente) >= 30 then raise exception 'RESENAS_LLENO'; end if;
+  insert into public.resenas (reserva_id, nombre, servicio, estrellas, texto, origen, telefono, visible, pendiente)
+  values (null, v_corto, '', p_estrellas, v_txt, 'web', v_tel, false, true);
+  return 'pendiente';
+end $$;
+revoke all on function public.dejar_resena_web(text, text, int, text) from public;
+grant execute on function public.dejar_resena_web(text, text, int, text) to anon, authenticated;
 
 revoke all on function public.ver_tarjeta(text) from public;
 grant execute on function public.ver_tarjeta(text) to anon, authenticated;

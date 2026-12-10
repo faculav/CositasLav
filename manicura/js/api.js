@@ -37,7 +37,8 @@
     TARJETA: "No encontramos esa tarjeta, o ya no tiene saldo. Revisá el código.",
     SALDO: "No alcanza el saldo de la tarjeta.",
     RESENA_NO_DISPONIBLE: "Este link de reseña no es válido o el turno todavía no pasó.",
-    RESENA_YA_EXISTE: "Ya dejaste tu reseña para este turno. ¡Gracias!",
+    RESENA_YA_EXISTE: "Ya recibimos tu reseña. ¡Gracias!",
+    RESENAS_LLENO: "Ahora no podemos recibir más reseñas. Probá de nuevo en unos días.",
     ERROR: "Algo salió mal. Probá de nuevo.",
   };
   class ApiError extends Error {
@@ -119,6 +120,7 @@
       resenas: () => http("/rpc/resenas_publicas", { method: "POST", body: {}, reintentar: 3 }),
       async turnoParaResena(id) { const r = await http("/rpc/turno_para_resena", { method: "POST", body: { p_reserva: id }, reintentar: 3 }); if (!r?.length) throw new ApiError("RESENA_NO_DISPONIBLE"); return { ...r[0], inicio: norm(r[0].inicio) }; },
       dejarResena: (id, estrellas, texto) => http("/rpc/dejar_resena", { method: "POST", body: { p_reserva: id, p_estrellas: estrellas, p_texto: texto || "" } }),
+      dejarResenaWeb: (nombre, telefono, estrellas, texto) => http("/rpc/dejar_resena_web", { method: "POST", body: { p_nombre: nombre, p_telefono: telefono, p_estrellas: estrellas, p_texto: texto || "" } }),
 
       sesion: () => ses && { email: ses.email },
       async entrar(email, clave) {
@@ -147,6 +149,7 @@
         resenas: () => http("/resenas?select=*&order=creada.desc", { auth: true }),
         actualizarResena: async (id, c) => (await http(`/resenas?id=eq.${q(id)}`, { method: "PATCH", auth: true, prefer: "return=representation", body: c }))[0],
         borrarResena: id => http(`/resenas?id=eq.${q(id)}`, { method: "DELETE", auth: true }),
+        agregarResena: async c => (await http("/resenas", { method: "POST", auth: true, prefer: "return=representation", body: { reserva_id: null, servicio: "", texto: "", ...c, origen: "estudio", visible: true, pendiente: false } }))[0],
         tarjetas: () => http("/tarjetas?select=*&order=creada.desc", { auth: true }),
         async crearTarjeta(o) {
           for (let i = 0; i < 3; i++) {
@@ -206,13 +209,6 @@
         k++;
       }
       db.resenas = []; db.sec.resenas = 1; db.tarjetas = []; db.movs = []; db.sec.tarjetas = 1; db.sec.movs = 1;
-      const ej = [[5, "Ejemplo de reseña: así se ven las opiniones de tus clientas en la web."], [5, "Reseña de ejemplo. Cuando una clienta deja la suya, aparece acá con su nombre abreviado."],
-        [4, "Otra reseña de ejemplo, con 4 estrellas."]];
-      db.reservas.filter(r => r.estado === "completada").forEach((r, i) => {
-        if (i >= ej.length) return;
-        const [n, ap = ""] = r.nombre.split(" ");
-        db.resenas.push({ id: db.sec.resenas++, reserva_id: r.id, nombre: n + (ap ? ` ${ap[0]}.` : ""), servicio: r.servicios, estrellas: ej[i][0], texto: ej[i][1], visible: true, ejemplo: true, creada: r.fin });
-      });
       [["2026-12-25", "Navidad"], ["2027-01-01", "Año nuevo"]].forEach(([d, motivo]) => {
         const f = leerFecha(d); f.setDate(f.getDate() + 1);
         db.bloqueos.push({ id: db.sec.bloqueos++, inicio: d + "T00:00:00", fin: fd(f) + "T00:00:00", motivo, creado: new Date().toISOString() });
@@ -225,6 +221,7 @@
       if (!memoria || !memoria.resenas) { memoria = semilla(); grabar(); }
       if (!memoria.tarjetas) { memoria.tarjetas = []; memoria.movs = []; memoria.sec.tarjetas = 1; memoria.sec.movs = 1; grabar(); }
       if (memoria.ajustes.whatsapp === "59899000000") { memoria.ajustes.whatsapp = "59893407510"; grabar(); }
+      if (!memoria.migResenas) { memoria.migResenas = true; memoria.resenas = memoria.resenas.filter(r => !r.ejemplo); grabar(); }
       if (!memoria.migPies) { memoria.migPies = true;
         if (!memoria.servicios.some(x => /pie/i.test(x.nombre))) { const n = SERV.find(x => /pie/i.test(x.nombre)); memoria.servicios.push({ ...n, id: Math.max(0, ...memoria.servicios.map(x => x.id)) + 1, orden: Math.max(0, ...memoria.servicios.map(x => x.orden)) + 1 }); memoria.sec.servicios = Math.max(memoria.sec.servicios || 1, ...memoria.servicios.map(x => x.id + 1)); }
         grabar(); }
@@ -277,7 +274,7 @@
         return r.id;
       },
 
-      async resenas() { return espera(copia(cargarDb().resenas.filter(r => r.visible).sort((a, b) => a.creada < b.creada ? 1 : -1)).map(({ nombre, servicio, estrellas, texto, creada, ejemplo }) => ({ nombre, servicio, estrellas, texto, creada, ejemplo }))); },
+      async resenas() { return espera(copia(cargarDb().resenas.filter(r => r.visible && !r.pendiente).sort((a, b) => a.creada < b.creada ? 1 : -1)).map(({ nombre, servicio, estrellas, texto, creada }) => ({ nombre, servicio, estrellas, texto, creada }))); },
       async verTarjeta(c) {
         const t = cargarDb().tarjetas.find(x => x.codigo === normCodigo(c)); if (!t) { await espera(null, 300); throw new ApiError("TARJETA"); }
         const { codigo, saldo, saldo_inicial, servicios, para, de, mensaje, vence, activa } = t; return espera({ codigo, saldo, saldo_inicial, servicios, para, de, mensaje, vence, activa });
@@ -294,6 +291,17 @@
         const db = cargarDb(), r = db.reservas.find(x => x.id === id), [n, ap = ""] = r.nombre.trim().split(/\s+/);
         db.resenas.push({ id: db.sec.resenas++, reserva_id: id, nombre: n + (ap ? ` ${ap[0]}.` : ""), servicio: r.servicios, estrellas, texto: String(texto || "").trim(), visible: true, creada: new Date().toISOString() });
         grabar(); return espera(null, 300);
+      },
+      async dejarResenaWeb(nombre, telefono, estrellas, texto) {
+        let tel = soloDig(telefono); const nom = String(nombre || "").trim().replace(/\s+/g, " "), txt = String(texto || "").trim();
+        if (nom.length < 2 || nom.length > 60 || tel.length < 8 || tel.length > 15 || !(estrellas >= 1 && estrellas <= 5) || txt.length > 600) throw new ApiError("DATOS");
+        tel = tel.replace(/^(00)?598/, "").replace(/^0/, "");
+        const db = cargarDb(), [n, ap = ""] = nom.split(" "), corto = n[0].toUpperCase() + n.slice(1) + (ap ? ` ${ap[0].toUpperCase()}.` : "");
+        const r = db.reservas.filter(x => soloDig(x.telefono).slice(-8) === tel.slice(-8) && x.estado !== "cancelada" && x.inicio < fh(new Date()) && !db.resenas.some(z => z.reserva_id === x.id)).sort((a, b) => a.inicio < b.inicio ? 1 : -1)[0];
+        if (r) { db.resenas.push({ id: db.sec.resenas++, reserva_id: r.id, nombre: corto, servicio: r.servicios, estrellas, texto: txt, visible: true, pendiente: false, origen: "turno", telefono: tel, creada: new Date().toISOString() }); grabar(); return espera("publicada", 300); }
+        if (db.resenas.some(z => z.telefono === tel && z.pendiente)) throw new ApiError("RESENA_YA_EXISTE");
+        db.resenas.push({ id: db.sec.resenas++, reserva_id: null, nombre: corto, servicio: "", estrellas, texto: txt, visible: false, pendiente: true, origen: "web", telefono: tel, creada: new Date().toISOString() });
+        grabar(); return espera("pendiente", 300);
       },
 
       sesion: () => ses,
@@ -346,6 +354,7 @@
         async resenas() { return espera(copia([...cargarDb().resenas].sort((a, b) => a.creada < b.creada ? 1 : -1))); },
         async actualizarResena(id, c) { const db = cargarDb(), i = db.resenas.findIndex(r => r.id === id); db.resenas[i] = { ...db.resenas[i], ...copia(c) }; grabar(); return espera(copia(db.resenas[i])); },
         async borrarResena(id) { const db = cargarDb(); db.resenas = db.resenas.filter(r => r.id !== id); grabar(); return espera(null); },
+        async agregarResena(c) { const db = cargarDb(), r = { id: db.sec.resenas++, reserva_id: null, servicio: "", texto: "", ...copia(c), origen: "estudio", visible: true, pendiente: false, creada: c.creada || new Date().toISOString() }; db.resenas.push(r); grabar(); return espera(copia(r)); },
         async tarjetas() { return espera(copia([...cargarDb().tarjetas].sort((a, b) => a.creada < b.creada ? 1 : -1))); },
         async crearTarjeta(o) {
           if (!(o.saldo_inicial > 0)) throw new ApiError("DATOS");
