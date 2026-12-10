@@ -74,7 +74,7 @@ a{color:inherit}
 .demo-b button{color:inherit;text-decoration:underline;font-size:12px}
 
 /* layout */
-main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
+main{width:min(760px,100%);margin:0 auto;padding:18px 16px calc(120px + var(--bp,0px))}
 .titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 0 14px}
 .titulo h2{font-size:34px;line-height:1}
 .titulo .acc{display:flex;gap:8px}
@@ -86,7 +86,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 @keyframes gira{to{transform:rotate(360deg)}}
 
 /* tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:calc(env(safe-area-inset-bottom) + var(--bp,0px))}
 .tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:10px;letter-spacing:-.01em;color:var(--gris);font-weight:500}
 .tabs svg{width:23px;height:23px}
 .tabs button[aria-current="page"]{color:var(--rosa-o)}
@@ -160,7 +160,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 /* hoja (sheet) */
 .velo{position:fixed;inset:0;z-index:50;background:rgba(43,34,48,.38);opacity:0;pointer-events:none;transition:opacity .2s;display:flex;align-items:flex-end;justify-content:center}
 .velo.on{opacity:1;pointer-events:auto}
-.hoja{background:#fbf7f9;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+.hoja{background:#fbf7f9;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom) + var(--bp,0px));transform:translateY(30px);transition:transform .25s}
 .velo.on .hoja{transform:none}
 @media(min-width:700px){.velo{align-items:center}.hoja{border-radius:28px;max-height:86vh}}
 .asa{width:40px;height:4px;border-radius:2px;background:#dccdd5;margin:0 auto 10px}
@@ -216,7 +216,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 .mas-fr{color:var(--rosa-o);font-size:13px;font-weight:500;padding:4px 0}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:92px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;transition:.25s;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--bp,0px));z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;transition:.25s;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.mal{background:var(--rojo)}
 @media(min-width:900px){.toast{bottom:28px}}
@@ -271,6 +271,7 @@ main{width:min(760px,100%);margin:0 auto;padding:18px 16px 120px}
 <script src="../config.js"></script>
 <script src="../js/api.js"></script>
 <script src="../js/tarjeta.js"></script>
+<script src="../js/badge.js" defer></script>
 <script>
 {
 const API = window.AbaruAPI, A = API.admin, U = API.util;

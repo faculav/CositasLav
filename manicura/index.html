@@ -243,7 +243,7 @@ footer img{height:60px;margin-bottom:8px}
 /* ===== Paneles (suben desde abajo) ===== */
 .velo{position:fixed;inset:0;z-index:50;background:rgba(60,25,45,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .velo.on{opacity:1;pointer-events:auto}
-.panel{width:min(560px,100%);max-height:88svh;overflow-y:auto;background:#fbf6f8;border-radius:36px 36px 0 0;padding:10px 20px 24px;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.panel{width:min(560px,100%);max-height:88svh;overflow-y:auto;background:#fbf6f8;border-radius:36px 36px 0 0;padding:10px 20px calc(24px + var(--bp,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .velo.on .panel{transform:none}
 @media(min-width:700px){.velo{align-items:center}.panel{border-radius:36px;max-height:86vh}}
 .asa{width:44px;height:5px;border-radius:9px;background:rgba(43,34,48,.18);margin:4px auto 12px}
@@ -260,7 +260,7 @@ footer img{height:60px;margin-bottom:8px}
 .op .ck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(43,34,48,.2);flex:none;display:grid;place-items:center}
 .op[aria-pressed=true] .ck{background:var(--rosa);border-color:var(--rosa)}
 .op[aria-pressed=true] .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.panel .pie{position:sticky;bottom:-24px;background:linear-gradient(transparent,#fbf6f8 30%);padding:18px 0 4px;margin-top:6px}
+.panel .pie{position:sticky;bottom:calc(-24px - var(--bp,0px));background:linear-gradient(transparent,#fbf6f8 30%);padding:18px 0 calc(4px + var(--bp,0px));margin-top:6px}
 .panel .pie .btn{width:100%}
 .cal-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .cal-c b{font-weight:500;text-transform:capitalize}
@@ -460,6 +460,7 @@ body{background:radial-gradient(1200px 600px at 100% 30%,rgba(92,198,214,.10),tr
 <script>try{const u=(window.ABARU_CONFIG||{}).supabaseUrl;if(u){const l=document.createElement("link");l.rel="preconnect";l.href=u;l.crossOrigin="";document.head.appendChild(l)}}catch(e){}</script>
 <script src="js/api.js"></script>
 <script src="js/tarjeta.js"></script>
+<script src="js/badge.js" defer></script>
 <script>
 {
 /* =========================================================
@@ -776,21 +777,6 @@ if (matchMedia("(hover:hover)").matches && !matchMedia("(prefers-reduced-motion:
     c.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
   });
 }
-
-// Netlify (plan gratis) agrega su botón "Powered by Netlify" abajo a la derecha.
-// Si se cruza con nuestra barra de reservar, la subimos justo por encima.
-function ajustarBadge() {
-  const f = document.getElementById("nl-badge-frame"), fl = $("#flota");
-  let h = 0;
-  if (f && getComputedStyle(f).display !== "none" && getComputedStyle(f).visibility !== "hidden") {
-    const r = f.getBoundingClientRect(), w = fl.getBoundingClientRect();
-    if (r.height > 0 && r.left < w.right && r.top < innerHeight) h = Math.ceil(innerHeight - r.top) - 6;
-  }
-  document.documentElement.style.setProperty("--badge", Math.max(0, h) + "px");
-}
-let rafBadge = 0; const pedirBadge = () => { if (!rafBadge) rafBadge = requestAnimationFrame(() => { rafBadge = 0; ajustarBadge(); }); };
-new MutationObserver(pedirBadge).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:["style","class","hidden"] });
-addEventListener("resize", pedirBadge); [800, 2000, 4000, 8000].forEach(t => setTimeout(ajustarBadge, t));
 
 /* ---------- paneles ---------- */
 let panelActual = null;
