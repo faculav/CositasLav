@@ -182,6 +182,17 @@ create policy resenas_admin   on public.resenas   for all    using (public.es_ad
 create policy tarjetas_admin  on public.tarjetas  for all    using (public.es_admin()) with check (public.es_admin());
 create policy tarjeta_movs_admin on public.tarjeta_movs for select using (public.es_admin());
 
+-- Permisos de acceso a las tablas (explícitos: no dependen de la opción
+-- "Grant API access to new tables automatically" de Supabase). Lo que cada
+-- persona puede ver o cambiar lo deciden las políticas de arriba (RLS).
+grant usage on schema public to anon, authenticated;
+grant select on public.ajustes, public.horarios, public.servicios to anon;
+grant select, insert, update, delete on
+  public.ajustes, public.horarios, public.servicios, public.reservas, public.bloqueos,
+  public.resenas, public.tarjetas, public.tarjeta_movs to authenticated;
+grant select on public.admins to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- ---------- Funciones públicas ----------
 
 -- "abaru 7k2m 9xqp" -> "ABARU-7K2M-9XQP"
