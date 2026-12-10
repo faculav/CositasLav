@@ -28,7 +28,7 @@ Mientras `config.js` esté vacío, todo funciona en **modo demo**: los datos que
       ```
 4. **Conectar la web.** En **Project Settings → API**, copiá *Project URL* y la *anon public key* en `config.js`. Esa clave es pública a propósito: lo que protege los datos son las reglas de la base.
 5. **Publicar.**
-   1. Subí la carpeta `manicura/` a **Netlify**: se puede arrastrar y soltar en app.netlify.com/drop. El archivo `netlify.toml` ya trae la configuración.
+   1. Armá la versión para publicar con `npm install` y `npm run build` dentro de `manicura/`. Eso crea la carpeta `dist/`, con el código adaptado para que funcione también en celulares viejos (iPhone con iOS 12 o Android con Chrome 64 en adelante). Subí **`dist/`** a **Netlify**: se puede arrastrar y soltar en app.netlify.com/drop. No subas `manicura/` directo: en celulares viejos no cargarían los servicios.
    2. En **Site configuration → Change site name**, poné `abarunails`. La web queda en `https://abarunails.netlify.app`, el panel en `/admin` y el manual en `/manual`.
    3. **Dominio propio (opcional).** `abarunails.com` estaba libre al 9/12/2026, a unos US$ 12 por año. Se compra en Netlify, en **Domain management → Add a domain**, y se conecta solo, con HTTPS incluido. El dominio `.nails` no existe.
 6. **Completar en el panel.** Entrá a `tusitio/admin` y, en **Ajustes**, cargá el **WhatsApp** y el **Instagram**. En **Servicios**, revisá las duraciones y las señas.
