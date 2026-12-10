@@ -192,6 +192,7 @@ grant select, insert, update, delete on
   public.resenas, public.tarjetas, public.tarjeta_movs to authenticated;
 grant select on public.admins to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
 
 -- ---------- Funciones públicas ----------
 
