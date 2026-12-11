@@ -101,18 +101,36 @@
     .row { grid-template-columns: minmax(0, 1fr); }
     .row .c { display: none; }
   }
+
+  /* botón de idioma */
+  .right { display: flex; align-items: center; gap: 16px; justify-self: end; }
+  .lang { font-weight: 700; font-size: 14px; letter-spacing: .04em; color: inherit; }
+  .lang span { opacity: .45; } .lang span.on { opacity: 1; }
+  .nav { grid-template-columns: 1fr 1fr auto; }
+
+  /* transición suave al invertir */
+  body, .hero, .field, .rand, .seg, .seg button, .tools select, .chip, .wheel, .how, .rule, .toggle::before, .toggle::after, .mark, .row .t, h2 {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease;
+  }
+  /* entrada del título */
+  .word, .mark { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .mark { animation-delay: .08s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="col">
-    <p class="beta">Nuevo: <span>ideas de nombre para tu marca</span>, más abajo.</p>
+    <p class="beta" data-i18n-html="beta"></p>
     <div class="rule"></div>
     <div class="nav">
-      <a href="#maquina">↓ Probar</a>
-      <span class="desc">Máquina de nombres<br>nuevos para<br>tu marca</span>
-      <button class="toggle" id="theme" type="button" aria-label="Invertir colores"></button>
+      <a href="#maquina" data-i18n="try"></a>
+      <span class="desc" data-i18n-html="desc"></span>
+      <div class="right"><button class="lang" id="lang" type="button" aria-label="Cambiar idioma"><span data-l="es">ES</span> / <span data-l="en">EN</span></button><button class="toggle" id="theme" type="button" data-i18n-aria="invert"></button></div>
     </div>
     <div class="logo">
       <svg class="mark" viewBox="0 0 360 340" role="img" aria-label="Logo de Renombra">
@@ -126,18 +144,18 @@
 <main id="maquina">
   <div class="col">
     <div class="field">
-      <input id="txt" type="text" value="Tierra" aria-label="Nombre de tu marca" autocomplete="off" spellcheck="false">
-      <button class="clear" id="clear" type="button" aria-label="Borrar">×</button>
-      <button class="rand" id="rand" type="button">⚡ Otro ejemplo</button>
+      <input id="txt" type="text" value="" data-i18n-aria="input" autocomplete="off" spellcheck="false">
+      <button class="clear" id="clear" type="button" data-i18n-aria="clear">×</button>
+      <button class="rand" id="rand" type="button" data-i18n="rand"></button>
     </div>
 
     <div class="tools">
-      <div class="seg" role="group" aria-label="Mayúsculas">
+      <div class="seg" role="group" data-i18n-aria="case">
         <button type="button" data-case="as" aria-pressed="true">Aa</button>
         <button type="button" data-case="up" aria-pressed="false">AA</button>
         <button type="button" data-case="lo" aria-pressed="false">aa</button>
       </div>
-      <select id="font" aria-label="Tipografía">
+      <select id="font" data-i18n-aria="font">
         <option value="'Unbounded', sans-serif">Unbounded</option>
         <option value="'Dela Gothic One', sans-serif">Dela Gothic</option>
         <option value="'Rubik Mono One', sans-serif">Rubik Mono</option>
@@ -145,28 +163,28 @@
         <option value="'Tilt Warp', sans-serif">Tilt Warp</option>
         <option value="'Big Shoulders Display', sans-serif">Big Shoulders</option>
       </select>
-      <div class="seg" role="group" aria-label="Estilo">
+      <div class="seg" role="group" data-i18n-aria="style">
         <button type="button" id="bold" aria-pressed="true"><b>B</b></button>
         <button type="button" id="ital" aria-pressed="false"><i>I</i></button>
       </div>
-      <div class="dots" role="group" aria-label="Color del texto">
+      <div class="dots" role="group" data-i18n-aria="color">
         <button type="button" class="dot" data-c="" aria-pressed="true" aria-label="Negro"></button>
         <button type="button" class="dot" data-c="a" aria-pressed="false" aria-label="Azul"></button>
         <button type="button" class="dot" data-c="b" aria-pressed="false" aria-label="Azul claro"></button>
       </div>
-      <label>Tamaño <input id="size" type="range" min="24" max="120" value="56"></label>
+      <label><span data-i18n="size"></span> <input id="size" type="range" min="24" max="120" value="56"></label>
     </div>
 
     <div class="out" id="out"></div>
 
     <section class="ideas">
-      <h2>Más nombres para tu marca</h2>
+      <h2 data-i18n="more"></h2>
       <div class="chips" id="chips"></div>
     </section>
 
     <section class="how">
-      <div><h2>Cómo funciona</h2><p>Escribís el nombre de tu marca y cada vocal se cambia por la siguiente: a → e → i → o → u → a. Salen cinco versiones que se parecen a la original pero suenan nuevas, y abajo, más ideas: sin vocales, al revés o con otra terminación.</p></div>
-      <div><h2>Para qué sirve</h2><p>Para un cambio de nombre que no pierda lo que ya tenés: un nombre nuevo que todavía suena a tu marca. También para bautizar un producto, una línea o un proyecto. Tocá cualquier resultado para copiarlo.</p></div>
+      <div><h2 data-i18n="how"></h2><p data-i18n="howp"></p></div>
+      <div><h2 data-i18n="why"></h2><p data-i18n="whyp"></p></div>
       <div class="wheel" aria-hidden="true">a e i o u
 ↓ ↓ ↓ ↓ ↓
 e i o u a
@@ -174,11 +192,42 @@ e i o u a
 i o u a e</div>
     </section>
 
-    <footer>Diseño y código: Facundo Laviano</footer>
+    <footer data-i18n="foot"></footer>
   </div>
 </main>
 
 <script>
+  const T = {
+    es: {
+      beta: 'Nuevo: <span>ideas de nombre para tu marca</span>, más abajo.',
+      try: '↓ Probar', desc: 'Máquina de nombres<br>nuevos para<br>tu marca', invert: 'Invertir colores',
+      input: 'Nombre de tu marca', clear: 'Borrar', rand: '⚡ Otro ejemplo', size: 'Tamaño',
+      case: 'Mayúsculas', font: 'Tipografía', style: 'Estilo', color: 'Color del texto',
+      more: 'Más nombres para tu marca', how: 'Cómo funciona',
+      howp: 'Escribís el nombre de tu marca y cada vocal se cambia por la siguiente: a → e → i → o → u → a. Salen cinco versiones que se parecen a la original pero suenan nuevas, y abajo, más ideas: sin vocales, al revés o con otra terminación.',
+      why: 'Para qué sirve',
+      whyp: 'Para un cambio de nombre que no pierda lo que ya tenés: un nombre nuevo que todavía suena a tu marca. También para bautizar un producto, una línea o un proyecto. Tocá cualquier resultado para copiarlo.',
+      foot: 'Diseño y código: Facundo Laviano', copy: 'Copiar', copied: 'Copiado', empty: 'Tu marca',
+      novow: 'sin vocales', nofirst: 'sin la primera vocal', rev: 'al revés', end: 'terminación', vow: 'vocales + a',
+      ex: ['Tierra', 'Un Amargo', 'Patria', 'Refugio', 'Estudio Norte', 'Café Puerto', 'La Barbería', 'Taller Sur', 'Mercado', 'Casa Luna', 'Fábrica', 'Rambla', 'Pampa', 'Laguna', 'Buen Día'],
+      suf: ['a', 'o', 'ia', 'ix', 'ly', 'ito', 'era']
+    },
+    en: {
+      beta: 'New: <span>name ideas for your brand</span>, further down.',
+      try: '↓ Try it', desc: 'A machine for<br>new names for<br>your brand', invert: 'Invert colors',
+      input: 'Your brand name', clear: 'Clear', rand: '⚡ Another one', size: 'Size',
+      case: 'Letter case', font: 'Typeface', style: 'Style', color: 'Text color',
+      more: 'More names for your brand', how: 'How it works',
+      howp: 'Type your brand name and every vowel shifts to the next one: a → e → i → o → u → a. You get five versions that look like the original but sound new, plus more ideas below: no vowels, backwards or with a new ending.',
+      why: 'What it is for',
+      whyp: 'For a rebrand that keeps what you already have: a new name that still sounds like your brand. Also for naming a product, a line or a project. Tap any result to copy it.',
+      foot: 'Design and code: Facundo Laviano', copy: 'Copy', copied: 'Copied', empty: 'Your brand',
+      novow: 'no vowels', nofirst: 'first vowel out', rev: 'backwards', end: 'new ending', vow: 'vowels + a',
+      ex: ['Northfield', 'Harbor Coffee', 'Blue Moon', 'Sunday Market', 'Good Morning', 'Homeland', 'Lagoon', 'Workshop', 'Prairie', 'Studio North', 'Golden Hour', 'Wild Oak', 'Salt & Pepper', 'Ocean Club', 'Little Garden'],
+      suf: ['a', 'o', 'ia', 'ix', 'ly', 'io', 'er']
+    }
+  };
+
   const V = 'aeiou', VA = 'áéíóú';
   const shift = (str, k) => [...str].map(ch => {
     const lo = ch.toLowerCase(), up = ch !== lo;
@@ -189,59 +238,97 @@ i o u a e</div>
     return up ? r.toUpperCase() : r;
   }).join('');
 
-  const FRASES = ['Tierra', 'Un Amargo', 'Patria', 'Refugio', 'Estudio Norte', 'Café Puerto', 'La Barbería', 'Taller Sur', 'Mercado', 'Casa Luna', 'Fábrica', 'Rambla', 'Pampa', 'Laguna', 'Buen Día'];
-  const SUF = ['a', 'o', 'ia', 'ix', 'ly', 'ito', 'era'];
-
   const $ = id => document.getElementById(id);
   const txt = $('txt'), out = $('out'), chips = $('chips');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let mode = 'as';
+  let lang = 'es';
+  try { lang = localStorage.getItem('renombra-lang') || (navigator.language || 'es').slice(0, 2); } catch (e) {}
+  if (!T[lang]) lang = 'es';
+  const t = k => T[lang][k];
   const applyCase = s => mode === 'up' ? s.toUpperCase() : mode === 'lo' ? s.toLowerCase() : s;
 
   async function copy(text, el) {
     try { await navigator.clipboard.writeText(text); }
     catch (e) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-    el.classList.add('ok'); const c = el.querySelector('.c'); if (c) c.textContent = 'Copiado';
-    setTimeout(() => { el.classList.remove('ok'); if (c) c.textContent = 'Copiar'; }, 1200);
+    el.classList.add('ok'); const c = el.querySelector('.c'); if (c) c.textContent = t('copied');
+    setTimeout(() => { el.classList.remove('ok'); if (c) c.textContent = t('copy'); }, 1200);
   }
 
-  function render() {
-    const base = txt.value.trim() || 'Tu marca';
+  // las vocales giran como una ruleta y se frenan en su lugar
+  let spinId = 0;
+  function spin(el, final, delay) {
+    if (reduce) { el.textContent = final; return; }
+    const id = spinId, chars = [...final], start = performance.now() + delay, dur = 520;
+    const vowelAt = chars.map(c => /[aeiouáéíóú]/i.test(c));
+    function frame(now) {
+      if (id !== spinId) return;
+      const p = (now - start) / dur;
+      if (p >= 1) { el.textContent = final; return; }
+      if (p > 0) el.textContent = chars.map((c, i) => {
+        if (!vowelAt[i] || p > (i + 1) / chars.length * .9 + .1) return c;
+        const r = V[Math.floor(Math.random() * 5)];
+        return c === c.toUpperCase() && c !== c.toLowerCase() ? r.toUpperCase() : r;
+      }).join('');
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function render(animate) {
+    spinId++;
+    const base = txt.value.trim() || t('empty');
     out.innerHTML = '';
     for (let k = 0; k < 5; k++) {
       const s = applyCase(k ? shift(base, k) : base);
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'row';
-      b.innerHTML = `<span class="t"></span><span class="c">Copiar</span>`;
-      b.querySelector('.t').textContent = s;
+      b.innerHTML = `<span class="t"></span><span class="c"></span>`;
+      b.querySelector('.c').textContent = t('copy');
+      const tEl = b.querySelector('.t');
+      if (animate && k) { tEl.textContent = s; spin(tEl, s, k * 70); } else tEl.textContent = s;
       b.addEventListener('click', () => copy(s, b));
       out.appendChild(b);
     }
     const w = (base.match(/[\p{L}]+/u) || ['marca'])[0].toLowerCase();
     const stem = w.replace(/[aeiouáéíóú]+$/u, '') || w;
     const ideas = new Map();
-    const add = (t, why) => { if (t && t.length > 1 && t !== w && !ideas.has(t)) ideas.set(t, why); };
-    add(w.replace(/[aeiouáéíóú]/gu, ''), 'sin vocales');
-    add(w.replace(/[aeiouáéíóú]/u, ''), 'sin la primera vocal');
-    add([...w].reverse().join(''), 'al revés');
-    SUF.forEach(s => add(stem + s, 'terminación'));
-    for (let k = 1; k < 5; k++) add(shift(stem, k) + 'a', 'vocales + a');
+    const add = (x, why) => { if (x && x.length > 1 && x !== w && !ideas.has(x)) ideas.set(x, why); };
+    add(w.replace(/[aeiouáéíóú]/gu, ''), t('novow'));
+    add(w.replace(/[aeiouáéíóú]/u, ''), t('nofirst'));
+    add([...w].reverse().join(''), t('rev'));
+    t('suf').forEach(s => add(stem + s, t('end')));
+    for (let k = 1; k < 5; k++) add(shift(stem, k) + 'a', t('vow'));
     chips.innerHTML = '';
-    [...ideas].slice(0, 14).forEach(([t, why]) => {
-      const name = t.charAt(0).toUpperCase() + t.slice(1);
+    [...ideas].slice(0, 14).forEach(([x, why]) => {
+      const name = x.charAt(0).toUpperCase() + x.slice(1);
       const c = document.createElement('button');
       c.type = 'button'; c.className = 'chip';
-      c.innerHTML = `<span></span><small>${why}</small>`;
-      c.firstChild.textContent = name;
+      c.innerHTML = `<span></span><small></small>`;
+      c.firstChild.textContent = name; c.lastChild.textContent = why;
       c.addEventListener('click', () => copy(name, c));
       chips.appendChild(c);
     });
   }
 
-  txt.addEventListener('input', render);
-  $('clear').addEventListener('click', () => { txt.value = ''; txt.focus(); render(); });
-  $('rand').addEventListener('click', () => { let f; do { f = FRASES[Math.floor(Math.random() * FRASES.length)]; } while (f === txt.value && FRASES.length > 1); txt.value = f; render(); });
+  function setLang(l, keepText) {
+    lang = l;
+    try { localStorage.setItem('renombra-lang', l); } catch (e) {}
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
+    document.querySelectorAll('[data-i18n-html]').forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
+    document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
+    document.querySelectorAll('#lang span').forEach(s => s.classList.toggle('on', s.dataset.l === l));
+    if (!keepText) txt.value = t('ex')[0];
+    render(true);
+  }
+
+  txt.addEventListener('input', () => render(false));
+  $('clear').addEventListener('click', () => { txt.value = ''; txt.focus(); render(false); });
+  $('rand').addEventListener('click', () => { const ex = t('ex'); let f; do { f = ex[Math.floor(Math.random() * ex.length)]; } while (f === txt.value && ex.length > 1); txt.value = f; render(true); });
+  $('lang').addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
   document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => {
-    mode = b.dataset.case; document.querySelectorAll('[data-case]').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+    mode = b.dataset.case; document.querySelectorAll('[data-case]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(false);
   }));
   const style = () => {
     out.style.fontFamily = $('font').value;
@@ -256,15 +343,13 @@ i o u a e</div>
   }));
   $('font').addEventListener('change', style);
   $('size').addEventListener('input', style);
-
-  // modo claro / oscuro
   $('theme').addEventListener('click', () => {
     const root = document.documentElement;
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     root.dataset.theme = dark ? 'light' : 'dark';
   });
 
-  style(); render();
+  style(); setLang(lang);
 </script>
 </body>
 </html>
