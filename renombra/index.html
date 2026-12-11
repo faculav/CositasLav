@@ -28,8 +28,8 @@
     --tc-a: #0000ff;
     --tc-b: #1452e6;
   }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blue: #ffffff; --blue-2: #dfe4ff; --on-blue: #0000ff; --bg: #0000ff; --ink: #ffffff; --soft: rgba(255,255,255,.72); --card: #0000ff; --tc-a: #c9d4ff; --tc-b: #8ea4ff; color-scheme: dark; } }
-  :root[data-theme="dark"] { --blue: #ffffff; --blue-2: #dfe4ff; --on-blue: #0000ff; --bg: #0000ff; --ink: #ffffff; --soft: rgba(255,255,255,.72); --card: #0000ff; --tc-a: #c9d4ff; --tc-b: #8ea4ff; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blue: #ffffff; --blue-2: #dfe4ff; --on-blue: #0000ff; --bg: #0000ff; --ink: #ffffff; --soft: rgba(255,255,255,.72); --card: #0000ff; --tc-a: #c9d4ff; --tc-b: #8ea4ff; --hero: #ffffff; --hero-ink: #0000ff; color-scheme: dark; } }
+  :root[data-theme="dark"] { --blue: #ffffff; --blue-2: #dfe4ff; --on-blue: #0000ff; --bg: #0000ff; --ink: #ffffff; --soft: rgba(255,255,255,.72); --card: #0000ff; --tc-a: #c9d4ff; --tc-b: #8ea4ff; --hero: #ffffff; --hero-ink: #0000ff; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   button, input, select { font: inherit; color: inherit; }
@@ -50,7 +50,7 @@
   .toggle::before { left: 0; } .toggle::after { right: 0; background: var(--hero-ink); }
   .logo { display: flex; flex-direction: column; align-items: flex-start; gap: 34px; margin-top: 70px; }
   .word { font-family: var(--display); font-weight: 900; font-size: clamp(38px, 10.8vw, 116px); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
-  .mark { width: clamp(80px, 14vw, 132px); flex-shrink: 0; }
+  .mark { width: clamp(80px, 14vw, 132px); flex-shrink: 0; color: var(--hero-ink); }
 
   /* máquina */
   main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 70px 80px; }
@@ -116,7 +116,7 @@
     </div>
     <div class="logo">
       <svg class="mark" viewBox="0 0 360 340" role="img" aria-label="Logo de Renombra">
-        <path d="M70 312 C 74 204, 110 112, 186 92 C 250 76, 296 120, 276 168 C 258 210, 196 208, 184 240 C 172 274, 224 292, 270 274 C 300 262, 322 236, 338 208" fill="none" stroke="#fff" stroke-width="72" stroke-linecap="butt" stroke-linejoin="round"/>
+        <path d="M70 312 C 74 204, 110 112, 186 92 C 250 76, 296 120, 276 168 C 258 210, 196 208, 184 240 C 172 274, 224 292, 270 274 C 300 262, 322 236, 338 208" fill="none" stroke="currentColor" stroke-width="72" stroke-linecap="butt" stroke-linejoin="round"/>
       </svg>
       <h1 class="word">Renombra</h1>
     </div>
