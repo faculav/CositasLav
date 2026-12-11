@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palabrería</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap">
+<style>
+  /* Layout: una columna ancha; arriba la marca y el campo, abajo las cinco versiones como un catálogo tipográfico */
+  :root {
+    --bg: #f6f5f1;
+    --ink: #141414;
+    --soft: #6a6a66;
+    --line: #dcdad3;
+    --card: #ffffff;
+    --accent: #2c3cf0;
+    --accent-ink: #ffffff;
+    --ui: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121212; --ink: #f2f1ec; --soft: #9a9993; --line: #2c2c2a; --card: #1b1b1a; --accent: #7d88ff; --accent-ink: #0d0d0d; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #121212; --ink: #f2f1ec; --soft: #9a9993; --line: #2c2c2a; --card: #1b1b1a; --accent: #7d88ff; --accent-ink: #0d0d0d; color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .brand { font-weight: 800; font-size: clamp(48px, 9vw, 120px); line-height: .82; letter-spacing: -.05em; color: var(--accent); }
+  .brand span { display: block; color: var(--ink); font-weight: 400; font-family: 'Instrument Serif', serif; font-style: italic; letter-spacing: -.02em; }
+  .tag { max-width: 22em; font-size: 15px; color: var(--soft); padding-top: 8px; }
+  .tag b { color: var(--ink); font-weight: 600; }
+
+  .field { margin-top: 44px; display: flex; align-items: center; gap: 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px; padding: 6px 6px 6px 18px; }
+  .field input { flex: 1; min-width: 0; border: 0; background: none; font-size: 18px; padding: 10px 0; outline: none; }
+  .clear { width: 36px; height: 36px; border-radius: 10px; color: var(--soft); font-size: 20px; }
+  .clear:hover { color: var(--ink); }
+  .rand { background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 10px 16px; font-weight: 600; white-space: nowrap; }
+
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 14px; }
+  .seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button { padding: 6px 11px; border-radius: 7px; min-width: 38px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .tools select { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .tools label { display: inline-flex; align-items: center; gap: 10px; color: var(--soft); flex: 1; min-width: 180px; }
+  .tools input[type=range] { flex: 1; accent-color: var(--accent); }
+
+  .out { margin-top: 26px; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .row .n { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--soft); }
+  .row .t { font-size: var(--size, 64px); line-height: 1.12; overflow-wrap: anywhere; letter-spacing: -.02em; }
+  .row .c { font-size: 13px; color: var(--soft); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+  .row:hover .c, .row:focus-visible .c, .row.ok .c { opacity: 1; }
+  .row.ok .c { color: var(--accent); }
+  .row:first-child .t { color: var(--soft); }
+
+  .ideas { margin-top: 44px; }
+  .ideas h2, .how h2 { font-size: 14px; font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 100px; padding: 8px 14px; font-size: 15px; }
+  .chip small { color: var(--soft); font-size: 12px; margin-left: 6px; }
+  .chip:hover { border-color: var(--ink); }
+  .chip.ok { border-color: var(--accent); color: var(--accent); }
+
+  .how { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 32px; align-items: start; }
+  .how p { color: var(--soft); font-size: 15px; max-width: 26em; }
+  .wheel { font-family: 'Space Mono', monospace; font-size: 13px; line-height: 1.7; background: var(--accent); color: var(--accent-ink); border-radius: 18px; padding: 16px 20px; white-space: pre; }
+  footer { margin-top: 48px; font-size: 13px; color: var(--soft); }
+
+  @media (max-width: 720px) {
+    .how { grid-template-columns: minmax(0, 1fr); }
+    .row { grid-template-columns: 28px minmax(0, 1fr); }
+    .row .c { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1 class="brand">Palabrería<span>fábrica de nombres</span></h1>
+    <p class="tag">Escribí una palabra o una frase y te devuelve cinco versiones nuevas, cambiando sus vocales. <b>Tocá cualquier resultado para copiarlo.</b></p>
+  </header>
+
+  <div class="field">
+    <input id="txt" type="text" value="Sin vueltas, sin azúcar" aria-label="Palabra o frase" autocomplete="off" spellcheck="false">
+    <button class="clear" id="clear" type="button" aria-label="Borrar">×</button>
+    <button class="rand" id="rand" type="button">⚡ Al azar</button>
+  </div>
+
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Mayúsculas">
+      <button type="button" data-case="as" aria-pressed="true">Aa</button>
+      <button type="button" data-case="up" aria-pressed="false">AA</button>
+      <button type="button" data-case="lo" aria-pressed="false">aa</button>
+    </div>
+    <select id="font" aria-label="Tipografía">
+      <option value="'Bricolage Grotesque', sans-serif">Bricolage</option>
+      <option value="'Instrument Serif', serif">Instrument Serif</option>
+      <option value="'Fraunces', serif">Fraunces</option>
+      <option value="'Space Mono', monospace">Space Mono</option>
+    </select>
+    <div class="seg" role="group" aria-label="Estilo">
+      <button type="button" id="bold" aria-pressed="false"><b>B</b></button>
+      <button type="button" id="ital" aria-pressed="false"><i>I</i></button>
+    </div>
+    <label>Tamaño <input id="size" type="range" min="24" max="120" value="64"></label>
+  </div>
+
+  <div class="out" id="out"></div>
+
+  <section class="ideas">
+    <h2>Más ideas de nombre</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="how">
+    <div><h2>Cómo funciona</h2><p>Cada vocal se cambia por la siguiente: a → e → i → o → u → a. Cinco vueltas, cinco palabras que se parecen al original pero suenan nuevas. Los acentos se mantienen.</p></div>
+    <div><h2>Para qué sirve</h2><p>Para inventar nombres de marcas, productos o proyectos, para jugar con una frase o para encontrar una palabra que todavía no existe.</p></div>
+    <div class="wheel" aria-hidden="true">a e i o u
+↓ ↓ ↓ ↓ ↓
+e i o u a
+↓ ↓ ↓ ↓ ↓
+i o u a e</div>
+  </section>
+
+  <footer>Diseño y código: Facundo Laviano</footer>
+</div>
+
+<script>
+  const V = 'aeiou', VA = 'áéíóú';
+  const shift = (str, k) => [...str].map(ch => {
+    const lo = ch.toLowerCase(), up = ch !== lo;
+    let i = V.indexOf(lo), set = V;
+    if (i < 0) { i = VA.indexOf(lo); set = VA; }
+    if (i < 0) return ch;
+    const r = set[(i + k) % 5];
+    return up ? r.toUpperCase() : r;
+  }).join('');
+
+  const FRASES = ['Sin vueltas, sin azúcar', 'Buenos días', 'Tierra', 'Ronda de mate', 'Café con leche', 'Montevideo', 'Hola mundo', 'Diseño con propósito', 'Patria', 'La playlist', 'Un amargo', 'Domingo de feria', 'Volver a empezar', 'Me gusta el verano', 'Salir a caminar'];
+  const SUF = ['a', 'o', 'ia', 'ix', 'ly', 'ito', 'era'];
+
+  const $ = id => document.getElementById(id);
+  const txt = $('txt'), out = $('out'), chips = $('chips');
+  let mode = 'as';
+
+  const applyCase = s => mode === 'up' ? s.toUpperCase() : mode === 'lo' ? s.toLowerCase() : s;
+
+  async function copy(text, el) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    el.classList.add('ok'); const c = el.querySelector('.c'); if (c) c.textContent = 'Copiado';
+    setTimeout(() => { el.classList.remove('ok'); if (c) c.textContent = 'Copiar'; }, 1200);
+  }
+
+  function render() {
+    const base = txt.value.trim() || 'Escribí algo';
+    out.innerHTML = '';
+    for (let k = 0; k < 5; k++) {
+      const s = applyCase(k ? shift(base, k) : base);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'row';
+      b.innerHTML = `<span class="n">0${k + 1}</span><span class="t"></span><span class="c">Copiar</span>`;
+      b.querySelector('.t').textContent = s;
+      b.addEventListener('click', () => copy(s, b));
+      out.appendChild(b);
+    }
+    // ideas cortas a partir de la primera palabra
+    const w = (base.match(/[\p{L}]+/u) || ['marca'])[0].toLowerCase();
+    const stem = w.replace(/[aeiouáéíóú]+$/u, '') || w;
+    const ideas = new Map();
+    const add = (t, why) => { if (t && t.length > 1 && t !== w && !ideas.has(t)) ideas.set(t, why); };
+    add(w.replace(/[aeiouáéíóú]/gu, ''), 'sin vocales');
+    add(w.replace(/[aeiouáéíóú]/u, ''), 'sin la primera vocal');
+    add([...w].reverse().join(''), 'al revés');
+    SUF.forEach(s => add(stem + s, 'terminación'));
+    for (let k = 1; k < 5; k++) add(shift(stem, k) + 'a', 'vocales + a');
+    chips.innerHTML = '';
+    [...ideas].slice(0, 14).forEach(([t, why]) => {
+      const name = t.charAt(0).toUpperCase() + t.slice(1);
+      const c = document.createElement('button');
+      c.type = 'button'; c.className = 'chip';
+      c.innerHTML = `<span></span><small>${why}</small>`;
+      c.firstChild.textContent = name;
+      c.addEventListener('click', () => copy(name, c));
+      chips.appendChild(c);
+    });
+  }
+
+  txt.addEventListener('input', render);
+  $('clear').addEventListener('click', () => { txt.value = ''; txt.focus(); render(); });
+  $('rand').addEventListener('click', () => { let f; do { f = FRASES[Math.floor(Math.random() * FRASES.length)]; } while (f === txt.value && FRASES.length > 1); txt.value = f; render(); });
+  document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.case; document.querySelectorAll('[data-case]').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+  }));
+  const style = () => {
+    out.style.fontFamily = $('font').value;
+    out.style.fontWeight = $('bold').getAttribute('aria-pressed') === 'true' ? 700 : 400;
+    out.style.fontStyle = $('ital').getAttribute('aria-pressed') === 'true' ? 'italic' : 'normal';
+    out.style.setProperty('--size', $('size').value + 'px');
+  };
+  ['bold', 'ital'].forEach(id => $(id).addEventListener('click', () => { const b = $(id); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); style(); }));
+  $('font').addEventListener('change', style);
+  $('size').addEventListener('input', style);
+  style(); render();
+</script>
+</body>
+</html>
