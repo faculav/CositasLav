@@ -53,23 +53,15 @@
   .hello.fade span { opacity: 0; }
 
   /* trabajos */
-  .filters { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 18px; }
-  .filters button { color: var(--faint); }
-  .filters button[aria-pressed="true"], .filters button:hover { color: var(--ink); }
   .mosaic { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: calc((100vw - var(--side) - var(--pad) - 7 * 6px) / 16); grid-auto-flow: dense; gap: 6px; }
   .mosaic .tile { position: relative; overflow: hidden; background: var(--tile); border-radius: 3px; }
   .mosaic img { width: 100%; height: 100%; object-fit: cover; }
-  .mosaic .tile[hidden] { display: none; }
 
   /* proyectos */
   .rows { border-top: 1px solid var(--line); }
-  .row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.8fr) auto; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.8fr); gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .row h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
   .row .k { font-size: 14px; color: var(--soft); }
-  .row .links { display: flex; gap: 14px; font-size: 14px; }
-  .row .links a { border-bottom: 1px solid var(--faint); }
-  .row .links a:hover { border-color: var(--ink); }
-  .row .pend { font-size: 13px; color: var(--faint); }
 
   /* valores */
   .values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
@@ -142,24 +134,23 @@
 
   <section id="trabajos">
     <p class="label">Trabajos</p>
-    <div class="filters" role="group" aria-label="Filtrar trabajos" id="filters"></div>
     <div class="mosaic" id="mosaic"></div>
   </section>
 
   <section id="proyectos">
     <p class="label">Proyectos</p>
     <div class="rows">
-      <div class="row"><h3>Un Amargo</h3><span class="k">Identidad · Packaging · Redes</span><span class="k">Marca, papelería, caja, posts y playlist</span><span class="links"><a href="https://unamargo.com/" target="_blank" rel="noopener">Sitio</a><a href="#trabajos" data-f="Un Amargo">Piezas</a></span></div>
-      <div class="row"><h3>Un Amargo — La tienda</h3><span class="k">E-commerce</span><span class="k">Diseño UI/UX y front-end</span><span class="links"><a href="https://unamargo.com/" target="_blank" rel="noopener">Sitio</a></span></div>
-      <div class="row"><h3>Un Amargo — Rituales</h3><span class="k">Web interactiva 3D</span><span class="k">Diseño, 3D y desarrollo</span><span class="links"><a href="https://www.behance.net/gallery/258207833/Un-Amargo-Rituales-Guias-interactivas-en-3D" target="_blank" rel="noopener">Behance</a></span></div>
-      <div class="row"><h3>Refugio Serena</h3><span class="k">Web · Alquiler de cabaña</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="https://refugio-serena.netlify.app/" target="_blank" rel="noopener">Sitio</a><a href="#trabajos" data-f="Refugio Serena">Piezas</a></span></div>
-      <div class="row"><h3>LAVIS Studio</h3><span class="k">Web · Reservas de barbería</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="https://lavis-studio.vercel.app/" target="_blank" rel="noopener">Sitio</a><a href="#trabajos" data-f="LAVIS">Caso</a></span></div>
-      <div class="row"><h3>TIRRA</h3><span class="k">Identidad · Web · Video</span><span class="k">Marca, sistema de color y tienda</span><span class="links"><a href="#trabajos" data-f="TIRRA">Ver piezas</a></span></div>
-      <div class="row"><h3>Aftersun</h3><span class="k">Evento · Redes</span><span class="k">Identidad y piezas de comunicación</span><span class="links"><a href="#trabajos" data-f="Aftersun">Ver piezas</a></span></div>
-      <div class="row"><h3>Scouting UX/UI</h3><span class="k">Producto digital</span><span class="k">Diseño de interfaz</span><span class="links"><a href="#trabajos" data-f="Scouting UX/UI">Ver piezas</a></span></div>
-      <div class="row"><h3>Los Halcones</h3><span class="k">Deporte · Redes</span><span class="k">Piezas de partido</span><span class="links"><a href="#trabajos" data-f="Los Halcones">Ver pieza</a></span></div>
-      <div class="row"><h3>Safaera</h3><span class="k">Evento · Redes</span><span class="k">Lineup</span><span class="links"><a href="#trabajos" data-f="Safaera">Ver pieza</a></span></div>
-      <div class="row"><h3>PATRIA</h3><span class="k">Marca · Landing · Cuero</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="#trabajos" data-f="PATRIA">Ver piezas</a></span></div>
+      <div class="row"><h3>Un Amargo</h3><span class="k">Identidad · Packaging · Redes</span><span class="k">Marca, papelería, caja, posts y playlist</span></div>
+      <div class="row"><h3>Un Amargo — La tienda</h3><span class="k">E-commerce</span><span class="k">Diseño UI/UX y front-end</span></div>
+      <div class="row"><h3>Un Amargo — Rituales</h3><span class="k">Web interactiva 3D</span><span class="k">Diseño, 3D y desarrollo</span></div>
+      <div class="row"><h3>Refugio Serena</h3><span class="k">Web · Alquiler de cabaña</span><span class="k">Diseño y desarrollo</span></div>
+      <div class="row"><h3>LAVIS Studio</h3><span class="k">Web · Reservas de barbería</span><span class="k">Diseño y desarrollo</span></div>
+      <div class="row"><h3>TIRRA</h3><span class="k">Identidad · Web · Video</span><span class="k">Marca, sistema de color y tienda</span></div>
+      <div class="row"><h3>Aftersun</h3><span class="k">Evento · Redes</span><span class="k">Identidad y piezas de comunicación</span></div>
+      <div class="row"><h3>Scouting UX/UI</h3><span class="k">Producto digital</span><span class="k">Diseño de interfaz</span></div>
+      <div class="row"><h3>Los Halcones</h3><span class="k">Deporte · Redes</span><span class="k">Piezas de partido</span></div>
+      <div class="row"><h3>Safaera</h3><span class="k">Evento · Redes</span><span class="k">Lineup</span></div>
+      <div class="row"><h3>PATRIA</h3><span class="k">Marca · Landing · Cuero</span><span class="k">Diseño y desarrollo</span></div>
     </div>
   </section>
 
@@ -244,19 +235,11 @@
   const mosaic = document.getElementById('mosaic');
   W.forEach(([f, t, p, cw, rh], i) => {
     const d = document.createElement('div');
-    d.className = 'tile'; d.style.gridColumn = 'span ' + cw; d.style.gridRow = 'span ' + rh; d.dataset.p = p;
+    d.className = 'tile'; d.style.gridColumn = 'span ' + cw; d.style.gridRow = 'span ' + rh;
     d.innerHTML = `<img src="img/${f}.jpg" alt="${t} — ${p}" loading="${i < 10 ? 'eager' : 'lazy'}">`;
     mosaic.appendChild(d);
   });
 
-  const projects = ['Todo', ...new Set(W.map(w => w[2]))];
-  const filters = document.getElementById('filters');
-  const setFilter = name => {
-    filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.textContent === name));
-    mosaic.querySelectorAll('.tile').forEach(b => b.hidden = !(name === 'Todo' || b.dataset.p === name));
-  };
-  projects.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p; b.setAttribute('aria-pressed', p === 'Todo'); b.addEventListener('click', () => setFilter(p)); filters.appendChild(b); });
-  document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.f)));
 
   // índice: marca la sección visible
   const links = [...document.querySelectorAll('.nav a')];
