@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Palabrería</title>
+<title>Renombra</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +46,7 @@
   .toggle::before, .toggle::after { content: ""; position: absolute; top: 2px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--on-blue); }
   .toggle::before { left: 0; } .toggle::after { right: 0; background: var(--on-blue); }
   .logo { display: flex; flex-direction: column; align-items: flex-start; gap: 34px; margin-top: 70px; }
-  .word { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 8.6vw, 92px); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
+  .word { font-family: var(--display); font-weight: 900; font-size: clamp(38px, 10.8vw, 116px); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
   .mark { width: clamp(84px, 16vw, 150px); flex-shrink: 0; }
 
   /* máquina */
@@ -106,22 +106,22 @@
 
 <header class="hero">
   <div class="col">
-    <p class="beta">Nuevo: <span>ideas de nombre para tu marca</span>, más abajo.</p>
+    <p class="beta">Tu marca, con otro nombre. <span>Probalo con el tuyo</span>.</p>
     <div class="rule"></div>
     <div class="nav">
       <a href="#maquina">↓ Probar</a>
-      <span class="desc">Máquina de palabras<br>y nombres inventados<br>en español</span>
+      <span class="desc">Máquina de nombres<br>nuevos para<br>tu marca</span>
       <button class="toggle" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro"></button>
     </div>
     <div class="logo">
-      <svg class="mark" viewBox="0 0 220 200" role="img" aria-label="Logo de Palabrería">
+      <svg class="mark" viewBox="0 0 220 200" role="img" aria-label="Logo de Renombra">
         <path d="M10 10 H210 V150 H86 L40 192 V150 H10 Z" fill="#fff"/>
         <text x="62" y="118" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="900" font-size="96" fill="#0000ff">a</text>
         <text x="160" y="118" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="900" font-size="96" fill="#1452e6">e</text>
         <path d="M70 34 Q111 6 150 34" stroke="#0000ff" stroke-width="9" fill="none" stroke-linecap="square"/>
         <path d="M136 20 L152 36 L132 44" stroke="#0000ff" stroke-width="9" fill="none" stroke-linejoin="miter"/>
       </svg>
-      <h1 class="word">Palabrería</h1>
+      <h1 class="word">Renombra</h1>
     </div>
   </div>
 </header>
@@ -129,9 +129,9 @@
 <main id="maquina">
   <div class="col">
     <div class="field">
-      <input id="txt" type="text" value="Sin vueltas, sin azúcar" aria-label="Palabra o frase" autocomplete="off" spellcheck="false">
+      <input id="txt" type="text" value="Tierra" aria-label="Nombre de tu marca" autocomplete="off" spellcheck="false">
       <button class="clear" id="clear" type="button" aria-label="Borrar">×</button>
-      <button class="rand" id="rand" type="button">⚡ Al azar</button>
+      <button class="rand" id="rand" type="button">⚡ Otro ejemplo</button>
     </div>
 
     <div class="tools">
@@ -163,13 +163,13 @@
     <div class="out" id="out"></div>
 
     <section class="ideas">
-      <h2>Más ideas de nombre</h2>
+      <h2>Más nombres para tu marca</h2>
       <div class="chips" id="chips"></div>
     </section>
 
     <section class="how">
-      <div><h2>Cómo funciona</h2><p>Cada vocal se cambia por la siguiente: a → e → i → o → u → a. Cinco vueltas, cinco palabras que se parecen al original pero suenan nuevas. Los acentos se mantienen.</p></div>
-      <div><h2>Para qué sirve</h2><p>Para inventar nombres de marcas, productos o proyectos, para jugar con una frase o para encontrar una palabra que todavía no existe. Tocá cualquier resultado para copiarlo.</p></div>
+      <div><h2>Cómo funciona</h2><p>Escribís el nombre de tu marca y cada vocal se cambia por la siguiente: a → e → i → o → u → a. Salen cinco versiones que se parecen a la original pero suenan nuevas, y abajo, más ideas: sin vocales, al revés o con otra terminación.</p></div>
+      <div><h2>Para qué sirve</h2><p>Para un cambio de nombre que no pierda lo que ya tenés: un nombre nuevo que todavía suena a tu marca. También para bautizar un producto, una línea o un proyecto. Tocá cualquier resultado para copiarlo.</p></div>
       <div class="wheel" aria-hidden="true">a e i o u
 ↓ ↓ ↓ ↓ ↓
 e i o u a
@@ -192,7 +192,7 @@ i o u a e</div>
     return up ? r.toUpperCase() : r;
   }).join('');
 
-  const FRASES = ['Sin vueltas, sin azúcar', 'Buenos días', 'Tierra', 'Ronda de mate', 'Café con leche', 'Montevideo', 'Hola mundo', 'Diseño con propósito', 'Patria', 'La playlist', 'Un amargo', 'Domingo de feria', 'Volver a empezar', 'Me gusta el verano', 'Salir a caminar'];
+  const FRASES = ['Tierra', 'Un Amargo', 'Patria', 'Refugio', 'Estudio Norte', 'Café Puerto', 'La Barbería', 'Taller Sur', 'Mercado', 'Casa Luna', 'Fábrica', 'Rambla', 'Pampa', 'Laguna', 'Buen Día'];
   const SUF = ['a', 'o', 'ia', 'ix', 'ly', 'ito', 'era'];
 
   const $ = id => document.getElementById(id);
@@ -208,7 +208,7 @@ i o u a e</div>
   }
 
   function render() {
-    const base = txt.value.trim() || 'Escribí algo';
+    const base = txt.value.trim() || 'Tu marca';
     out.innerHTML = '';
     for (let k = 0; k < 5; k++) {
       const s = applyCase(k ? shift(base, k) : base);
