@@ -56,12 +56,11 @@
   .filters { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 18px; }
   .filters button { color: var(--faint); }
   .filters button[aria-pressed="true"], .filters button:hover { color: var(--ink); }
-  .mosaic { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: calc((100vw - var(--side) - var(--pad) - 7 * 6px) / 8); grid-auto-flow: dense; gap: 6px; }
+  .mosaic { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: calc((100vw - var(--side) - var(--pad) - 7 * 6px) / 16); grid-auto-flow: dense; gap: 6px; }
   .mosaic button { position: relative; overflow: hidden; background: var(--tile); border-radius: 3px; }
   .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s; }
   .mosaic button:hover img { transform: scale(1.035); }
   .mosaic button[hidden] { display: none; }
-  .mosaic .w2 { grid-column: span 2; } .mosaic .h2 { grid-row: span 2; } .mosaic .w3 { grid-column: span 3; } .mosaic .h3 { grid-row: span 3; }
   .cap { position: absolute; left: 8px; bottom: 8px; right: 8px; font-size: 12px; line-height: 1.3; color: #fff; text-align: left; text-shadow: 0 1px 8px rgba(0,0,0,.5); opacity: 0; transform: translateY(4px); transition: .25s; }
   .mosaic button:hover .cap, .mosaic button:focus-visible .cap { opacity: 1; transform: none; }
 
@@ -119,8 +118,7 @@
     .loc { display: none; }
     main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
     #inicio { min-height: 82svh; }
-    .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 32px - 3 * 6px) / 4); }
-    .mosaic .w3 { grid-column: span 2; } .mosaic .h3 { grid-row: span 2; }
+    .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 32px - 3 * 6px) / 8); }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .values, .contact, .services { grid-template-columns: minmax(0, 1fr); }
   }
@@ -163,12 +161,17 @@
   <section id="proyectos">
     <p class="label">Proyectos</p>
     <div class="rows">
-      <div class="row"><h3>Un Amargo — Identidad</h3><span class="k">Branding · Packaging</span><span class="k">Identidad, papelería, redes, caja</span><span class="links"><a href="#trabajos" data-f="Un Amargo">Ver piezas</a></span></div>
+      <div class="row"><h3>Un Amargo</h3><span class="k">Identidad · Packaging · Redes</span><span class="k">Marca, papelería, caja, posts y playlist</span><span class="links"><a href="#trabajos" data-f="Un Amargo">Ver piezas</a></span></div>
       <div class="row"><h3>Un Amargo — La tienda</h3><span class="k">E-commerce</span><span class="k">Diseño UI/UX y front-end</span><span class="links"><a href="https://test.unamargo.com" target="_blank" rel="noopener">Sitio</a></span></div>
       <div class="row"><h3>Un Amargo — Rituales</h3><span class="k">Web interactiva 3D</span><span class="k">Diseño, 3D y desarrollo</span><span class="links"><a href="https://www.behance.net/gallery/258207833/Un-Amargo-Rituales-Guias-interactivas-en-3D" target="_blank" rel="noopener">Behance</a></span></div>
-      <div class="row"><h3>PATRIA</h3><span class="k">Landing · Cuero</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="#trabajos" data-f="PATRIA">Ver piezas</a></span></div>
-      <div class="row"><h3>Real estate</h3><span class="k">Web inmobiliaria</span><span class="k">Diseño y desarrollo</span><span class="pend">Link pendiente</span></div>
-      <div class="row"><h3>Agenda de uñas</h3><span class="k">Sistema de turnos</span><span class="k">Diseño y desarrollo</span><span class="pend">Link pendiente</span></div>
+      <div class="row"><h3>Refugio Serena</h3><span class="k">Web · Alquiler de cabaña</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="https://refugio-serena.netlify.app" target="_blank" rel="noopener">Sitio</a><a href="#trabajos" data-f="Refugio Serena">Piezas</a></span></div>
+      <div class="row"><h3>LAVIS Studio</h3><span class="k">Web · Reservas de barbería</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="#trabajos" data-f="LAVIS">Ver caso</a></span></div>
+      <div class="row"><h3>TIRRA</h3><span class="k">Identidad · Web · Video</span><span class="k">Marca, sistema de color y tienda</span><span class="links"><a href="#trabajos" data-f="TIRRA">Ver piezas</a></span></div>
+      <div class="row"><h3>Aftersun</h3><span class="k">Evento · Redes</span><span class="k">Identidad y piezas de comunicación</span><span class="links"><a href="#trabajos" data-f="Aftersun">Ver piezas</a></span></div>
+      <div class="row"><h3>Scouting UX/UI</h3><span class="k">Producto digital</span><span class="k">Diseño de interfaz</span><span class="links"><a href="#trabajos" data-f="Scouting UX/UI">Ver piezas</a></span></div>
+      <div class="row"><h3>Los Halcones</h3><span class="k">Deporte · Redes</span><span class="k">Piezas de partido</span><span class="links"><a href="#trabajos" data-f="Los Halcones">Ver pieza</a></span></div>
+      <div class="row"><h3>Safaera</h3><span class="k">Evento · Redes</span><span class="k">Lineup</span><span class="links"><a href="#trabajos" data-f="Safaera">Ver pieza</a></span></div>
+      <div class="row"><h3>PATRIA</h3><span class="k">Marca · Landing · Cuero</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="#trabajos" data-f="PATRIA">Ver piezas</a></span></div>
     </div>
   </section>
 
@@ -186,6 +189,8 @@
       <div class="svc"><h3>Identidad de marca</h3><p>Logo, color, tipografía, papelería, packaging y piezas para redes.</p></div>
       <div class="svc"><h3>Webs y tiendas online</h3><p>Sitios rápidos y claros, con catálogo, carrito y pedidos por WhatsApp.</p></div>
       <div class="svc"><h3>Reservas y turnos</h3><p>Agendas online para que los clientes reserven solos, sin ida y vuelta de mensajes.</p></div>
+      <div class="svc"><h3>Piezas para redes y eventos</h3><p>Flyers, lineups, campañas y posts con una línea visual propia.</p></div>
+      <div class="svc"><h3>Producto digital</h3><p>Interfaces para apps y plataformas, del flujo a la pantalla final.</p></div>
       <div class="svc"><h3>Experiencias interactivas</h3><p>Guías, presentaciones y piezas en 3D que explican un producto mejor que un texto.</p></div>
     </div>
   </section>
@@ -231,43 +236,61 @@
 
   // piezas del mosaico: s = tamaño (w2 ancho doble, h2 alto doble)
   const W = [
-    ['ua-portada', 'Identidad de marca', 'Un Amargo', 'w2 h2'],
-    ['ua-p03', 'Como atraparme', 'Un Amargo', 'h2'],
-    ['ua-p04', 'Las flores amarillas', 'Un Amargo', 'h2'],
-    ['rit-intro', 'Rituales · guías 3D', 'Un Amargo', 'w2 h2'],
-    ['ua-p02', 'Soñé contigo anoche', 'Un Amargo', 'h2'],
-    ['ua-p15', 'Textura', 'Un Amargo', ''],
-    ['ua-isotipo', 'Isotipo', 'Un Amargo', 'w2 h2'],
-    ['ua-p06', 'Matesitos conmigo', 'Un Amargo', 'h2'],
-    ['ua-caja', 'Packaging', 'Un Amargo', 'w2 h2'],
-    ['patria-ig-1', 'Brazaletes', 'PATRIA', 'h2'],
-    ['ua-playlist', 'Un amargo suena así', 'Un Amargo', 'w2 h2'],
-    ['ua-p01', 'Abrí la foto', 'Un Amargo', ''],
-    ['ua-p16', 'Mate algarrobo', 'Un Amargo', 'h2'],
-    ['tienda-intro', 'La tienda', 'Un Amargo', 'w2 h2'],
-    ['ua-p14', 'Wtf es desayunar café', 'Un Amargo', ''],
-    ['ua-papeleria', 'Papelería', 'Un Amargo', 'w2 h2'],
-    ['patria-taller', 'Taller', 'PATRIA', ''],
-    ['ua-p17', 'Mates algarrobo', 'Un Amargo', ''],
-    ['rit-cebar', 'Cómo cebar un buen amargo', 'Un Amargo', 'w2 h3'],
-    ['ua-versiones', 'Versiones del logo', 'Un Amargo', 'w2 h2'],
-    ['ua-p05', 'Curado', 'Un Amargo', 'h2'],
-    ['tienda-spotify', 'Playlist en la web', 'Un Amargo', 'w2 h2'],
-    ['patria-ig-2', 'Sombreros', 'PATRIA', ''],
-    ['ua-p19', 'Imperial algarrobo', 'Un Amargo', 'h2'],
-    ['ua-color', 'Color', 'Un Amargo', 'w2 h2'],
-    ['ua-p18', 'Mate algarrobo', 'Un Amargo', ''],
-    ['tienda-catalogo', 'Catálogo', 'Un Amargo', 'w2 h2'],
-    ['ua-tapa', 'La tapa manda', 'Un Amargo', 'w3 h2'],
-    ['rit-mobile', 'Rituales en el celular', 'Un Amargo', 'w2 h2'],
-    ['patria-cat-brazaletes', 'Brazaletes', 'PATRIA', ''],
-    ['ua-tipografia', 'Tipografía', 'Un Amargo', 'w3 h2'],
-    ['tienda-mobile', 'La tienda en el celular', 'Un Amargo', 'w2 h2']
+    ['ua-silencios', 'Hay silencios que solo el mate entiende', 'Un Amargo', 2, 5],
+    ['aftersun-13-junio', '13 de junio', 'Aftersun', 2, 5],
+    ['tirra-primavera', 'Llegó la primavera, florece Tirra', 'TIRRA', 2, 5],
+    ['halcones-fecha4', 'Fecha 4 · Primera C', 'Los Halcones', 2, 5],
+    ['lavis-caso', 'Caso de estudio', 'LAVIS', 3, 5],
+    ['ua-back-in-stock', 'Back in stock', 'Un Amargo', 1, 2],
+    ['aftersun-vaso', 'Aftersun', 'Aftersun', 1, 2],
+    ['scouting-laptop', 'Player heat map', 'Scouting UX/UI', 3, 5],
+    ['tirra-mobile', 'Las pieles', 'TIRRA', 1, 6],
+    ['safaera-lineup', 'The lineup', 'Safaera', 2, 5],
+    ['serena-web', 'Refugio Serena', 'Refugio Serena', 3, 4],
+    ['ua-lata', 'Lata de yerba', 'Un Amargo', 1, 3],
+    ['aftersun-lineup', 'Lineup', 'Aftersun', 1, 3],
+    ['tirra-color', 'Sistema de color', 'TIRRA', 4, 2],
+    ['patria-logo', 'PATRIA', 'PATRIA', 1, 2],
+    ['ua-iso-negro', 'Isotipo', 'Un Amargo', 2, 3],
+    ['scouting-celular', 'Scouting en el celular', 'Scouting UX/UI', 2, 3],
+    ['aftersun-rooftop', 'Rooftop exclusive event', 'Aftersun', 2, 5],
+    ['ua-p03', 'Como atraparme', 'Un Amargo', 2, 5],
+    ['tirra-video', 'Video de marca', 'TIRRA', 4, 2],
+    ['serena-gracias', 'Diseñar menos, mostrar mejor', 'Refugio Serena', 2, 3],
+    ['ua-p04', 'Las flores amarillas', 'Un Amargo', 1, 3],
+    ['ua-caja', 'Packaging', 'Un Amargo', 2, 4],
+    ['ua-p06', 'Matesitos conmigo', 'Un Amargo', 1, 3],
+    ['rit-intro', 'Rituales · guías 3D', 'Un Amargo', 2, 4],
+    ['ua-p14', 'Wtf es desayunar café', 'Un Amargo', 1, 2],
+    ['ua-playlist', 'Un amargo suena así', 'Un Amargo', 2, 4],
+    ['patria-ig-1', 'Brazaletes', 'PATRIA', 1, 3],
+    ['ua-papeleria', 'Papelería', 'Un Amargo', 2, 4],
+    ['ua-p02', 'Soñé contigo anoche', 'Un Amargo', 1, 4],
+    ['tienda-intro', 'La tienda', 'Un Amargo', 2, 4],
+    ['ua-p15', 'Textura', 'Un Amargo', 1, 2],
+    ['ua-p01', 'Abrí la foto', 'Un Amargo', 1, 2],
+    ['rit-cebar', 'Cómo cebar un buen amargo', 'Un Amargo', 2, 6],
+    ['ua-portada', 'Identidad de marca', 'Un Amargo', 2, 4],
+    ['patria-ig-2', 'Sombreros', 'PATRIA', 1, 2],
+    ['ua-p16', 'Mate algarrobo', 'Un Amargo', 1, 4],
+    ['ua-versiones', 'Versiones del logo', 'Un Amargo', 2, 4],
+    ['tienda-spotify', 'Playlist en la web', 'Un Amargo', 2, 4],
+    ['ua-p05', 'Curado', 'Un Amargo', 1, 4],
+    ['patria-taller', 'Taller', 'PATRIA', 1, 2],
+    ['ua-color', 'Color', 'Un Amargo', 2, 4],
+    ['ua-tapa', 'La tapa manda', 'Un Amargo', 3, 4],
+    ['ua-p17', 'Mates algarrobo', 'Un Amargo', 1, 2],
+    ['rit-mobile', 'Rituales en el celular', 'Un Amargo', 2, 4],
+    ['tienda-catalogo', 'Catálogo', 'Un Amargo', 2, 5],
+    ['ua-p19', 'Imperial algarrobo', 'Un Amargo', 1, 4],
+    ['ua-tipografia', 'Tipografía', 'Un Amargo', 3, 4],
+    ['tienda-mobile', 'La tienda en el celular', 'Un Amargo', 2, 4],
+    ['ua-p18', 'Mate algarrobo', 'Un Amargo', 1, 2]
   ];
   const mosaic = document.getElementById('mosaic');
-  W.forEach(([f, t, p, s], i) => {
+  W.forEach(([f, t, p, cw, rh], i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = s; b.dataset.p = p; b.dataset.i = i;
+    b.type = 'button'; b.style.gridColumn = 'span ' + cw; b.style.gridRow = 'span ' + rh; b.dataset.p = p; b.dataset.i = i;
     b.setAttribute('aria-label', t + ' — ' + p);
     b.innerHTML = `<img src="img/${f}.jpg" alt="" loading="${i < 10 ? 'eager' : 'lazy'}"><span class="cap">${t}<br>${p}</span>`;
     b.addEventListener('click', () => open(i));
