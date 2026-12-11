@@ -64,21 +64,19 @@
   .seg button + button { border-left: 1.5px solid var(--blue); }
   .seg button[aria-pressed="true"] { background: var(--blue); color: var(--on-blue); }
   :root[data-theme="dark"] .seg button, :root[data-theme="dark"] .seg { color: #8f9bff; border-color: #8f9bff; }
+  .dots { display: inline-flex; gap: 8px; align-items: center; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px transparent; }
+  .dot[data-c="#0000ff"] { background: #0000ff; } .dot[data-c="#1452e6"] { background: #1452e6; }
+  .dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--blue); }
   .tools select { background: var(--card); border: 1.5px solid var(--blue); padding: 7px 10px; font-weight: 600; }
   .tools label { display: inline-flex; align-items: center; gap: 12px; color: var(--soft); flex: 1; min-width: 180px; font-weight: 500; }
   .tools input[type=range] { flex: 1; accent-color: var(--blue); }
 
-  .out { margin-top: 22px; border: 2px solid var(--blue); background-color: var(--grid-bg);
-    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 22px 22px; padding: 6px 18px; }
-  .row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 8px 0; border-bottom: 1.5px solid var(--blue); }
-  .row:last-child { border-bottom: 0; }
-  .row .n { font-family: var(--mono); font-size: 12px; color: var(--blue); font-weight: 700; }
-  :root[data-theme="dark"] .row .n { color: #8f9bff; }
-  .row .t { font-size: var(--size, 60px); line-height: 1.1; overflow-wrap: anywhere; letter-spacing: -.02em; color: var(--ink); }
+  .out { margin-top: 18px; background: var(--bg); padding: 0 4px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 4px 0; }
+  .row .t { font-size: var(--size, 60px); line-height: 1.15; overflow-wrap: anywhere; letter-spacing: -.02em; color: var(--tcolor, var(--ink)); }
   .row .c { font-size: 12px; font-weight: 700; color: var(--on-blue); background: var(--blue); padding: 4px 8px; opacity: 0; transition: opacity .15s; white-space: nowrap; }
   .row:hover .c, .row:focus-visible .c, .row.ok .c { opacity: 1; }
-  .row:first-child .t { opacity: .45; }
 
   .ideas { margin-top: 48px; }
   h2 { font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .02em; color: var(--blue); margin-bottom: 14px; }
@@ -99,7 +97,7 @@
     .nav .desc { display: none; }
     .logo { margin-top: 56px; }
     .how { grid-template-columns: minmax(0, 1fr); }
-    .row { grid-template-columns: 26px minmax(0, 1fr); }
+    .row { grid-template-columns: minmax(0, 1fr); }
     .row .c { display: none; }
   }
 </style>
@@ -153,6 +151,11 @@
       <div class="seg" role="group" aria-label="Estilo">
         <button type="button" id="bold" aria-pressed="true"><b>B</b></button>
         <button type="button" id="ital" aria-pressed="false"><i>I</i></button>
+      </div>
+      <div class="dots" role="group" aria-label="Color del texto">
+        <button type="button" class="dot" data-c="" aria-pressed="true" aria-label="Negro"></button>
+        <button type="button" class="dot" data-c="#0000ff" aria-pressed="false" aria-label="Azul"></button>
+        <button type="button" class="dot" data-c="#1452e6" aria-pressed="false" aria-label="Azul claro"></button>
       </div>
       <label>Tamaño <input id="size" type="range" min="24" max="120" value="56"></label>
     </div>
@@ -211,7 +214,7 @@ i o u a e</div>
       const s = applyCase(k ? shift(base, k) : base);
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'row';
-      b.innerHTML = `<span class="n">0${k + 1}</span><span class="t"></span><span class="c">Copiar</span>`;
+      b.innerHTML = `<span class="t"></span><span class="c">Copiar</span>`;
       b.querySelector('.t').textContent = s;
       b.addEventListener('click', () => copy(s, b));
       out.appendChild(b);
@@ -250,6 +253,10 @@ i o u a e</div>
     out.style.setProperty('--size', $('size').value + 'px');
   };
   ['bold', 'ital'].forEach(id => $(id).addEventListener('click', () => { const b = $(id); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); style(); }));
+  document.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => {
+    document.querySelectorAll('.dot').forEach(x => x.setAttribute('aria-pressed', x === d));
+    if (d.dataset.c) out.style.setProperty('--tcolor', d.dataset.c); else out.style.removeProperty('--tcolor');
+  }));
   $('font').addEventListener('change', style);
   $('size').addEventListener('input', style);
 
