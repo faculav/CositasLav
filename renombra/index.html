@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Renombra</title>
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 360 360%27%3E%3Crect width=%27360%27 height=%27360%27 rx=%2770%27 fill=%27%230000ff%27/%3E%3Cpath d=%27M70 312 C 74 204, 110 112, 186 92 C 250 76, 296 120, 276 168 C 258 210, 196 208, 184 240 C 172 274, 224 292, 270 274 C 300 262, 322 236, 338 208%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%2772%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800;900&family=Archivo:wght@400;500;600;700;800&family=Dela+Gothic+One&family=Rubik+Mono+One&family=Bungee&family=Tilt+Warp&family=Big+Shoulders+Display:wght@500;900&family=Martian+Mono:wght@400;700&display=swap">
@@ -47,7 +48,7 @@
   .toggle::before { left: 0; } .toggle::after { right: 0; background: var(--on-blue); }
   .logo { display: flex; flex-direction: column; align-items: flex-start; gap: 34px; margin-top: 70px; }
   .word { font-family: var(--display); font-weight: 900; font-size: clamp(38px, 10.8vw, 116px); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
-  .mark { width: clamp(84px, 16vw, 150px); flex-shrink: 0; }
+  .mark { width: clamp(80px, 14vw, 132px); flex-shrink: 0; }
 
   /* máquina */
   main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 70px 80px; }
@@ -114,12 +115,8 @@
       <button class="toggle" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro"></button>
     </div>
     <div class="logo">
-      <svg class="mark" viewBox="0 0 220 200" role="img" aria-label="Logo de Renombra">
-        <path d="M10 10 H210 V150 H86 L40 192 V150 H10 Z" fill="#fff"/>
-        <text x="62" y="118" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="900" font-size="96" fill="#0000ff">a</text>
-        <text x="160" y="118" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="900" font-size="96" fill="#1452e6">e</text>
-        <path d="M70 34 Q111 6 150 34" stroke="#0000ff" stroke-width="9" fill="none" stroke-linecap="square"/>
-        <path d="M136 20 L152 36 L132 44" stroke="#0000ff" stroke-width="9" fill="none" stroke-linejoin="miter"/>
+      <svg class="mark" viewBox="0 0 360 340" role="img" aria-label="Logo de Renombra">
+        <path d="M70 312 C 74 204, 110 112, 186 92 C 250 76, 296 120, 276 168 C 258 210, 196 208, 184 240 C 172 274, 224 292, 270 274 C 300 262, 322 236, 338 208" fill="none" stroke="#fff" stroke-width="72" stroke-linecap="butt" stroke-linejoin="round"/>
       </svg>
       <h1 class="word">Renombra</h1>
     </div>
