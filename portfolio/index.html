@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Facundo Laviano — Diseño y web</title>
+<meta name="description" content="Diseño de marcas y desarrollo de webs: identidad, e-commerce, sistemas de turnos y experiencias interactivas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: índice fijo a la izquierda, contenido a la derecha; el mosaico ocupa todo el ancho del contenido */
+  :root {
+    --bg: #ffffff;
+    --ink: #111111;
+    --soft: #6b6b6b;
+    --faint: #b9b9b9;
+    --line: #ececec;
+    --tile: #f3f3f1;
+    --accent: #0c5a43;
+    --font: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --side: 200px;
+    --pad: clamp(20px, 3.2vw, 48px);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  /* índice */
+  .side { position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); padding: calc(var(--pad) + env(safe-area-inset-top, 0px)) 0 var(--pad) max(var(--pad), env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; justify-content: space-between; z-index: 20; }
+  .mono { font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
+  .nav { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .nav a { color: var(--faint); transition: color .2s; width: fit-content; }
+  .nav a:hover, .nav a.on { color: var(--ink); }
+  .loc { font-size: 12px; color: var(--soft); line-height: 1.5; }
+
+  main { margin-left: var(--side); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
+  section { padding-block: clamp(80px, 12vw, 160px) 0; scroll-margin-top: 40px; }
+  .label { font-size: 13px; color: var(--soft); margin-bottom: 28px; }
+
+  /* intro */
+  #inicio { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; margin-bottom: 26px; }
+  .tabs button { color: var(--faint); padding: 2px 0; transition: color .2s; }
+  .tabs button[aria-pressed="true"], .tabs button:hover { color: var(--ink); }
+  .hello { font-size: clamp(38px, 5.6vw, 84px); font-weight: 500; letter-spacing: -.035em; line-height: 1.02; max-width: 13.5em; text-wrap: balance; min-height: 3.1em; }
+  .hello span { display: inline; transition: opacity .35s; }
+  .hello.fade span { opacity: 0; }
+
+  /* trabajos */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 18px; }
+  .filters button { color: var(--faint); }
+  .filters button[aria-pressed="true"], .filters button:hover { color: var(--ink); }
+  .mosaic { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: calc((100vw - var(--side) - var(--pad) - 7 * 6px) / 8); grid-auto-flow: dense; gap: 6px; }
+  .mosaic button { position: relative; overflow: hidden; background: var(--tile); border-radius: 3px; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+  .mosaic button:hover img { transform: scale(1.035); }
+  .mosaic button[hidden] { display: none; }
+  .mosaic .w2 { grid-column: span 2; } .mosaic .h2 { grid-row: span 2; } .mosaic .w3 { grid-column: span 3; } .mosaic .h3 { grid-row: span 3; }
+  .cap { position: absolute; left: 8px; bottom: 8px; right: 8px; font-size: 12px; line-height: 1.3; color: #fff; text-align: left; text-shadow: 0 1px 8px rgba(0,0,0,.5); opacity: 0; transform: translateY(4px); transition: .25s; }
+  .mosaic button:hover .cap, .mosaic button:focus-visible .cap { opacity: 1; transform: none; }
+
+  /* proyectos */
+  .rows { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.8fr) auto; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .row h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
+  .row .k { font-size: 14px; color: var(--soft); }
+  .row .links { display: flex; gap: 14px; font-size: 14px; }
+  .row .links a { border-bottom: 1px solid var(--faint); }
+  .row .links a:hover { border-color: var(--ink); }
+  .row .pend { font-size: 13px; color: var(--faint); }
+
+  /* valores */
+  .values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .big { font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; letter-spacing: -.04em; line-height: .98; }
+  .values p { max-width: 34em; color: #333; }
+
+  /* servicios */
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line); }
+  .svc { padding: 26px 0 30px; border-bottom: 1px solid var(--line); }
+  .svc h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 8px; }
+  .svc p { color: var(--soft); max-width: 30em; }
+
+  /* sobre mí */
+  .about { font-size: clamp(22px, 2.3vw, 32px); letter-spacing: -.02em; line-height: 1.3; max-width: 26em; font-weight: 400; }
+  .about b { font-weight: 500; }
+
+  /* contacto */
+  #contacto { padding-bottom: clamp(80px, 10vw, 140px); }
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .contact ul { list-style: none; font-size: 18px; }
+  .contact li { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .contact li span { color: var(--soft); font-size: 14px; }
+  .contact a:hover { color: var(--accent); }
+  footer { margin-top: 80px; font-size: 12px; color: var(--soft); display: flex; justify-content: space-between; }
+
+  /* visor */
+  .viewer { position: fixed; inset: 0; z-index: 50; background: rgba(255,255,255,.97); display: grid; grid-template-rows: 1fr auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); }
+  .viewer[hidden] { display: none; }
+  .viewer figure { min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .viewer img { max-height: 100%; max-width: 100%; object-fit: contain; box-shadow: 0 30px 80px -40px rgba(0,0,0,.35); }
+  .viewer .bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 16px; font-size: 14px; }
+  .viewer .bar span { color: var(--soft); }
+  .viewer .ctl { display: flex; gap: 18px; }
+  .viewer .ctl button:hover { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    :root { --side: 0px; }
+    .side { position: sticky; top: 0; width: auto; height: auto; flex-direction: row; align-items: center; padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .side { gap: 18px; }
+    .mono { white-space: nowrap; font-size: 15px; }
+    .nav { flex-direction: row; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    .nav a { white-space: nowrap; }
+    .loc { display: none; }
+    main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    #inicio { min-height: 82svh; }
+    .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 32px - 3 * 6px) / 4); }
+    .mosaic .w3 { grid-column: span 2; } .mosaic .h3 { grid-row: span 2; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .values, .contact, .services { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mosaic img, .hello span { transition: none; } }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <a class="mono" href="#inicio" aria-label="Inicio">Facundo Laviano</a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#inicio">Inicio</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#valores">Cómo trabajo</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <p class="loc">Diseño y web<br>Uruguay</p>
+</aside>
+
+<main>
+  <section id="inicio">
+    <div class="tabs" role="group" aria-label="¿Quién mira?">
+      <button type="button" data-k="todos" aria-pressed="true">Para todos</button>
+      <button type="button" data-k="marcas" aria-pressed="false">Marcas</button>
+      <button type="button" data-k="comercios" aria-pressed="false">Comercios</button>
+      <button type="button" data-k="agencias" aria-pressed="false">Agencias</button>
+    </div>
+    <h1 class="hello" id="hello"><span>Hola, soy Facundo. Diseño marcas y webs que se entienden rápido y se recuerdan.</span></h1>
+  </section>
+
+  <section id="trabajos">
+    <p class="label">Trabajos</p>
+    <div class="filters" role="group" aria-label="Filtrar trabajos" id="filters"></div>
+    <div class="mosaic" id="mosaic"></div>
+  </section>
+
+  <section id="proyectos">
+    <p class="label">Proyectos</p>
+    <div class="rows">
+      <div class="row"><h3>Un Amargo — Identidad</h3><span class="k">Branding · Packaging</span><span class="k">Identidad, papelería, redes, caja</span><span class="links"><a href="#trabajos" data-f="Un Amargo">Ver piezas</a></span></div>
+      <div class="row"><h3>Un Amargo — La tienda</h3><span class="k">E-commerce</span><span class="k">Diseño UI/UX y front-end</span><span class="links"><a href="https://test.unamargo.com" target="_blank" rel="noopener">Sitio</a></span></div>
+      <div class="row"><h3>Un Amargo — Rituales</h3><span class="k">Web interactiva 3D</span><span class="k">Diseño, 3D y desarrollo</span><span class="links"><a href="https://www.behance.net/gallery/258207833/Un-Amargo-Rituales-Guias-interactivas-en-3D" target="_blank" rel="noopener">Behance</a></span></div>
+      <div class="row"><h3>PATRIA</h3><span class="k">Landing · Cuero</span><span class="k">Diseño y desarrollo</span><span class="links"><a href="#trabajos" data-f="PATRIA">Ver piezas</a></span></div>
+      <div class="row"><h3>Real estate</h3><span class="k">Web inmobiliaria</span><span class="k">Diseño y desarrollo</span><span class="pend">Link pendiente</span></div>
+      <div class="row"><h3>Agenda de uñas</h3><span class="k">Sistema de turnos</span><span class="k">Diseño y desarrollo</span><span class="pend">Link pendiente</span></div>
+    </div>
+  </section>
+
+  <section id="valores">
+    <p class="label">Cómo trabajo</p>
+    <div class="values">
+      <p class="big">Claro.<br>Con propósito.<br>Bien hecho.<br>Sin vueltas.</p>
+      <p>Empiezo por entender qué tiene que lograr la marca y para quién. Después diseño lo justo: una identidad que se reconozca, una web que se entienda en segundos y detalles que hagan que todo se sienta cuidado. Me gusta resolver la parte visual y la técnica a la vez, para que lo que se diseña sea lo que finalmente se usa.</p>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <p class="label">Servicios</p>
+    <div class="services">
+      <div class="svc"><h3>Identidad de marca</h3><p>Logo, color, tipografía, papelería, packaging y piezas para redes.</p></div>
+      <div class="svc"><h3>Webs y tiendas online</h3><p>Sitios rápidos y claros, con catálogo, carrito y pedidos por WhatsApp.</p></div>
+      <div class="svc"><h3>Reservas y turnos</h3><p>Agendas online para que los clientes reserven solos, sin ida y vuelta de mensajes.</p></div>
+      <div class="svc"><h3>Experiencias interactivas</h3><p>Guías, presentaciones y piezas en 3D que explican un producto mejor que un texto.</p></div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <p class="label">Sobre mí</p>
+    <p class="about">Soy <b>Facundo Laviano</b>, diseñador gráfico y desarrollador web en Uruguay. Trabajo con marcas chicas y medianas que quieren verse bien y vender mejor, desde el logo hasta la web que lo pone a funcionar.</p>
+  </section>
+
+  <section id="contacto">
+    <p class="label">Contacto</p>
+    <div class="contact">
+      <p class="big">Hablemos.</p>
+      <ul>
+        <li><a href="mailto:hola@tudominio.com">hola@tudominio.com</a><span>Mail</span></li>
+        <li><a href="https://wa.me/598000000000" target="_blank" rel="noopener">+598 00 000 000</a><span>WhatsApp</span></li>
+        <li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a><span>Portfolio</span></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><span>Redes</span></li>
+      </ul>
+    </div>
+    <footer><span>© Facundo Laviano</span><span>Diseño y desarrollo propio</span></footer>
+  </section>
+</main>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Pieza ampliada">
+  <figure><img id="vimg" alt=""></figure>
+  <div class="bar"><div><b id="vtitle"></b> <span id="vproj"></span></div><div class="ctl"><button type="button" id="vprev">Anterior</button><button type="button" id="vnext">Siguiente</button><button type="button" id="vclose">Cerrar</button></div></div>
+</div>
+
+<script>
+  const HELLO = {
+    todos: 'Hola, soy Facundo. Diseño marcas y webs que se entienden rápido y se recuerdan.',
+    marcas: 'Le doy a tu marca una identidad clara y una web que la cuenta sin vueltas.',
+    comercios: 'Armo tu tienda o tu agenda de turnos para que vendas y reserves sin depender de mensajes.',
+    agencias: 'Sumo diseño y front-end a tu equipo: identidades, interfaces y sitios cuidados al detalle.'
+  };
+  const hello = document.getElementById('hello');
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    hello.classList.add('fade');
+    setTimeout(() => { hello.firstElementChild.textContent = HELLO[b.dataset.k]; hello.classList.remove('fade'); }, 220);
+  }));
+
+  // piezas del mosaico: s = tamaño (w2 ancho doble, h2 alto doble)
+  const W = [
+    ['ua-portada', 'Identidad de marca', 'Un Amargo', 'w2 h2'],
+    ['ua-p03', 'Como atraparme', 'Un Amargo', 'h2'],
+    ['ua-p04', 'Las flores amarillas', 'Un Amargo', 'h2'],
+    ['rit-intro', 'Rituales · guías 3D', 'Un Amargo', 'w2 h2'],
+    ['ua-p02', 'Soñé contigo anoche', 'Un Amargo', 'h2'],
+    ['ua-p15', 'Textura', 'Un Amargo', ''],
+    ['ua-isotipo', 'Isotipo', 'Un Amargo', 'w2 h2'],
+    ['ua-p06', 'Matesitos conmigo', 'Un Amargo', 'h2'],
+    ['ua-caja', 'Packaging', 'Un Amargo', 'w2 h2'],
+    ['patria-ig-1', 'Brazaletes', 'PATRIA', 'h2'],
+    ['ua-playlist', 'Un amargo suena así', 'Un Amargo', 'w2 h2'],
+    ['ua-p01', 'Abrí la foto', 'Un Amargo', ''],
+    ['ua-p16', 'Mate algarrobo', 'Un Amargo', 'h2'],
+    ['tienda-intro', 'La tienda', 'Un Amargo', 'w2 h2'],
+    ['ua-p14', 'Wtf es desayunar café', 'Un Amargo', ''],
+    ['ua-papeleria', 'Papelería', 'Un Amargo', 'w2 h2'],
+    ['patria-taller', 'Taller', 'PATRIA', ''],
+    ['ua-p17', 'Mates algarrobo', 'Un Amargo', ''],
+    ['rit-cebar', 'Cómo cebar un buen amargo', 'Un Amargo', 'w2 h3'],
+    ['ua-versiones', 'Versiones del logo', 'Un Amargo', 'w2 h2'],
+    ['ua-p05', 'Curado', 'Un Amargo', 'h2'],
+    ['tienda-spotify', 'Playlist en la web', 'Un Amargo', 'w2 h2'],
+    ['patria-ig-2', 'Sombreros', 'PATRIA', ''],
+    ['ua-p19', 'Imperial algarrobo', 'Un Amargo', 'h2'],
+    ['ua-color', 'Color', 'Un Amargo', 'w2 h2'],
+    ['ua-p18', 'Mate algarrobo', 'Un Amargo', ''],
+    ['tienda-catalogo', 'Catálogo', 'Un Amargo', 'w2 h2'],
+    ['ua-tapa', 'La tapa manda', 'Un Amargo', 'w3 h2'],
+    ['rit-mobile', 'Rituales en el celular', 'Un Amargo', 'w2 h2'],
+    ['patria-cat-brazaletes', 'Brazaletes', 'PATRIA', ''],
+    ['ua-tipografia', 'Tipografía', 'Un Amargo', 'w3 h2'],
+    ['tienda-mobile', 'La tienda en el celular', 'Un Amargo', 'w2 h2']
+  ];
+  const mosaic = document.getElementById('mosaic');
+  W.forEach(([f, t, p, s], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = s; b.dataset.p = p; b.dataset.i = i;
+    b.setAttribute('aria-label', t + ' — ' + p);
+    b.innerHTML = `<img src="img/${f}.jpg" alt="" loading="${i < 10 ? 'eager' : 'lazy'}"><span class="cap">${t}<br>${p}</span>`;
+    b.addEventListener('click', () => open(i));
+    mosaic.appendChild(b);
+  });
+
+  const projects = ['Todo', ...new Set(W.map(w => w[2]))];
+  const filters = document.getElementById('filters');
+  const setFilter = name => {
+    filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.textContent === name));
+    mosaic.querySelectorAll('button').forEach(b => b.hidden = !(name === 'Todo' || b.dataset.p === name));
+  };
+  projects.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p; b.setAttribute('aria-pressed', p === 'Todo'); b.addEventListener('click', () => setFilter(p)); filters.appendChild(b); });
+  document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.f)));
+
+  // visor
+  const viewer = document.getElementById('viewer'), vimg = document.getElementById('vimg');
+  let cur = 0, last = null;
+  const visible = () => [...mosaic.querySelectorAll('button:not([hidden])')].map(b => +b.dataset.i);
+  function show(i) { cur = i; const [f, t, p] = W[i]; vimg.src = `img/${f}.jpg`; vimg.alt = t; document.getElementById('vtitle').textContent = t; document.getElementById('vproj').textContent = p; }
+  function open(i) { last = document.activeElement; show(i); viewer.hidden = false; document.getElementById('vclose').focus(); }
+  function close() { viewer.hidden = true; last && last.focus(); }
+  function step(d) { const v = visible(); const k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); }
+  document.getElementById('vclose').onclick = close;
+  document.getElementById('vprev').onclick = () => step(-1);
+  document.getElementById('vnext').onclick = () => step(1);
+  viewer.addEventListener('click', e => { if (e.target === viewer || e.target.tagName === 'FIGURE') close(); });
+  addEventListener('keydown', e => { if (viewer.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  // índice: marca la sección visible
+  const links = [...document.querySelectorAll('.nav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
