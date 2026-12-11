@@ -119,6 +119,22 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
+
+  /* sección para diseñadores y creadores */
+  html { scroll-behavior: smooth; }
+  .beta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+  .beta a:hover { text-decoration-thickness: 2px; }
+  .who { margin-top: 70px; padding-top: 26px; border-top: 9px solid var(--blue); scroll-margin-top: 24px; }
+  .who-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 4.6vw, 48px); line-height: .98; letter-spacing: -.02em; text-transform: uppercase; color: var(--blue); max-width: 15em; }
+  .who-lead { margin-top: 18px; max-width: 40em; font-size: 17px; color: var(--soft); }
+  .who-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 34px; }
+  .who-grid h3 { font-family: var(--display); font-weight: 800; font-size: 17px; margin-bottom: 8px; }
+  .who-grid p { color: var(--soft); }
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+  .steps li { counter-increment: s; border-top: 1.5px solid var(--blue); padding-top: 14px; color: var(--soft); }
+  .steps li::before { content: counter(s, decimal-leading-zero); display: block; font-family: var(--mono); font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+  .steps b { display: block; color: var(--ink); font-weight: 700; margin-bottom: 4px; }
+  @media (max-width: 720px) { .who-grid, .steps { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -182,6 +198,22 @@
       <div class="chips" id="chips"></div>
     </section>
 
+    <section class="who" id="para-quien">
+      <h2 data-i18n="whoK"></h2>
+      <p class="who-title" data-i18n="whoT"></p>
+      <p class="who-lead" data-i18n="whoL"></p>
+      <div class="who-grid">
+        <div><h3 data-i18n="w1t"></h3><p data-i18n="w1p"></p></div>
+        <div><h3 data-i18n="w2t"></h3><p data-i18n="w2p"></p></div>
+        <div><h3 data-i18n="w3t"></h3><p data-i18n="w3p"></p></div>
+      </div>
+      <ol class="steps">
+        <li><b data-i18n="s1t"></b><span data-i18n="s1p"></span></li>
+        <li><b data-i18n="s2t"></b><span data-i18n="s2p"></span></li>
+        <li><b data-i18n="s3t"></b><span data-i18n="s3p"></span></li>
+      </ol>
+    </section>
+
     <section class="how">
       <div><h2 data-i18n="how"></h2><p data-i18n="howp"></p></div>
       <div><h2 data-i18n="why"></h2><p data-i18n="whyp"></p></div>
@@ -199,10 +231,19 @@ i o u a e</div>
 <script>
   const T = {
     es: {
-      beta: 'Nuevo: <span>ideas de nombre para tu marca</span>, más abajo.',
+      beta: 'Nuevo: <a href="#para-quien">cómo ayuda a diseñadores y creadores</a>, más abajo.',
       try: '↓ Probar', desc: 'Máquina de nombres<br>nuevos para<br>tu marca', invert: 'Invertir colores',
       input: 'Nombre de tu marca', clear: 'Borrar', rand: '⚡ Otro ejemplo', size: 'Tamaño',
       case: 'Mayúsculas', font: 'Tipografía', style: 'Estilo', color: 'Color del texto',
+      whoK: 'Para diseñadores y creadores',
+      whoT: 'Un nombre nuevo que todavía suena a vos.',
+      whoL: 'Cambiar de nombre da miedo porque se pierde lo que la gente ya reconoce. Renombra parte del nombre que ya existe y lo mueve apenas: cambia las vocales, quita letras o le da otra terminación. Así aparecen opciones frescas que mantienen el ritmo y la forma del original.',
+      w1t: 'Diseñadores', w1p: 'Para llegar a la reunión de naming con opciones en minutos, mostrarle al cliente cómo se ve cada nombre en distintas tipografías y armar una propuesta de rebranding con un punto de partida claro.',
+      w2t: 'Creadores y emprendedores', w2p: 'Para bautizar una marca, un producto, un podcast o una cuenta sin partir de cero: escribís lo que ya tenés en mente y la herramienta te devuelve variantes que podrías registrar.',
+      w3t: 'Equipos y estudios', w3p: 'Para nombrar líneas de producto, colecciones o proyectos internos que suenen a la misma familia, manteniendo una raíz común entre todos.',
+      s1t: 'Escribí tu punto de partida', s1p: 'El nombre actual, una palabra que represente la marca o algo que te guste cómo suena.',
+      s2t: 'Recorré y copiá', s2p: 'Mirá las cinco versiones y las ideas de abajo. Tocá las que te gusten para copiarlas.',
+      s3t: 'Probalo en serio', s3p: 'Cambiá la tipografía para ver cómo se ve como logo y revisá si el dominio y las redes están libres.',
       more: 'Más nombres para tu marca', how: 'Cómo funciona',
       howp: 'Escribís el nombre de tu marca y cada vocal se cambia por la siguiente: a → e → i → o → u → a. Salen cinco versiones que se parecen a la original pero suenan nuevas, y abajo, más ideas: sin vocales, al revés o con otra terminación.',
       why: 'Para qué sirve',
@@ -213,10 +254,19 @@ i o u a e</div>
       suf: ['a', 'o', 'ia', 'ix', 'ly', 'ito', 'era']
     },
     en: {
-      beta: 'New: <span>name ideas for your brand</span>, further down.',
+      beta: 'New: <a href="#para-quien">how it helps designers and creators</a>, further down.',
       try: '↓ Try it', desc: 'A machine for<br>new names for<br>your brand', invert: 'Invert colors',
       input: 'Your brand name', clear: 'Clear', rand: '⚡ Another one', size: 'Size',
       case: 'Letter case', font: 'Typeface', style: 'Style', color: 'Text color',
+      whoK: 'For designers and creators',
+      whoT: 'A new name that still sounds like you.',
+      whoL: 'Renaming is scary because you lose what people already recognize. Renombra starts from the name you already have and nudges it: it shifts the vowels, drops letters or gives it a new ending. Fresh options appear that keep the rhythm and shape of the original.',
+      w1t: 'Designers', w1p: 'Walk into a naming meeting with options in minutes, show the client how each name looks in different typefaces and build a rebranding proposal with a clear starting point.',
+      w2t: 'Creators and founders', w2p: 'Name a brand, a product, a podcast or an account without starting from scratch: type what you already have in mind and get variations you could register.',
+      w3t: 'Teams and studios', w3p: 'Name product lines, collections or internal projects that sound like one family, keeping a shared root across all of them.',
+      s1t: 'Type your starting point', s1p: 'Your current name, a word that captures the brand or something you like the sound of.',
+      s2t: 'Browse and copy', s2p: 'Look through the five versions and the ideas below. Tap the ones you like to copy them.',
+      s3t: 'Test it for real', s3p: 'Switch typefaces to see how it works as a logo and check whether the domain and handles are free.',
       more: 'More names for your brand', how: 'How it works',
       howp: 'Type your brand name and every vowel shifts to the next one: a → e → i → o → u → a. You get five versions that look like the original but sound new, plus more ideas below: no vowels, backwards or with a new ending.',
       why: 'What it is for',
