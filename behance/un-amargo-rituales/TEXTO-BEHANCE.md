@@ -67,4 +67,4 @@ Si la marca Un Amargo tiene cuenta en Behance, agregala como co-owner o menciona
 
 ## Link del proyecto (botón "Add a link")
 
-Cuando las guías estén online en el dominio de la marca, poné ese link. Por ahora: test.unamargo.com
+Cuando las guías estén online en el dominio de la marca, poné ese link. Por ahora: unamargo.com
