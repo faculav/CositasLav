@@ -30,7 +30,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); transition: background-color .45s, color .45s; font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--ink); transition: background-color .45s, color .45s; font-family: var(--font); font-size: 16px; line-height: 1.38; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   img { display: block; max-width: 100%; }
@@ -42,7 +42,7 @@
   .nav { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
   .nav a { color: var(--faint); transition: color .2s; width: fit-content; }
   .nav a:hover, .nav a.on { color: var(--ink); }
-  .loc { font-size: 12px; color: var(--soft); line-height: 1.5; margin-top: 6px; }
+  .loc { font-size: 12px; color: var(--soft); line-height: 1.25; margin-top: 6px; }
   .side { justify-content: flex-start; gap: 56px; }
 
   main { margin-left: var(--side); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
@@ -54,7 +54,7 @@
   .tabs { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; margin-bottom: 26px; }
   .tabs button { color: var(--faint); padding: 2px 0; transition: color .2s; }
   .tabs button[aria-pressed="true"], .tabs button:hover { color: var(--ink); }
-  .hello { font-size: clamp(38px, 5.6vw, 84px); font-weight: 500; letter-spacing: -.035em; line-height: 1.02; max-width: 13.5em; text-wrap: balance; min-height: 3.1em; }
+  .hello { font-size: clamp(38px, 5.6vw, 84px); font-weight: 500; letter-spacing: -.045em; line-height: .86; max-width: 13.5em; text-wrap: balance; min-height: 3.1em; }
   .hello span { display: inline; transition: opacity .35s; }
   .hello.fade span { opacity: 0; }
 
@@ -69,23 +69,23 @@
   /* proyectos */
   .rows { border-top: 1px solid var(--line); }
   .row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.8fr); gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .row h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
+  .row h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.035em; line-height: .92; }
   .row .k { font-size: 14px; color: var(--soft); }
 
   /* valores */
   .values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
-  .big { font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; letter-spacing: -.04em; line-height: .98; }
+  .big { font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; letter-spacing: -.05em; line-height: .84; }
   .values p { max-width: 34em; color: var(--text2); }
 
   /* servicios */
   .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line); }
   .ia-list { margin-top: 56px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .svc { padding: 26px 0 30px; border-bottom: 1px solid var(--line); }
-  .svc h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 8px; }
+  .svc h3 { font-size: 22px; font-weight: 500; letter-spacing: -.03em; line-height: .95; margin-bottom: 8px; }
   .svc p { color: var(--soft); max-width: 30em; }
 
   /* sobre mí */
-  .about { font-size: clamp(22px, 2.3vw, 32px); letter-spacing: -.02em; line-height: 1.3; max-width: 26em; font-weight: 400; }
+  .about { font-size: clamp(22px, 2.3vw, 32px); letter-spacing: -.03em; line-height: 1.08; max-width: 26em; font-weight: 400; }
   .about b { font-weight: 500; }
 
   /* contacto */
@@ -141,7 +141,7 @@
   html.intro .hello { visibility: hidden; }
   .nav a, .tabs, .float, main > section { transition: opacity .7s ease; }
   .side { transition: background-color .6s, border-color .6s; }
-  .hello .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .hello .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
   .hello .w > i { display: inline-block; font-style: normal; transform: translateY(105%); animation: rise .9s cubic-bezier(.2,.7,.1,1) forwards; }
   @keyframes rise { to { transform: none; } }
 
