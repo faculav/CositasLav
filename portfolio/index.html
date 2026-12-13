@@ -79,6 +79,7 @@
 
   /* servicios */
   .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line); }
+  .ia-list { margin-top: 56px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .svc { padding: 26px 0 30px; border-bottom: 1px solid var(--line); }
   .svc h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 8px; }
   .svc p { color: var(--soft); max-width: 30em; }
@@ -127,6 +128,7 @@
     #inicio { min-height: 82svh; }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .values, .contact, .services { grid-template-columns: minmax(0, 1fr); }
+    .ia-list { grid-template-columns: minmax(0, 1fr); }
     .float { left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
     .side { gap: 18px; }
     .brand { display: contents; }
@@ -157,6 +159,7 @@
     <a href="#proyectos">Proyectos</a>
     <a href="#valores">Cómo trabajo</a>
     <a href="#servicios">Servicios</a>
+    <a href="#ia">IA</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -225,6 +228,18 @@
     </div>
   </section>
 
+  <section id="ia">
+    <p class="label">Inteligencia artificial</p>
+    <div class="values">
+      <p class="big">Uso IA<br>todos los días.</p>
+      <p>Es parte de mi forma de trabajar: me deja probar más ideas, llegar antes y dedicarle más tiempo a lo que importa. La dirección, el criterio y el acabado siguen siendo diseño.</p>
+    </div>
+    <div class="services ia-list">
+      <div class="svc"><h3>Webs</h3><p>Paso del diseño al código más rápido: estructura, textos, pruebas y ajustes, para tener un sitio online en días.</p></div>
+      <div class="svc"><h3>Automatizaciones</h3><p>Flujos que trabajan solos: pedidos, turnos, recordatorios y respuestas que antes se hacían a mano.</p></div>
+      <div class="svc"><h3>Fotos e imágenes</h3><p>Fotos de producto, escenas y mockups generados con IA y retocados para que respeten la marca.</p></div>
+    </div>
+  </section>
   <section id="sobre-mi">
     <p class="label">Sobre mí</p>
     <p class="about">Soy <b>Facundo Laviano</b>, diseñador gráfico y desarrollador web en Uruguay. Trabajo con marcas chicas y medianas que quieren verse bien y vender mejor, desde el logo hasta la web que lo pone a funcionar.</p>
@@ -308,6 +323,11 @@
       "I'm <b>Facundo Laviano</b>, a graphic designer and web developer based in Uruguay. I work with small and mid-sized brands that want to look good and sell better, from the logo to the website that puts it to work.",
     'Identidad · E-commerce · Redes': 'Identity · E-commerce · Social', 'Marca, posts y tienda online': 'Brand, posts and online store', 'Eventos · Redes': 'Events · Social', 'Flyers: Summer Party y Dale Don Dale': 'Flyers: Summer Party and Dale Don Dale', 'Identidad · Cosmética natural': 'Identity · Natural skincare', 'Marca y packaging': 'Brand and packaging', 'Identidad · Gimnasio': 'Identity · Gym', 'Marca y campaña': 'Brand and campaign', 'Identidad': 'Identity',
     'Web · Cerámica': 'Web · Ceramics',
+    'IA': 'AI', 'Inteligencia artificial': 'Artificial intelligence', 'Uso IA<br>todos los días.': 'I use AI<br>every day.',
+    'Es parte de mi forma de trabajar: me deja probar más ideas, llegar antes y dedicarle más tiempo a lo que importa. La dirección, el criterio y el acabado siguen siendo diseño.': 'It is part of how I work: it lets me try more ideas, get there sooner and spend more time on what matters. The direction, the judgment and the finish are still design.',
+    'Webs': 'Websites', 'Paso del diseño al código más rápido: estructura, textos, pruebas y ajustes, para tener un sitio online en días.': 'I go from design to code faster: structure, copy, testing and tweaks, to get a site live in days.',
+    'Automatizaciones': 'Automations', 'Flujos que trabajan solos: pedidos, turnos, recordatorios y respuestas que antes se hacían a mano.': 'Flows that run on their own: orders, bookings, reminders and replies that used to be done by hand.',
+    'Fotos e imágenes': 'Photos and images', 'Fotos de producto, escenas y mockups generados con IA y retocados para que respeten la marca.': 'Product photos, scenes and mockups generated with AI and retouched to stay true to the brand.',
     'Identidad · Bienestar': 'Identity · Wellness', 'Marca y piezas de comunicación': 'Brand and communication pieces',
     'App · Deporte': 'App · Sports', 'Diseño UX/UI, íconos y heurísticas': 'UX/UI design, icons and heuristics',
     'Hablemos.': "Let's talk.", 'Redes': 'Social', 'Diseño y desarrollo propio': 'Designed and built by me'
