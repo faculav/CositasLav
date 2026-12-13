@@ -155,6 +155,13 @@
   .mov-total { font-weight: 800; font-size: 16px; }
   .dia-mov { font-size: 13px; font-weight: 800; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; margin: 14px 2px 6px; }
   .items-mov { display: grid; gap: 8px; }
+  .resultados { display: grid; gap: 6px; margin-top: -4px; }
+  .resultados[hidden] { display: none; }
+  .res { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; text-align: left; background: #fff; border: 2px solid var(--linea); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; color: var(--negro); }
+  .res small { display: block; font-size: 12.5px; font-weight: 600; color: var(--gris); }
+  .res .mas { width: 32px; height: 32px; border-radius: 50%; background: var(--verde-btn); color: #fff; display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+  .res.nuevo { border-style: dashed; border-color: var(--verde); background: var(--verde-suave); }
+  .res-nada { font-size: 14px; color: var(--gris); padding: 2px 4px; }
   .item-mov { display: grid; grid-template-columns: 1fr 110px 100px 36px; gap: 6px; align-items: center; background: var(--sup); border-radius: 14px; padding: 8px 8px 8px 12px; }
   .item-mov .nom { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
   .item-mov .nom small { display: block; color: var(--gris); font-weight: 600; }
@@ -558,7 +565,7 @@
         <button type="button" class="btn btn-gris btn-chico" id="btnQuitarFotoPromo" style="width:fit-content" hidden>Quitar imagen</button>
       </div>
     </div>
-    <label class="campo"><span>Producto <b>(opcional)</b></span><input name="producto" list="listaNombres" placeholder="Escribí y elegí de la lista"><span class="ayuda">Si elegís producto y descuento, el precio baja solo en la web.</span></label>
+    <label class="campo"><span>Producto <b>(opcional)</b></span><input name="producto" id="inPromoProd" placeholder="Escribí una parte del nombre"><div class="resultados" id="resPromoProd" hidden></div><span class="ayuda">Si elegís producto y descuento, el precio baja solo en la web.</span></label>
     <div class="fila-campos">
       <label class="campo"><span>Descuento (%)</span><input name="descuento" type="number" min="0" max="90" step="1" placeholder="0"></label>
       <label class="check" style="align-self:end;padding-bottom:10px"><input type="checkbox" name="activa" checked> Activa</label>
@@ -578,9 +585,11 @@
 <div class="fondo" id="hojaMov" hidden>
   <form class="hoja" id="formMov" autocomplete="off">
     <div class="hoja-cab"><h3 id="tituloMov">Nueva venta</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>
-    <label class="campo" id="campoCliente"><span>Cliente <b>(opcional)</b></span><input name="cliente" list="listaClientesNombres" placeholder="Escribí el nombre"></label>
+    <label class="campo" id="campoCliente"><span>Cliente <b>(opcional)</b></span><input name="cliente" id="inCliente" placeholder="Escribí el nombre"></label>
+    <div class="resultados" id="resCliente" hidden></div>
     <label class="campo" id="campoProveedor" hidden><span>Proveedor</span><input name="proveedor"></label>
-    <label class="campo"><span>Agregar producto</span><input id="buscarItem" list="listaItems" placeholder="Escribí y elegí (ej.: Dog Chow 8 kg)"></label>
+    <label class="campo"><span>Agregar producto</span><input id="buscarItem" placeholder="Escribí una parte (ej.: dog chow 8)"></label>
+    <div class="resultados" id="resItem" hidden></div>
     <div class="items-mov" id="itemsMov"></div>
     <div class="campo" id="campoPago"><span>¿Cómo pagó?</span><div class="chips" id="chipsPago" style="flex-wrap:wrap"></div></div>
     <div class="fila-campos">
@@ -646,6 +655,24 @@
       <span></span>
       <button class="btn btn-verde">Guardar cliente</button>
     </div>
+  </form>
+</div>
+
+<div class="fondo" id="hojaRapido" hidden>
+  <form class="hoja" id="formRapido" autocomplete="off" novalidate>
+    <div class="hoja-cab"><h3>Producto nuevo</h3><button type="button" class="redondo" data-cerrar aria-label="Cerrar">✕</button></div>
+    <p class="ayuda">Queda guardado en Productos y ya lo podés usar. Después le podés agregar foto o más tamaños.</p>
+    <label class="campo"><span>Nombre</span><input name="nombre" placeholder="Ej.: Criolla Adulto"></label>
+    <label class="campo"><span>Marca <b>(opcional)</b></span><input name="marca" list="listaMarcas" placeholder="Ej.: Criolla"></label>
+    <div class="campo"><span>¿Para quién?</span><div class="chips" id="chipsRapido" style="flex-wrap:wrap">
+      <button type="button" class="chip on" data-cat="perros">Perros</button><button type="button" class="chip" data-cat="gatos">Gatos</button>
+      <button type="button" class="chip" data-cat="snacks">Snacks</button><button type="button" class="chip" data-cat="accesorios">Otro</button></div></div>
+    <div class="fila-campos">
+      <label class="campo"><span>Tamaño (kg)</span><input name="kg" inputmode="decimal" placeholder="Ej.: 32"></label>
+      <label class="campo"><span>Precio de venta $</span><input name="precio" inputmode="numeric" placeholder="Ej.: 2900"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="visible" checked> Mostrarlo también en la web</label>
+    <button class="btn btn-verde btn-ancho">Guardar y usar</button>
   </form>
 </div>
 
@@ -861,7 +888,7 @@
           var precio = po.precio !== undefined ? po.precio : o.precio;
           var stock = po.stock !== undefined ? po.stock : o.stock;
           return '<div class="opt"><span class="opt-nombre">' + esc(o.etiqueta) + "</span>" +
-            '<input type="number" inputmode="numeric" min="0" step="1" data-campo="precio" data-k="' + esc(k) + '" value="' + (precio == null ? "" : precio) + '" class="' + (po.precio !== undefined ? "cambiado" : "") + '" aria-label="Precio de ' + esc(o.etiqueta) + '">' +
+            '<input type="number" inputmode="numeric" min="0" step="any" data-campo="precio" data-k="' + esc(k) + '" value="' + (precio == null ? "" : precio) + '" class="' + (po.precio !== undefined ? "cambiado" : "") + '" aria-label="Precio de ' + esc(o.etiqueta) + '">' +
             '<div class="stepper' + (stock === 0 ? " cero" : (stock != null && stock <= 2 ? " bajo" : "")) + '" data-stock="' + esc(k) + '">' +
               '<button type="button" data-paso="-1" aria-label="Uno menos de ' + esc(o.etiqueta) + '">−</button>' +
               '<button type="button" class="stepper-n" data-escribir aria-label="Stock de ' + esc(o.etiqueta) + ': ' + (stock == null ? "sin contar" : stock) + '">' + (stock == null ? "—" : stock) + "</button>" +
@@ -1029,7 +1056,7 @@
 
   /* ---------- hojas ---------- */
   function abrir(id) { $(id).hidden = false; document.body.style.overflow = "hidden"; }
-  function cerrar(el) { el.closest(".fondo").hidden = true; document.body.style.overflow = ""; }
+  function cerrar(el) { el.closest(".fondo").hidden = true; if (!$$(".fondo").some(function (f) { return !f.hidden; })) document.body.style.overflow = ""; }
   $$("[data-cerrar]").forEach(function (b) { b.addEventListener("click", function () { cerrar(b); }); });
   $$(".fondo").forEach(function (f) { f.addEventListener("click", function (e) { if (e.target === f) cerrar(f); }); });
 
@@ -1063,9 +1090,9 @@
     o = o || {};
     var d = document.createElement("div"); d.className = "pres";
     d.innerHTML = '<input placeholder="Ej.: 15 kg" data-p="etiqueta" value="' + esc(o.etiqueta || "") + '">' +
-      '<input type="number" step="0.1" min="0" placeholder="kg" data-p="kg" value="' + (o.kg == null ? "" : o.kg) + '">' +
-      '<input type="number" step="1" min="0" placeholder="$" data-p="precio" value="' + (o.precio == null ? "" : o.precio) + '">' +
-      '<input type="number" step="1" min="0" placeholder="—" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '">' +
+      '<input inputmode="decimal" placeholder="kg" data-p="kg" value="' + (o.kg == null ? "" : o.kg) + '">' +
+      '<input type="number" step="any" min="0" placeholder="$" data-p="precio" value="' + (o.precio == null ? "" : o.precio) + '">' +
+      '<input type="number" step="any" min="0" placeholder="—" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '">' +
       '<button type="button" class="redondo" aria-label="Quitar presentación" data-quitar>✕</button>';
     $("[data-quitar]", d).addEventListener("click", function () { if ($$(".pres", $("#listaPres")).length > 1) d.remove(); });
     $("#listaPres").appendChild(d);
@@ -1189,6 +1216,11 @@
     if (b.dataset.pr === "avisar") return abrirPromoClientes(p);
     var copia = JSON.parse(JSON.stringify(p)); copia.activa = !p.activa;
     conCarga(api("guardarPromo", [copia]), copia.activa ? "Promo activada" : "Promo pausada").then(cargarDatos);
+  });
+  buscador($("#inPromoProd"), $("#resPromoProd"), {
+    fuente: function () { return D.productos.map(function (p) { return { texto: p.nombre, valor: p.nombre, extra: p.marca, sub: p.marca }; }); },
+    oculto: function () { var v = $("#inPromoProd").value.trim(); return D.productos.some(function (p) { return p.nombre === v; }); },
+    elegir: function (t) { $("#inPromoProd").value = t; }
   });
   $("#formPromo").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -1610,6 +1642,87 @@
     abrir("#hojaDetalleMov");
   }
 
+  /* ── buscador que muestra resultados para tocar (en vez de la lista del celular) ── */
+  function palabras(t) { return slug(t).replace(/(\d),(\d)/g, "$1.$2").replace(/[^a-z0-9.]+/g, " ").trim().split(" ").filter(Boolean); }
+  function coincide(texto, q) {
+    var h = " " + palabras(texto).join(" ") + " ";
+    return palabras(q).every(function (w) { return h.indexOf(" " + w) >= 0 || h.indexOf(w) >= 0; });
+  }
+  /** opciones: fuente() → [{texto, sub, valor}], elegir(valor, texto), nuevo(q) → texto del botón "agregar" o null */
+  function buscador(input, caja, op) {
+    function pintar() {
+      var q = input.value.trim();
+      if (!q || op.oculto && op.oculto()) { caja.hidden = true; caja.innerHTML = ""; return; }
+      var hay = op.fuente().filter(function (x) { return coincide(x.texto + " " + (x.extra || ""), q); }).slice(0, 7);
+      var html = hay.map(function (x, i) { return '<button type="button" class="res" data-r="' + i + '"><span>' + esc(x.texto) + (x.sub ? "<small>" + esc(x.sub) + "</small>" : "") + '</span><span class="mas">+</span></button>'; }).join("");
+      if (!hay.length) html = '<p class="res-nada">No aparece nada con «' + esc(q) + '».</p>';
+      if (op.nuevo) html += '<button type="button" class="res nuevo" data-r="nuevo"><span>' + esc(op.nuevo(q)) + '</span><span class="mas">+</span></button>';
+      caja.innerHTML = html; caja.hidden = false; caja._hay = hay;
+    }
+    input.addEventListener("input", pintar);
+    input.addEventListener("focus", pintar);
+    input.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      if (caja._hay && caja._hay.length) { op.elegir(caja._hay[0].valor, caja._hay[0].texto); caja.hidden = true; }
+    });
+    caja.addEventListener("pointerdown", function (e) { if (e.target.closest(".res")) e.preventDefault(); });
+    caja.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-r]"); if (!b) return;
+      caja.hidden = true;
+      if (b.dataset.r === "nuevo") op.alNuevo(input.value.trim());
+      else { var x = caja._hay[+b.dataset.r]; op.elegir(x.valor, x.texto); }
+    });
+    input.addEventListener("blur", function () { setTimeout(function () { caja.hidden = true; }, 250); });
+    return { pintar: pintar };
+  }
+  function fuenteItems() {
+    return Object.keys(ITEMS).map(function (t) {
+      var x = ITEMS[t];
+      return { texto: t, valor: t, extra: x.p.marca, sub: (x.o.precio != null ? pesos(x.o.precio) : "sin precio") + (x.o.stock != null ? " · quedan " + x.o.stock : "") };
+    });
+  }
+  /** Busca un producto aunque no esté escrito igual a la lista: si hay uno solo que coincide, es ese. */
+  function itemPorTexto(t) {
+    t = (t || "").trim(); if (!t) return null;
+    if (ITEMS[t]) return ITEMS[t];
+    var hay = Object.keys(ITEMS).filter(function (k) { return coincide(k + " " + ITEMS[k].p.marca, t); });
+    return hay.length === 1 ? ITEMS[hay[0]] : null;
+  }
+
+  /* alta rápida de un producto que no está en el catálogo */
+  var rapidoListo = null, rapidoCat = "perros";
+  function abrirRapido(texto, cb) {
+    var f = $("#formRapido"); f.reset();
+    var m = /(\d+(?:[.,]\d+)?)\s*(kg|kilos?|k)\b/i.exec(texto || "");
+    var g = /(\d+(?:[.,]\d+)?)\s*(g|gr|gramos)\b/i.exec(texto || "");
+    f.nombre.value = (texto || "").replace(m ? m[0] : g ? g[0] : "", "").replace(/\s+/g, " ").trim().replace(/^./, function (c) { return c.toUpperCase(); });
+    f.kg.value = m ? m[1] : g ? String(num(g[1]) / 1000) : "";
+    rapidoCat = /gat/i.test(texto || "") ? "gatos" : "perros";
+    $$(".chip", $("#chipsRapido")).forEach(function (c) { c.classList.toggle("on", c.dataset.cat === rapidoCat); });
+    rapidoListo = cb;
+    abrir("#hojaRapido");
+    setTimeout(function () { (f.nombre.value ? f.precio : f.nombre).focus(); }, 100);
+  }
+  $("#chipsRapido").addEventListener("click", function (e) {
+    var c = e.target.closest("[data-cat]"); if (!c) return;
+    rapidoCat = c.dataset.cat; $$(".chip", $("#chipsRapido")).forEach(function (x) { x.classList.toggle("on", x === c); });
+  });
+  $("#formRapido").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, nombre = f.nombre.value.trim(), kg = num(f.kg.value);
+    if (!nombre) { aviso("Poné el nombre del producto.", true); return; }
+    var etiqueta = kg ? (kg < 1 ? Math.round(kg * 1000) + " g" : String(kg).replace(".", ",") + " kg") : "Unidad";
+    var marca = f.marca.value.trim() || nombre.split(" ")[0];
+    var datos = { id: null, nombre: nombre, marca: marca, cat: rapidoCat, desc: "", tag: null, visible: f.visible.checked, destacado: false, img: "",
+                  opciones: [{ etiqueta: etiqueta, kg: kg, precio: num(f.precio.value), stock: null }] };
+    conCarga(api("guardarProducto", [datos]), "Producto agregado ✓").then(function (d) {
+      cargarDatos(d);
+      var p = d.productos.filter(function (x) { return x.nombre === nombre && x.marca === marca; })[0];
+      cerrar(f);
+      if (p && rapidoListo) rapidoListo(p, p.opciones[0]);
+    });
+  });
+
   /* ── nueva venta / compra ── */
   var movTipo = "venta", movItems = [], movPago = "Efectivo";
   function abrirMov(tipo, cliente) {
@@ -1631,19 +1744,31 @@
     var c = e.target.closest("[data-pago]"); if (!c) return;
     movPago = c.dataset.pago; $$(".chip", $("#chipsPago")).forEach(function (x) { x.classList.toggle("on", x === c); });
   });
-  $("#buscarItem").addEventListener("change", function () {
-    var x = ITEMS[this.value.trim()]; if (!x) return;
-    var ya = movItems.filter(function (it) { return it.productoId === x.p.id && it.etiqueta === x.o.etiqueta; })[0];
+  function agregarItemMov(p, o) {
+    var ya = movItems.filter(function (it) { return it.productoId === p.id && it.etiqueta === o.etiqueta; })[0];
     if (ya) ya.cant++;
-    else movItems.push({ productoId: x.p.id, nombre: x.p.nombre, etiqueta: x.o.etiqueta, kg: x.o.kg, cant: 1, precio: movTipo === "venta" ? (x.o.precio || 0) : null });
-    this.value = "";
+    else movItems.push({ productoId: p.id, nombre: p.nombre, etiqueta: o.etiqueta, kg: o.kg, cant: 1, precio: movTipo === "venta" ? (o.precio || 0) : null });
+    $("#buscarItem").value = "";
     pintarItemsMov();
+  }
+  buscador($("#buscarItem"), $("#resItem"), {
+    fuente: fuenteItems,
+    elegir: function (t) { var x = ITEMS[t]; if (x) agregarItemMov(x.p, x.o); },
+    nuevo: function (q) { return "¿No está? Agregar «" + q + "» como producto nuevo"; },
+    alNuevo: function (q) { abrirRapido(q, agregarItemMov); }
+  });
+  buscador($("#inCliente"), $("#resCliente"), {
+    fuente: function () { return Object.keys(CLIENTES_POR_NOMBRE).map(function (k) { var c = CLIENTES_POR_NOMBRE[k]; return { texto: k, valor: k, sub: [c.barrio, c.telefono].filter(Boolean).join(" · ") }; }); },
+    oculto: function () { return !!CLIENTES_POR_NOMBRE[$("#inCliente").value.trim()]; },
+    elegir: function (k) { $("#inCliente").value = k; },
+    nuevo: function (q) { return "Es cliente nuevo: «" + q + "» (se agrega al guardar la venta)"; },
+    alNuevo: function () {}
   });
   function pintarItemsMov() {
     $("#itemsMov").innerHTML = movItems.length ? movItems.map(function (it, i) {
       return '<div class="item-mov" data-i="' + i + '"><span class="nom">' + esc(it.nombre) + "<small>" + esc(it.etiqueta) + "</small></span>" +
         '<span class="cant"><button type="button" data-c="-1" aria-label="Uno menos">−</button><span>' + it.cant + '</span><button type="button" data-c="1" aria-label="Uno más">+</button></span>' +
-        '<input type="number" inputmode="numeric" min="0" step="1" data-precio value="' + (it.precio == null ? "" : it.precio) + '" placeholder="' + (movTipo === "venta" ? "Precio" : "Costo") + '" aria-label="' + (movTipo === "venta" ? "Precio" : "Costo") + ' unitario">' +
+        '<input type="number" inputmode="numeric" min="0" step="any" data-precio value="' + (it.precio == null ? "" : it.precio) + '" placeholder="' + (movTipo === "venta" ? "Precio" : "Costo") + '" aria-label="' + (movTipo === "venta" ? "Precio" : "Costo") + ' unitario">' +
         '<button type="button" class="redondo" data-quitar-item aria-label="Quitar">✕</button></div>';
     }).join("") : '<p class="vacio-chico">Todavía no agregaste productos.</p>';
     var total = movItems.reduce(function (s, it) { return s + (it.precio || 0) * it.cant; }, 0);
@@ -1663,7 +1788,7 @@
   $("#formMov").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target;
-    if (!movItems.length) { aviso("Agregá al menos un producto.", true); return; }
+    if (!movItems.length) { aviso($("#buscarItem").value.trim() ? "Tocá el producto en la lista de abajo para agregarlo (o «Agregar como producto nuevo»)." : "Agregá al menos un producto.", true); return; }
     var paso = Promise.resolve(null);
     if (movTipo === "venta" && f.cliente.value.trim()) {
       var c = CLIENTES_POR_NOMBRE[f.cliente.value.trim()];
@@ -1796,11 +1921,19 @@
     var d = document.createElement("div"); d.className = "mascota-edit"; d.dataset.id = m.id || "";
     d.innerHTML = '<input data-m="nombre" placeholder="Nombre (ej.: Toby)" value="' + esc(m.nombre || "") + '">' +
       '<select data-m="especie"><option value="perro">Perro</option><option value="gato"' + (m.especie === "gato" ? " selected" : "") + ">Gato</option></select>" +
-      '<input data-m="peso" type="number" step="0.5" min="0" inputmode="decimal" placeholder="Peso en kg (aprox.)" value="' + (m.peso == null ? "" : m.peso) + '">' +
+      '<input data-m="peso" inputmode="decimal" placeholder="Peso en kg (aprox.)" value="' + (m.peso == null ? "" : m.peso) + '">' +
       '<select data-m="actividad"><option value="0.85"' + (m.actividad == 0.85 ? " selected" : "") + '>Tranquilo / castrado</option><option value="1"' + (!m.actividad || m.actividad == 1 ? " selected" : "") + '>Normal</option><option value="1.25"' + (m.actividad == 1.25 ? " selected" : "") + ">Muy activo</option></select>" +
-      '<input class="ancho" data-m="comida" list="listaItems" placeholder="¿Qué come? (escribí y elegí)" value="' + esc(comida) + '">' +
+      '<div class="ancho" style="display:grid;gap:8px"><input data-m="comida" placeholder="¿Qué come? (escribí una parte)" value="' + esc(comida) + '"><div class="resultados" hidden></div></div>' +
       '<button type="button" class="btn btn-gris btn-chico ancho" data-quitar-mascota>Quitar mascota</button>';
     $("[data-quitar-mascota]", d).addEventListener("click", function () { d.remove(); });
+    var inC = $('[data-m="comida"]', d);
+    buscador(inC, inC.nextElementSibling, {
+      fuente: fuenteItems,
+      oculto: function () { return !!ITEMS[inC.value.trim()]; },
+      elegir: function (t) { inC.value = t; },
+      nuevo: function (q) { return "¿No está? Agregar «" + q + "» como producto nuevo"; },
+      alNuevo: function (q) { abrirRapido(q, function (p, o) { inC.value = etiquetaItem(p, o); }); }
+    });
     $("#listaMascotas").appendChild(d);
   }
   function abrirEditorCliente(c) {
@@ -1817,12 +1950,15 @@
   $("#formCliente").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target;
+    var faltan = [];
     var mascotas = $$(".mascota-edit", $("#listaMascotas")).map(function (fila) {
       var g = function (k) { return $('[data-m="' + k + '"]', fila).value.trim(); };
-      var x = ITEMS[g("comida")];
+      var x = itemPorTexto(g("comida"));
+      if (g("comida") && !x) faltan.push(g("nombre") || "la mascota");
       return { id: fila.dataset.id || null, nombre: g("nombre"), especie: g("especie"), peso: num(g("peso")), actividad: num(g("actividad")),
                productoId: x ? x.p.id : "", etiqueta: x ? x.o.etiqueta : "" };
     }).filter(function (m) { return m.nombre; });
+    if (faltan.length) { aviso("No encontré la comida de " + faltan.join(" y ") + ": tocala en la lista que aparece abajo.", true); return; }
     var datos = { id: clienteEditando ? clienteEditando.id : null, nombre: f.nombre.value, telefono: f.telefono.value, barrio: f.barrio.value,
                   direccion: f.direccion.value, notas: f.notas.value, mascotas: mascotas, recordatorios: clienteEditando ? clienteEditando.recordatorios : [] };
     conCarga(api("guardarCliente", [datos]), "Cliente guardado").then(function (d) { cerrar(f); cargarDatos(d); abrirFicha(clientePorId(d.cliente.id)); });
