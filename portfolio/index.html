@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Facundo Laviano — Diseño y web</title>
 <meta name="description" content="Diseño de marcas y desarrollo de webs: identidad, e-commerce, sistemas de turnos y experiencias interactivas.">
@@ -13,11 +14,13 @@
   :root {
     --bg: #ffffff;
     --ink: #111111;
-    --soft: #6b6b6b;
-    --faint: #b9b9b9;
-    --line: #ececec;
-    --tile: #f3f3f1;
-    --accent: #0c5a43;
+    --soft: color-mix(in srgb, var(--ink) 58%, var(--bg));
+    --faint: color-mix(in srgb, var(--ink) 30%, var(--bg));
+    --line: color-mix(in srgb, var(--ink) 11%, var(--bg));
+    --tile: color-mix(in srgb, var(--ink) 6%, var(--bg));
+    --accent: var(--ink);
+    --text2: color-mix(in srgb, var(--ink) 85%, var(--bg));
+    --glass: color-mix(in srgb, var(--bg) 90%, transparent);
     --font: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --side: 200px;
     --pad: clamp(20px, 3.2vw, 48px);
@@ -25,7 +28,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--ink); transition: background-color .45s, color .45s; font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   img { display: block; max-width: 100%; }
@@ -37,7 +40,8 @@
   .nav { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
   .nav a { color: var(--faint); transition: color .2s; width: fit-content; }
   .nav a:hover, .nav a.on { color: var(--ink); }
-  .loc { font-size: 12px; color: var(--soft); line-height: 1.5; }
+  .loc { font-size: 12px; color: var(--soft); line-height: 1.5; margin-top: 6px; }
+  .side { justify-content: flex-start; gap: 56px; }
 
   main { margin-left: var(--side); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
   section { padding-block: clamp(80px, 12vw, 160px) 0; scroll-margin-top: 40px; }
@@ -66,7 +70,7 @@
   /* valores */
   .values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
   .big { font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; letter-spacing: -.04em; line-height: .98; }
-  .values p { max-width: 34em; color: #333; }
+  .values p { max-width: 34em; color: var(--text2); }
 
   /* servicios */
   .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line); }
@@ -84,13 +88,31 @@
   .contact ul { list-style: none; font-size: 18px; }
   .contact li { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .contact li span { color: var(--soft); font-size: 14px; }
-  .contact a:hover { color: var(--accent); }
+  .contact a:hover { text-decoration: underline; text-underline-offset: 4px; }
   footer { margin-top: 80px; font-size: 12px; color: var(--soft); display: flex; justify-content: space-between; }
 
 
+  /* controles flotantes (abajo a la izquierda) */
+  .float { position: fixed; left: max(var(--pad), env(safe-area-inset-left, 0px)); bottom: max(var(--pad), env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ctl { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 13px; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); transition: background-color .45s, border-color .45s; }
+  .ctl:hover { border-color: var(--faint); }
+  .lang span { color: var(--faint); transition: color .2s; }
+  .lang span.on { color: var(--ink); font-weight: 600; }
+  .theme-opt { display: flex; align-items: center; gap: 8px; }
+  .sun { padding: 0; width: 40px; }
+  .sun svg { width: 22px; height: 22px; fill: currentColor; transition: transform .6s; }
+  .theme-opt:hover .sun svg, .theme-opt.open .sun svg { transform: rotate(90deg); }
+  .slider-box { position: relative; height: 40px; width: 0; opacity: 0; overflow: hidden; display: flex; align-items: center; padding: 0; border-radius: 999px; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid transparent; transition: width .35s ease, opacity .25s, border-color .45s, background-color .45s; }
+  .theme-opt:hover .slider-box, .theme-opt:focus-within .slider-box, .theme-opt.open .slider-box { width: 292px; opacity: 1; border-color: var(--line); }
+  .dots { position: absolute; inset: 0 14px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); transition: transform .2s, border-color .45s; }
+  .dot.on { transform: scale(1.5); }
+  .slider { position: absolute; inset: 0 8px; width: calc(100% - 16px); height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+  .slider-box:has(.slider:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
   @media (max-width: 860px) {
     :root { --side: 0px; }
-    .side { position: sticky; top: 0; width: auto; height: auto; flex-direction: row; align-items: center; padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .side { position: sticky; top: 0; width: auto; height: auto; flex-direction: row; align-items: center; padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); background: var(--glass); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
     .side { gap: 18px; }
     .mono { white-space: nowrap; font-size: 15px; }
     .nav { flex-direction: row; gap: 14px; overflow-x: auto; scrollbar-width: none; }
@@ -101,14 +123,19 @@
     .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 32px - 3 * 6px) / 8); }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .values, .contact, .services { grid-template-columns: minmax(0, 1fr); }
+    .float { left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+    .side { gap: 18px; }
+    .brand { display: contents; }
+    .theme-opt.open .slider-box { width: min(292px, calc(100vw - 32px - 48px)); }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hello span { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hello span { transition: none; } body, .ctl, .slider-box, .sun svg, .dot { transition: none; } }
 </style>
 </head>
 <body>
 
 <aside class="side">
-  <a class="mono" href="#inicio" aria-label="Inicio">Facundo Laviano</a>
+  <div class="brand"><a class="mono" href="#inicio" aria-label="Inicio">Facundo Laviano</a>
+  <p class="loc">Diseño y web<br>Uruguay</p></div>
   <nav class="nav" aria-label="Secciones">
     <a href="#inicio">Inicio</a>
     <a href="#trabajos">Trabajos</a>
@@ -118,7 +145,6 @@
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </nav>
-  <p class="loc">Diseño y web<br>Uruguay</p>
 </aside>
 
 <main>
@@ -195,6 +221,19 @@
   </section>
 </main>
 
+<div class="float">
+  <button type="button" class="ctl lang" id="lang" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
+  <div class="theme-opt" id="themeOpt">
+    <button type="button" class="ctl sun" id="sun" aria-label="Cambiar colores" aria-expanded="false" aria-controls="sliderBox">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.2"/><g><rect x="15" y="2" width="2" height="6" rx="1"/><rect x="15" y="24" width="2" height="6" rx="1"/><rect x="2" y="15" width="6" height="2" rx="1"/><rect x="24" y="15" width="6" height="2" rx="1"/><rect x="15" y="2" width="2" height="6" rx="1" transform="rotate(45 16 16)"/><rect x="15" y="24" width="2" height="6" rx="1" transform="rotate(45 16 16)"/><rect x="2" y="15" width="6" height="2" rx="1" transform="rotate(45 16 16)"/><rect x="24" y="15" width="6" height="2" rx="1" transform="rotate(45 16 16)"/></g></svg>
+    </button>
+    <div class="slider-box" id="sliderBox">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <input class="slider" id="slider" type="range" min="0" max="14" step="1" value="0" aria-label="Paleta de colores">
+    </div>
+  </div>
+</div>
+
 
 <script>
   const HELLO = {
@@ -203,11 +242,97 @@
     comercios: 'Armo tu tienda o tu agenda de turnos para que vendas y reserves sin depender de mensajes.',
     agencias: 'Sumo diseño y front-end a tu equipo: identidades, interfaces y sitios cuidados al detalle.'
   };
+  const HELLO_EN = {
+    todos: "Hi, I'm Facundo. I design brands and websites that are quick to understand and easy to remember.",
+    marcas: 'I give your brand a clear identity and a website that tells its story, no fuss.',
+    comercios: 'I build your online store or booking system so you sell and book without chasing messages.',
+    agencias: 'I join your team on design and front-end: identities, interfaces and carefully crafted sites.'
+  };
+  const EN = {
+    'Inicio': 'Home', 'Trabajos': 'Work', 'Proyectos': 'Projects', 'Cómo trabajo': 'How I work', 'Servicios': 'Services', 'Sobre mí': 'About', 'Contacto': 'Contact',
+    'Diseño y web<br>Uruguay': 'Design and web<br>Uruguay',
+    'Para todos': 'For everyone', 'Marcas': 'Brands', 'Comercios': 'Shops', 'Agencias': 'Agencies',
+    'Un Amargo — La tienda': 'Un Amargo — The store', 'Un Amargo — Rituales': 'Un Amargo — Rituals',
+    'Identidad · Packaging · Redes': 'Identity · Packaging · Social', 'Marca, papelería, caja, posts y playlist': 'Brand, stationery, box, posts and playlist',
+    'Diseño UI/UX y front-end': 'UI/UX design and front-end', 'Web interactiva 3D': 'Interactive 3D website', 'Diseño, 3D y desarrollo': 'Design, 3D and development',
+    'Web · Alquiler de cabaña': 'Website · Cabin rental', 'Diseño y desarrollo': 'Design and development', 'Web · Reservas de barbería': 'Website · Barbershop bookings',
+    'Herramienta web · Naming': 'Web tool · Naming', 'Idea, marca, diseño y desarrollo · renombra-app.web.app': 'Concept, brand, design and development · renombra-app.web.app',
+    'Identidad · Web · Video': 'Identity · Website · Video', 'Marca, sistema de color y tienda': 'Brand, color system and store',
+    'Evento · Redes': 'Event · Social', 'Identidad y piezas de comunicación': 'Identity and campaign pieces', 'Producto digital': 'Digital product',
+    'Diseño de interfaz': 'Interface design', 'Deporte · Redes': 'Sports · Social', 'Piezas de partido': 'Match-day graphics', 'Marca · Landing · Cuero': 'Brand · Landing page · Leather',
+    'Claro.<br>Con propósito.<br>Bien hecho.<br>Sin vueltas.': 'Clear.<br>With purpose.<br>Well made.<br>No fuss.',
+    'Empiezo por entender qué tiene que lograr la marca y para quién. Después diseño lo justo: una identidad que se reconozca, una web que se entienda en segundos y detalles que hagan que todo se sienta cuidado. Me gusta resolver la parte visual y la técnica a la vez, para que lo que se diseña sea lo que finalmente se usa.':
+      'I start by understanding what the brand needs to achieve, and for whom. Then I design just what it takes: an identity people recognize, a website that makes sense in seconds, and details that make everything feel cared for. I like solving the visual and the technical side together, so what gets designed is what actually gets used.',
+    'Identidad de marca': 'Brand identity', 'Logo, color, tipografía, papelería, packaging y piezas para redes.': 'Logo, color, typography, stationery, packaging and social media graphics.',
+    'Webs y tiendas online': 'Websites and online stores', 'Sitios rápidos y claros, con catálogo, carrito y pedidos por WhatsApp.': 'Fast, clear sites with a catalog, cart and WhatsApp orders.',
+    'Reservas y turnos': 'Bookings and appointments', 'Agendas online para que los clientes reserven solos, sin ida y vuelta de mensajes.': 'Online calendars so clients book on their own, without back-and-forth messages.',
+    'Piezas para redes y eventos': 'Social and event graphics', 'Flyers, lineups, campañas y posts con una línea visual propia.': 'Flyers, lineups, campaigns and posts with a visual style of their own.',
+    'Interfaces para apps y plataformas, del flujo a la pantalla final.': 'Interfaces for apps and platforms, from user flow to final screen.',
+    'Experiencias interactivas': 'Interactive experiences', 'Guías, presentaciones y piezas en 3D que explican un producto mejor que un texto.': 'Guides, presentations and 3D pieces that explain a product better than words.',
+    'Soy <b>Facundo Laviano</b>, diseñador gráfico y desarrollador web en Uruguay. Trabajo con marcas chicas y medianas que quieren verse bien y vender mejor, desde el logo hasta la web que lo pone a funcionar.':
+      "I'm <b>Facundo Laviano</b>, a graphic designer and web developer based in Uruguay. I work with small and mid-sized brands that want to look good and sell better, from the logo to the website that puts it to work.",
+    'Hablemos.': "Let's talk.", 'Redes': 'Social', 'Diseño y desarrollo propio': 'Designed and built by me'
+  };
+  // 15 paletas: [fondo, texto]
+  const PALETTES = [
+    ['#ffffff', '#111111'], ['#f4efe6', '#2b2520'], ['#ffe08a', '#2a2210'], ['#ff5a36', '#fff3e8'],
+    ['#f7d6e0', '#6a1f3d'], ['#e6e0ff', '#3b2a8a'], ['#dbe6f3', '#1b2a44'], ['#dcebe1', '#1f3a2f'],
+    ['#efe8d8', '#0c5a43'], ['#0c5a43', '#efe8d8'], ['#0000ff', '#ffffff'], ['#1b1f3b', '#c9d1ff'],
+    ['#2c1f2f', '#f2b8d2'], ['#3a2a20', '#f2d3b3'], ['#0e0e0e', '#f2f2ef']
+  ];
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  const T_EL = [...document.querySelectorAll('.nav a, .loc, .tabs button, .label, .row h3, .row .k, .big, .values p, .svc h3, .svc p, .about, .contact li span, footer span')]
+    .map(el => ({ el, es: el.innerHTML.trim() })).filter(x => EN[x.es]);
+  let lang = store.get('lang') || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+  let theme = parseInt(store.get('palette'), 10);
+  if (!(theme >= 0 && theme < PALETTES.length)) theme = matchMedia('(prefers-color-scheme: dark)').matches ? PALETTES.length - 1 : 0;
+
   const hello = document.getElementById('hello');
+  const helloText = k => (lang === 'en' ? HELLO_EN : HELLO)[k];
+  const currentTab = () => document.querySelector('.tabs button[aria-pressed="true"]').dataset.k;
+
+  function applyLang(first) {
+    document.documentElement.lang = lang;
+    T_EL.forEach(x => { x.el.innerHTML = lang === 'en' ? EN[x.es] : x.es; });
+    document.querySelectorAll('#lang [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
+    document.title = lang === 'en' ? 'Facundo Laviano — Design and web' : 'Facundo Laviano — Diseño y web';
+    document.getElementById('sun').setAttribute('aria-label', lang === 'en' ? 'Change colors' : 'Cambiar colores');
+    slider.setAttribute('aria-label', lang === 'en' ? 'Color palette' : 'Paleta de colores');
+    if (first) { hello.firstElementChild.textContent = helloText(currentTab()); return; }
+    hello.classList.add('fade');
+    setTimeout(() => { hello.firstElementChild.textContent = helloText(currentTab()); hello.classList.remove('fade'); }, 220);
+  }
+  const slider = document.getElementById('slider');
+  const dotsBox = document.getElementById('dots');
+  PALETTES.forEach(([bg]) => { const d = document.createElement('span'); d.className = 'dot'; d.style.background = bg; dotsBox.appendChild(d); });
+  const dots = [...dotsBox.children];
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme() {
+    const [bg, ink] = PALETTES[theme];
+    const r = document.documentElement.style;
+    r.setProperty('--bg', bg); r.setProperty('--ink', ink);
+    r.colorScheme = (parseInt(bg.slice(1, 3), 16) * .3 + parseInt(bg.slice(3, 5), 16) * .59 + parseInt(bg.slice(5, 7), 16) * .11) < 128 ? 'dark' : 'light';
+    slider.value = theme;
+    slider.setAttribute('aria-valuetext', (theme + 1) + ' / ' + PALETTES.length);
+    dots.forEach((d, i) => d.classList.toggle('on', i === theme));
+    if (meta) meta.content = bg;
+  }
+  document.getElementById('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; store.set('lang', lang); applyLang(); });
+  slider.addEventListener('input', () => { theme = +slider.value; store.set('palette', theme); applyTheme(); });
+  const opt = document.getElementById('themeOpt'), sun = document.getElementById('sun');
+  sun.addEventListener('click', () => {
+    // en pantallas táctiles abre y cierra la barra; con mouse, cada clic pasa a la paleta siguiente
+    if (matchMedia('(hover: hover)').matches) { theme = (theme + 1) % PALETTES.length; store.set('palette', theme); applyTheme(); return; }
+    const o = !opt.classList.contains('open'); opt.classList.toggle('open', o); sun.setAttribute('aria-expanded', o);
+  });
+  document.addEventListener('click', e => { if (!opt.contains(e.target)) { opt.classList.remove('open'); sun.setAttribute('aria-expanded', 'false'); } });
+  applyTheme(); applyLang(true);
+
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
     hello.classList.add('fade');
-    setTimeout(() => { hello.firstElementChild.textContent = HELLO[b.dataset.k]; hello.classList.remove('fade'); }, 220);
+    setTimeout(() => { hello.firstElementChild.textContent = helloText(b.dataset.k); hello.classList.remove('fade'); }, 220);
   }));
 
   // piezas del mosaico: s = tamaño (w2 ancho doble, h2 alto doble)
