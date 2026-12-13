@@ -329,12 +329,12 @@
     slider.setAttribute('aria-valuetext', (theme + 1) + ' / ' + PALETTES.length);
     dots.forEach((d, i) => d.classList.toggle('on', i === theme));
     if (meta) meta.content = bg;
-    // duotono: las sombras toman el color del texto y las luces el del fondo; la primera paleta deja las fotos originales
+    // duotono: las sombras toman el color del texto y las luces el del fondo; la blanca y la negra dejan las fotos con su color original
     const ch = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3));
     const lum = h => ch(h).reduce((t, v, k) => t + v * [.3, .59, .11][k], 0);
     const [a, c] = lum(bg) > lum(ink) ? [ch(ink), ch(bg)] : [ch(bg), ch(ink)];
     ['duoR', 'duoG', 'duoB'].forEach((id, k) => document.getElementById(id).setAttribute('tableValues', a[k] + ' ' + c[k]));
-    document.documentElement.classList.toggle('duo', theme !== 0);
+    document.documentElement.classList.toggle('duo', theme !== 0 && theme !== PALETTES.length - 1);
   }
   document.getElementById('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; store.set('lang', lang); applyLang(); });
   slider.addEventListener('input', () => { theme = +slider.value; store.set('palette', theme); applyTheme(); });
