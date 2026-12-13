@@ -173,8 +173,10 @@
       <div class="row"><h3>Refugio Serena</h3><span class="k">Web · Alquiler de cabaña</span><span class="k">Diseño y desarrollo</span></div>
       <div class="row"><h3>LAVIS Studio</h3><span class="k">Web · Reservas de barbería</span><span class="k">Diseño y desarrollo</span></div>
       <div class="row"><h3>Renombra</h3><span class="k">Herramienta web · Naming</span><span class="k">Idea, marca, diseño y desarrollo · renombra-app.web.app</span></div>
+      <div class="row"><h3>Cumbre</h3><span class="k">Identidad · Bienestar</span><span class="k">Marca y piezas de comunicación</span></div>
       <div class="row"><h3>TIRRA</h3><span class="k">Identidad · Web · Video</span><span class="k">Marca, sistema de color y tienda</span></div>
       <div class="row"><h3>Aftersun</h3><span class="k">Evento · Redes</span><span class="k">Identidad y piezas de comunicación</span></div>
+      <div class="row"><h3>FaltaUno</h3><span class="k">App · Deporte</span><span class="k">Diseño UX/UI, íconos y heurísticas</span></div>
       <div class="row"><h3>Scouting UX/UI</h3><span class="k">Producto digital</span><span class="k">Diseño de interfaz</span></div>
       <div class="row"><h3>Los Halcones</h3><span class="k">Deporte · Redes</span><span class="k">Piezas de partido</span></div>
       <div class="row"><h3>Safaera</h3><span class="k">Evento · Redes</span><span class="k">Lineup</span></div>
@@ -283,6 +285,8 @@
     'Experiencias interactivas': 'Interactive experiences', 'Guías, presentaciones y piezas en 3D que explican un producto mejor que un texto.': 'Guides, presentations and 3D pieces that explain a product better than words.',
     'Soy <b>Facundo Laviano</b>, diseñador gráfico y desarrollador web en Uruguay. Trabajo con marcas chicas y medianas que quieren verse bien y vender mejor, desde el logo hasta la web que lo pone a funcionar.':
       "I'm <b>Facundo Laviano</b>, a graphic designer and web developer based in Uruguay. I work with small and mid-sized brands that want to look good and sell better, from the logo to the website that puts it to work.",
+    'Identidad · Bienestar': 'Identity · Wellness', 'Marca y piezas de comunicación': 'Brand and communication pieces',
+    'App · Deporte': 'App · Sports', 'Diseño UX/UI, íconos y heurísticas': 'UX/UI design, icons and heuristics',
     'Hablemos.': "Let's talk.", 'Redes': 'Social', 'Diseño y desarrollo propio': 'Designed and built by me'
   };
   // 15 paletas: [fondo, texto]
@@ -356,22 +360,43 @@
   const W = [
     ['ua-silencios', 'Hay silencios que solo el mate entiende', 'Un Amargo', 2, 5],
     ['aftersun-13-junio', '13 de junio', 'Aftersun', 2, 5],
+    ['cumbre-bosque', 'Cumbre', 'Cumbre', 1, 3],
+    ['lavis-parches', 'LAVIS', 'LAVIS', 2, 5],
     ['tirra-primavera', 'Llegó la primavera, florece Tirra', 'TIRRA', 2, 5],
+    ['faltauno-iconos', 'Íconos y botones', 'FaltaUno', 4, 3],
     ['halcones-fecha4', 'Fecha 4 · Primera C', 'Los Halcones', 2, 5],
+    ['aftersun-sol', 'Isotipo Aftersun', 'Aftersun', 1, 2],
     ['lavis-caso', 'Caso de estudio LAVIS', 'LAVIS', 3, 5],
+    ['safaera-summer', 'Summer Edition', 'Safaera', 2, 5],
+    ['cumbre-mar-madera', 'En donde desconectar es igual a crecer', 'Cumbre', 1, 4],
     ['ua-back-in-stock', 'Back in stock', 'Un Amargo', 1, 2],
-    ['aftersun-vaso', 'Aftersun', 'Aftersun', 1, 2],
+    ['aftersun-drinks', 'Drinks', 'Aftersun', 2, 5],
     ['scouting-laptop', 'Player heat map', 'Scouting UX/UI', 3, 5],
+    ['lavis-cera-mano', 'Cera mate strong', 'LAVIS', 2, 5],
     ['tirra-mobile', 'Las pieles', 'TIRRA', 1, 6],
+    ['aftersun-card', 'Aftersun Card', 'Aftersun', 3, 4],
     ['safaera-lineup', 'The lineup', 'Safaera', 2, 5],
+    ['cumbre-yoga', 'Cumbre', 'Cumbre', 1, 3],
     ['serena-web', 'Refugio Serena', 'Refugio Serena', 3, 4],
+    ['faltauno-icono-app', 'Ícono de FaltaUno', 'FaltaUno', 3, 3],
+    ['lavis-spray', 'Impact texture', 'LAVIS', 2, 5],
     ['ua-lata', 'Lata de yerba', 'Un Amargo', 1, 3],
-    ['aftersun-lineup', 'Lineup', 'Aftersun', 1, 3],
+    ['aftersun-invitacion', 'Una experiencia distinta', 'Aftersun', 2, 5],
+    ['cumbre-logo', 'Logo Cumbre', 'Cumbre', 2, 5],
+    ['aftersun-vaso', 'Aftersun', 'Aftersun', 1, 2],
     ['tirra-color', 'Sistema de color', 'TIRRA', 4, 2],
+    ['safaera-early-birds', 'Early birds', 'Safaera', 1, 4],
+    ['lavis-membresias', 'Membresías', 'LAVIS', 1, 4],
     ['patria-logo', 'PATRIA', 'PATRIA', 1, 2],
+    ['aftersun-lineup', 'Lineup', 'Aftersun', 1, 3],
+    ['aftersun-banner', 'Exclusive rooftop events', 'Aftersun', 2, 2],
     ['ua-iso-negro', 'Isotipo', 'Un Amargo', 2, 3],
+    ['lavis-cera-latas', 'Cera mate strong', 'LAVIS', 2, 5],
     ['scouting-celular', 'Scouting en el celular', 'Scouting UX/UI', 2, 3],
+    ['cumbre-vertical', 'Cumbre', 'Cumbre', 1, 4],
     ['aftersun-rooftop', 'Rooftop exclusive event', 'Aftersun', 2, 5],
+    ['faltauno-heuristicas', 'Heurísticas', 'FaltaUno', 3, 3],
+    ['aftersun-13-junio-b', '13 de junio', 'Aftersun', 2, 5],
     ['tirra-video', 'Video de marca', 'TIRRA', 4, 2],
     ['serena-gracias', 'Diseñar menos, mostrar mejor', 'Refugio Serena', 2, 3]
   ];
