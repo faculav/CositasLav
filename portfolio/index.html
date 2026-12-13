@@ -192,7 +192,7 @@
       <div class="row"><h3>LU</h3><span class="k">Web · Cerámica</span><span class="k">Diseño y desarrollo</span></div>
       <div class="row"><h3>Renombra</h3><span class="k">Herramienta web · Naming</span><span class="k">Idea, marca, diseño y desarrollo · renombra-app.web.app</span></div>
       <div class="row"><h3>Cumbre</h3><span class="k">Identidad · Bienestar</span><span class="k">Marca y piezas de comunicación</span></div>
-      <div class="row"><h3>Milo</h3><span class="k">Identidad · E-commerce · Redes</span><span class="k">Marca, posts y tienda online</span></div>
+      <div class="row"><h3>Milo</h3><span class="k">Identidad · E-commerce · Redes</span><span class="k">Marca, posts, tienda online y panel de gestión</span></div>
       <div class="row"><h3>Viva la Vida</h3><span class="k">Eventos · Redes</span><span class="k">Flyers: Summer Party y Dale Don Dale</span></div>
       <div class="row"><h3>Vital</h3><span class="k">Identidad · Cosmética natural</span><span class="k">Marca y packaging</span></div>
       <div class="row"><h3>Coliseum</h3><span class="k">Identidad · Gimnasio</span><span class="k">Marca y campaña</span></div>
@@ -321,7 +321,7 @@
     'Experiencias interactivas': 'Interactive experiences', 'Guías, presentaciones y piezas en 3D que explican un producto mejor que un texto.': 'Guides, presentations and 3D pieces that explain a product better than words.',
     'Soy <b>Facundo Laviano</b>, diseñador gráfico y desarrollador web en Uruguay. Trabajo con marcas chicas y medianas que quieren verse bien y vender mejor, desde el logo hasta la web que lo pone a funcionar.':
       "I'm <b>Facundo Laviano</b>, a graphic designer and web developer based in Uruguay. I work with small and mid-sized brands that want to look good and sell better, from the logo to the website that puts it to work.",
-    'Identidad · E-commerce · Redes': 'Identity · E-commerce · Social', 'Marca, posts y tienda online': 'Brand, posts and online store', 'Eventos · Redes': 'Events · Social', 'Flyers: Summer Party y Dale Don Dale': 'Flyers: Summer Party and Dale Don Dale', 'Identidad · Cosmética natural': 'Identity · Natural skincare', 'Marca y packaging': 'Brand and packaging', 'Identidad · Gimnasio': 'Identity · Gym', 'Marca y campaña': 'Brand and campaign', 'Identidad': 'Identity',
+    'Identidad · E-commerce · Redes': 'Identity · E-commerce · Social', 'Marca, posts, tienda online y panel de gestión': 'Brand, posts, online store and admin panel', 'Eventos · Redes': 'Events · Social', 'Flyers: Summer Party y Dale Don Dale': 'Flyers: Summer Party and Dale Don Dale', 'Identidad · Cosmética natural': 'Identity · Natural skincare', 'Marca y packaging': 'Brand and packaging', 'Identidad · Gimnasio': 'Identity · Gym', 'Marca y campaña': 'Brand and campaign', 'Identidad': 'Identity',
     'Web · Cerámica': 'Web · Ceramics',
     'IA': 'AI', 'Inteligencia artificial': 'Artificial intelligence', 'Uso IA<br>todos los días.': 'I use AI<br>every day.',
     'Es parte de mi forma de trabajar: me deja probar más ideas, llegar antes y dedicarle más tiempo a lo que importa. La dirección, el criterio y el acabado siguen siendo diseño.': 'It is part of how I work: it lets me try more ideas, get there sooner and spend more time on what matters. The direction, the judgment and the finish are still design.',
@@ -429,13 +429,14 @@
   // piezas del mosaico: [archivo, título, proyecto, ancho, alto] con su tamaño original
   const W = [
     ['lavis-hero', 'Viví tu propio estilo', 'LAVIS', 1600, 811],
-    ['tirra-perchero', 'El perchero', 'TIRRA', 1600, 571],
+    ['tirra-hero', 'Pieles de nuestra tierra', 'TIRRA', 1600, 1000],
+    ['tirra-perchero', 'El perchero', 'TIRRA', 1600, 998],
     ['ua-tienda-hero', 'La tienda', 'Un Amargo', 1600, 821],
     ['serena-web', 'Refugio Serena', 'Refugio Serena', 1600, 1000],
     ['lu-hero', 'LU · Cerámica', 'LU', 1600, 604],
-    ['milo-web', 'Tienda Milo', 'Milo', 1263, 811],
+    ['milo-web', 'Tienda Milo', 'Milo', 1600, 714],
     ['lavis-members', 'Lavis Members', 'LAVIS', 1600, 1025],
-    ['tirra-collares', 'Los collares', 'TIRRA', 1600, 504],
+    ['tirra-collares', 'Los collares', 'TIRRA', 1600, 722],
     ['serena-calendario', 'Elegí tus fechas', 'Refugio Serena', 1347, 1100],
     ['ua-mates', 'Mates', 'Un Amargo', 1600, 478],
     ['lu-modal', 'La magia del abrazo', 'LU', 645, 422],
@@ -501,10 +502,12 @@
     ['faltauno-heuristicas', 'Heurísticas', 'FaltaUno', 1100, 572],
     ['tirra-video', 'Video de marca', 'TIRRA', 1600, 360],
     ['lavis-resenas', 'Reseñas', 'LAVIS', 1438, 702],
+    ['tirra-pieles', 'Las pieles', 'TIRRA', 1578, 1100],
     ['ua-carrito', 'Tu pedido', 'Un Amargo', 477, 947],
     ['tirra-mobile', 'Las pieles', 'TIRRA', 390, 1079],
     ['serena-faq', 'Lo que tenés que saber', 'Refugio Serena', 1600, 772],
-    ['milo-calculadora', '¿Cuánto le dura la bolsa?', 'Milo', 931, 360],
+    ['milo-calculadora', '¿Cuánto le dura la bolsa?', 'Milo', 1600, 607],
+    ['tirra-frase', 'Hecho a mano', 'TIRRA', 1600, 736],
     ['lavis-equipo', 'El equipo', 'LAVIS', 1600, 648],
     ['tirra-latte', 'Chaleco Latte', 'TIRRA', 1058, 509],
     ['serena-mapa', 'Ubicación', 'Refugio Serena', 1600, 696],
@@ -512,6 +515,7 @@
     ['lu-footer', 'Elegí tu forma', 'LU', 1600, 316],
     ['lavis-ubicacion', 'Atrás de la ANCAP', 'LAVIS', 1218, 591],
     ['serena-cerca', 'Qué hacer cerca', 'Refugio Serena', 1600, 616],
+    ['tirra-taller', 'Del campo a la mano', 'TIRRA', 1600, 1001],
     ['lavis-caso', 'Caso de estudio LAVIS', 'LAVIS', 1100, 860],
     ['serena-gracias', 'Diseñar menos, mostrar mejor', 'Refugio Serena', 700, 580]
   ];
