@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "renombra-app",
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*"]
+  }
+}
