@@ -57,9 +57,10 @@
   .hello.fade span { opacity: 0; }
 
   /* trabajos */
-  .mosaic { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: calc((100vw - var(--side) - var(--pad) - 7 * 6px) / 16); grid-auto-flow: dense; gap: 6px; }
+  .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: calc((100vw - var(--side) - var(--pad) - 11 * 6px) / 24); grid-auto-flow: dense; gap: 6px; }
   .mosaic .tile { position: relative; overflow: hidden; background: var(--tile); border-radius: 3px; }
   .mosaic img { width: 100%; height: 100%; object-fit: cover; }
+  html.duo .mosaic img { filter: url(#duo); }
 
   /* proyectos */
   .rows { border-top: 1px solid var(--line); }
@@ -105,8 +106,8 @@
   .slider-box { position: relative; height: 40px; width: 0; opacity: 0; overflow: hidden; display: flex; align-items: center; padding: 0; border-radius: 999px; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid transparent; transition: width .35s ease, opacity .25s, border-color .45s, background-color .45s; }
   .theme-opt:hover .slider-box, .theme-opt:focus-within .slider-box, .theme-opt.open .slider-box { width: 292px; opacity: 1; border-color: var(--line); }
   .dots { position: absolute; inset: 0 14px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); transition: transform .2s, border-color .45s; }
-  .dot.on { transform: scale(1.5); }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--faint); transition: transform .2s, background-color .45s; }
+  .dot.on { background: var(--ink); transform: scale(1.8); }
   .slider { position: absolute; inset: 0 8px; width: calc(100% - 16px); height: 100%; opacity: 0; cursor: pointer; margin: 0; }
   .slider-box:has(.slider:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -120,7 +121,7 @@
     .loc { display: none; }
     main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
     #inicio { min-height: 82svh; }
-    .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 32px - 3 * 6px) / 8); }
+    .mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 32px - 5 * 6px) / 12); }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .values, .contact, .services { grid-template-columns: minmax(0, 1fr); }
     .float { left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
@@ -221,6 +222,17 @@
   </section>
 </main>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="duo" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR id="duoR" type="table" tableValues="0 1"/>
+      <feFuncG id="duoG" type="table" tableValues="0 1"/>
+      <feFuncB id="duoB" type="table" tableValues="0 1"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
 <div class="float">
   <button type="button" class="ctl lang" id="lang" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
   <div class="theme-opt" id="themeOpt">
@@ -305,7 +317,7 @@
   }
   const slider = document.getElementById('slider');
   const dotsBox = document.getElementById('dots');
-  PALETTES.forEach(([bg]) => { const d = document.createElement('span'); d.className = 'dot'; d.style.background = bg; dotsBox.appendChild(d); });
+  PALETTES.forEach(([bg]) => { const d = document.createElement('span'); d.className = 'dot'; dotsBox.appendChild(d); });
   const dots = [...dotsBox.children];
   const meta = document.querySelector('meta[name="theme-color"]');
   function applyTheme() {
@@ -317,6 +329,12 @@
     slider.setAttribute('aria-valuetext', (theme + 1) + ' / ' + PALETTES.length);
     dots.forEach((d, i) => d.classList.toggle('on', i === theme));
     if (meta) meta.content = bg;
+    // duotono: las sombras toman el color del texto y las luces el del fondo; la primera paleta deja las fotos originales
+    const ch = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3));
+    const lum = h => ch(h).reduce((t, v, k) => t + v * [.3, .59, .11][k], 0);
+    const [a, c] = lum(bg) > lum(ink) ? [ch(ink), ch(bg)] : [ch(bg), ch(ink)];
+    ['duoR', 'duoG', 'duoB'].forEach((id, k) => document.getElementById(id).setAttribute('tableValues', a[k] + ' ' + c[k]));
+    document.documentElement.classList.toggle('duo', theme !== 0);
   }
   document.getElementById('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; store.set('lang', lang); applyLang(); });
   slider.addEventListener('input', () => { theme = +slider.value; store.set('palette', theme); applyTheme(); });
