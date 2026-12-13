@@ -47,6 +47,14 @@
 
   main { margin-left: var(--side); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
   section { padding-block: clamp(80px, 12vw, 160px) 0; scroll-margin-top: 40px; }
+  /* tira de marcas */
+  .marquee { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; }
+  .mq-track { display: flex; flex: none; align-items: center; list-style: none; margin: 0; padding: 0; animation: mq 60s linear infinite; }
+  .mq-track li { flex: none; font-size: clamp(34px, 4.6vw, 68px); font-weight: 500; letter-spacing: -.045em; line-height: .9; white-space: nowrap; padding-right: .7em; }
+  .mq-track li::after { content: "✳"; font-size: .45em; vertical-align: .55em; margin-left: .7em; color: var(--soft); }
+  .marquee:hover .mq-track { animation-play-state: paused; }
+  @keyframes mq { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } .marquee { overflow-x: auto; } }
   .label { font-size: 13px; color: var(--soft); margin-bottom: 28px; }
 
   /* intro */
@@ -155,7 +163,7 @@
   <nav class="nav" aria-label="Secciones">
     <a href="#inicio">Inicio</a>
     <a href="#trabajos">Trabajos</a>
-    <a href="#proyectos">Proyectos</a>
+    <a href="#proyectos">Marcas</a>
     <a href="#valores">Cómo trabajo</a>
     <a href="#servicios">Servicios</a>
     <a href="#ia">IA</a>
@@ -181,31 +189,10 @@
   </section>
 
   <section id="proyectos">
-    <p class="label">Proyectos</p>
-    <div class="rows">
-      <div class="row"><h3>Un Amargo</h3><span class="k">Identidad · Packaging · Redes</span><span class="k">Marca, papelería, caja, posts y playlist</span></div>
-      <div class="row"><h3>Un Amargo — La tienda</h3><span class="k">E-commerce</span><span class="k">Diseño UI/UX y front-end</span></div>
-      <div class="row"><h3>Un Amargo — Rituales</h3><span class="k">Web interactiva 3D</span><span class="k">Diseño, 3D y desarrollo</span></div>
-      <div class="row"><h3>Refugio Serena</h3><span class="k">Web · Alquiler de cabaña</span><span class="k">Diseño y desarrollo</span></div>
-      <div class="row"><h3>LAVIS Studio</h3><span class="k">Web · Reservas de barbería</span><span class="k">Diseño y desarrollo</span></div>
-      <div class="row"><h3>LU</h3><span class="k">Web · Cerámica</span><span class="k">Diseño y desarrollo</span></div>
-      <div class="row"><h3>Fresh!</h3><span class="k">App nativa · Gastronomía</span><span class="k">Diseño UX/UI de app de reservas</span></div>
-      <div class="row"><h3>Café &amp; Moda</h3><span class="k">Evento · Multimarca</span><span class="k">Identidad del evento y mapa</span></div>
-      <div class="row"><h3>Renombra</h3><span class="k">Herramienta web · Naming</span><span class="k">Idea, marca, diseño y desarrollo · renombra-app.web.app</span></div>
-      <div class="row"><h3>Cumbre</h3><span class="k">Identidad · Bienestar</span><span class="k">Marca y piezas de comunicación</span></div>
-      <div class="row"><h3>Milo</h3><span class="k">Identidad · E-commerce · Redes</span><span class="k">Marca</span></div>
-      <div class="row"><h3>Viva la Vida</h3><span class="k">Eventos · Redes</span><span class="k">Flyers: Summer Party y Dale Don Dale</span></div>
-      <div class="row"><h3>Vital</h3><span class="k">Identidad · Cosmética natural</span><span class="k">Marca y packaging</span></div>
-      <div class="row"><h3>Coliseum</h3><span class="k">Identidad · Gimnasio</span><span class="k">Marca y campaña</span></div>
-      <div class="row"><h3>Balance Gym</h3><span class="k">Identidad · Gimnasio</span><span class="k">Logo</span></div>
-      <div class="row"><h3>owol</h3><span class="k">Identidad</span><span class="k">Logo</span></div>
-      <div class="row"><h3>TIRRA</h3><span class="k">Identidad · Web · Video</span><span class="k">Marca, sistema de color y tienda</span></div>
-      <div class="row"><h3>Aftersun</h3><span class="k">Evento · Redes</span><span class="k">Identidad y piezas de comunicación</span></div>
-      <div class="row"><h3>FaltaUno</h3><span class="k">App · Deporte</span><span class="k">Diseño UX/UI, íconos y heurísticas</span></div>
-      <div class="row"><h3>Scouting UX/UI</h3><span class="k">Producto digital</span><span class="k">Diseño de interfaz</span></div>
-      <div class="row"><h3>Los Halcones</h3><span class="k">Deporte · Redes</span><span class="k">Piezas de partido</span></div>
-      <div class="row"><h3>Safaera</h3><span class="k">Evento · Redes</span><span class="k">Lineup</span></div>
-      <div class="row"><h3>PATRIA</h3><span class="k">Marca · Landing · Cuero</span><span class="k">Diseño y desarrollo</span></div>
+    <p class="label">Marcas</p>
+    <div class="marquee" aria-label="Marcas con las que trabajé">
+      <ul class="mq-track"><li>Un Amargo</li><li>TIRRA</li><li>LAVIS Studio</li><li>Refugio Serena</li><li>Renombra</li><li>LU</li><li>Aftersun</li><li>Cumbre</li><li>Vital</li><li>Viva la Vida</li><li>Coliseum</li><li>Milo</li><li>Safaera</li><li>PATRIA</li><li>Los Halcones</li><li>Balance Gym</li><li>owol</li><li>Fresh!</li><li>Café &amp; Moda</li><li>FaltaUno</li></ul>
+      <ul class="mq-track" aria-hidden="true"><li>Un Amargo</li><li>TIRRA</li><li>LAVIS Studio</li><li>Refugio Serena</li><li>Renombra</li><li>LU</li><li>Aftersun</li><li>Cumbre</li><li>Vital</li><li>Viva la Vida</li><li>Coliseum</li><li>Milo</li><li>Safaera</li><li>PATRIA</li><li>Los Halcones</li><li>Balance Gym</li><li>owol</li><li>Fresh!</li><li>Café &amp; Moda</li><li>FaltaUno</li></ul>
     </div>
   </section>
 
@@ -300,7 +287,7 @@
     agencias: 'I join your team on design and front-end: identities, interfaces and carefully crafted sites.'
   };
   const EN = {
-    'Inicio': 'Home', 'Trabajos': 'Work', 'Proyectos': 'Projects', 'Cómo trabajo': 'How I work', 'Servicios': 'Services', 'Sobre mí': 'About', 'Contacto': 'Contact',
+    'Inicio': 'Home', 'Trabajos': 'Work', 'Proyectos': 'Projects', 'Marcas': 'Brands', 'Cómo trabajo': 'How I work', 'Servicios': 'Services', 'Sobre mí': 'About', 'Contacto': 'Contact',
     'Diseño y web<br>Uruguay': 'Design and web<br>Uruguay',
     'Para todos': 'For everyone', 'Marcas': 'Brands', 'Comercios': 'Shops', 'Agencias': 'Agencies',
     'Un Amargo — La tienda': 'Un Amargo — The store', 'Un Amargo — Rituales': 'Un Amargo — Rituals',
