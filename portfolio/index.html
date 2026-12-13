@@ -115,9 +115,9 @@
   .theme-opt { display: flex; align-items: center; gap: 8px; }
   .sun { padding: 0; width: 40px; }
   .sun svg { width: 22px; height: 22px; fill: currentColor; transition: transform .6s; }
-  .theme-opt:hover .sun svg, .theme-opt.open .sun svg { transform: rotate(90deg); }
+  .theme-opt.open .sun svg { transform: rotate(90deg); }
   .slider-box { position: relative; height: 40px; width: 0; opacity: 0; overflow: hidden; display: flex; align-items: center; padding: 0; border-radius: 999px; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid transparent; transition: width .35s ease, opacity .25s, border-color .45s, background-color .45s; }
-  .theme-opt:hover .slider-box, .theme-opt:focus-within .slider-box, .theme-opt.open .slider-box { width: 292px; opacity: 1; border-color: var(--line); }
+  .theme-opt.open .slider-box { width: 292px; opacity: 1; border-color: var(--line); }
   .dots { position: absolute; inset: 0 14px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
   .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--faint); transition: transform .2s, background-color .45s; }
   .dot.on { background: var(--ink); transform: scale(1.8); }
@@ -376,8 +376,7 @@
   slider.addEventListener('input', () => { theme = +slider.value; store.set('palette', theme); applyTheme(); });
   const opt = document.getElementById('themeOpt'), sun = document.getElementById('sun');
   sun.addEventListener('click', () => {
-    // en pantallas táctiles abre y cierra la barra; con mouse, cada clic pasa a la paleta siguiente
-    if (matchMedia('(hover: hover)').matches) { theme = (theme + 1) % PALETTES.length; store.set('palette', theme); applyTheme(); return; }
+    // el sol abre la barra de colores; si está abierta, la cierra
     const o = !opt.classList.contains('open'); opt.classList.toggle('open', o); sun.setAttribute('aria-expanded', o);
   });
   document.addEventListener('click', e => { if (!opt.contains(e.target)) { opt.classList.remove('open'); sun.setAttribute('aria-expanded', 'false'); } });
