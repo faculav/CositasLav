@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="intro">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#ffffff">
@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('intro');</script>
+<noscript><style>html.intro * { opacity: 1 !important; }</style></noscript>
 <style>
   /* Layout: índice fijo a la izquierda, contenido a la derecha; el mosaico ocupa todo el ancho del contenido */
   :root {
@@ -36,7 +38,7 @@
 
   /* índice */
   .side { position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); padding: calc(var(--pad) + env(safe-area-inset-top, 0px)) 0 var(--pad) max(var(--pad), env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; justify-content: space-between; z-index: 20; }
-  .mono { font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
+  .mono { display: block; width: fit-content; font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
   .nav { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
   .nav a { color: var(--faint); transition: color .2s; width: fit-content; }
   .nav a:hover, .nav a.on { color: var(--ink); }
@@ -57,8 +59,8 @@
   .hello.fade span { opacity: 0; }
 
   /* trabajos */
-  .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: calc((100vw - var(--side) - var(--pad) - 11 * 6px) / 24); grid-auto-flow: dense; gap: 6px; }
-  .mosaic .tile { position: relative; overflow: hidden; background: var(--tile); border-radius: 3px; }
+  .mosaic { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; }
+  .mosaic .tile { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
   .mosaic img { width: 100%; height: 100%; object-fit: cover; }
   html.duo .mosaic img { filter: url(#duo); }
 
@@ -121,7 +123,7 @@
     .loc { display: none; }
     main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
     #inicio { min-height: 82svh; }
-    .mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 32px - 5 * 6px) / 12); }
+    .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .values, .contact, .services { grid-template-columns: minmax(0, 1fr); }
     .float { left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
@@ -129,7 +131,18 @@
     .brand { display: contents; }
     .theme-opt.open .slider-box { width: min(292px, calc(100vw - 32px - 48px)); }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hello span { transition: none; } body, .ctl, .slider-box, .sun svg, .dot { transition: none; } }
+  /* entrada: el nombre aparece en el centro, sube a su lugar y después entra el resto */
+  html.intro .side { background: transparent; border-color: transparent; }
+  html.intro .nav a, html.intro .tabs, html.intro .float, html.intro main > section:not(#inicio), html.intro #trabajos { opacity: 0; }
+  html.intro .mono, html.intro .loc { opacity: 0; }
+  html.intro .hello { visibility: hidden; }
+  .nav a, .tabs, .float, main > section { transition: opacity .7s ease; }
+  .side { transition: background-color .6s, border-color .6s; }
+  .hello .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .hello .w > i { display: inline-block; font-style: normal; transform: translateY(105%); animation: rise .9s cubic-bezier(.2,.7,.1,1) forwards; }
+  @keyframes rise { to { transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hello span { transition: none; } body, .ctl, .slider-box, .sun svg, .dot { transition: none; } .hello .w > i { animation: none; transform: none; } }
 </style>
 </head>
 <body>
@@ -350,6 +363,33 @@
   document.addEventListener('click', e => { if (!opt.contains(e.target)) { opt.classList.remove('open'); sun.setAttribute('aria-expanded', 'false'); } });
   applyTheme(); applyLang(true);
 
+  // entrada estilo cortina: nombre al centro → sube → frase palabra por palabra → índice y botones
+  (function intro() {
+    const root = document.documentElement;
+    if (!root.classList.contains('intro')) return;
+    const mono = document.querySelector('.mono'), loc = document.querySelector('.loc');
+    const els = [mono, getComputedStyle(loc).display === 'none' ? null : loc].filter(Boolean);
+    const r0 = mono.getBoundingClientRect();
+    const dy = innerHeight / 2 - (r0.top + (els.length > 1 ? (loc.getBoundingClientRect().bottom - r0.top) : r0.height) / 2);
+    const ease = 'cubic-bezier(.7,0,.2,1)';
+    els.forEach(el => {
+      el.style.opacity = 1;
+      el.animate([{ transform: `translateY(${dy}px)`, opacity: 0 }, { transform: `translateY(${dy}px)`, opacity: 1 }], { duration: 700, fill: 'both', easing: 'ease' })
+        .finished.then(() => el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 900, delay: 350, fill: 'both', easing: ease }).finished)
+        .then(a => { el.getAnimations().forEach(x => x.cancel()); });
+    });
+    // frase: cada palabra sube desde abajo
+    const span = hello.firstElementChild;
+    setTimeout(() => {
+      span.innerHTML = span.textContent.split(' ').map((w, i) => `<span class="w"><i style="animation-delay:${i * 45}ms">${w}</i></span>`).join(' ');
+      hello.style.visibility = 'visible';
+    }, 1750);
+    setTimeout(() => {
+      root.classList.remove('intro');
+      document.querySelectorAll('.nav a').forEach((a, i) => { a.style.transitionDelay = (i * 60) + 'ms'; setTimeout(() => { a.style.transitionDelay = ''; }, 1500); });
+    }, 2300);
+  })();
+
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
     hello.classList.add('fade');
@@ -396,14 +436,13 @@
     ['cumbre-vertical', 'Cumbre', 'Cumbre', 1, 4],
     ['aftersun-rooftop', 'Rooftop exclusive event', 'Aftersun', 2, 5],
     ['faltauno-heuristicas', 'Heurísticas', 'FaltaUno', 3, 3],
-    ['aftersun-13-junio-b', '13 de junio', 'Aftersun', 2, 5],
     ['tirra-video', 'Video de marca', 'TIRRA', 4, 2],
     ['serena-gracias', 'Diseñar menos, mostrar mejor', 'Refugio Serena', 2, 3]
   ];
   const mosaic = document.getElementById('mosaic');
   W.forEach(([f, t, p, cw, rh], i) => {
     const d = document.createElement('div');
-    d.className = 'tile'; d.style.gridColumn = 'span ' + cw; d.style.gridRow = 'span ' + rh;
+    d.className = 'tile';
     d.innerHTML = `<img src="img/${f}.jpg" alt="${t} — ${p}" loading="${i < 10 ? 'eager' : 'lazy'}">`;
     mosaic.appendChild(d);
   });
