@@ -254,13 +254,15 @@
 
   /* hoja (modal) */
   .fondo { position: fixed; inset: 0; z-index: 50; background: rgba(15,25,25,.45); display: flex; align-items: flex-end; justify-content: center; }
-  .hoja { background: #fff; width: min(620px, 100%); max-height: 94vh; overflow-y: auto; border-radius: 26px 26px 0 0; padding: 20px 18px 24px; display: grid; gap: 14px; }
+  .hoja { background: #fff; width: min(620px, 100%); max-height: 94vh; overflow-y: auto; overflow-x: hidden; border-radius: 26px 26px 0 0; padding: 20px 18px 24px; display: grid; gap: 14px; }
   @media (min-width: 700px) { .fondo { align-items: center; } .hoja { border-radius: 26px; } }
   .hoja-cab { display: flex; align-items: center; justify-content: space-between; }
   .hoja-cab h3 { font-size: 19px; }
-  .pres { display: grid; grid-template-columns: 1.3fr .7fr 1fr .8fr 40px; gap: 6px; align-items: center; }
-  .pres-cab { font-size: 11.5px; font-weight: 700; color: var(--gris); text-transform: uppercase; }
-  .pres input { padding: 9px 10px; font-size: 14px; }
+  .pres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 40px; gap: 8px; align-items: end; background: var(--sup); border-radius: 16px; padding: 10px; }
+  .pres label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: var(--gris); }
+  .pres input { padding: 10px; font-size: 16px; background: #fff; min-width: 0; }
+  .pres label { min-width: 0; }
+  .pres .redondo { width: 40px; height: 40px; background: #fff; }
   .foto-editor { display: flex; gap: 12px; align-items: center; }
   .foto-prev { width: 84px; height: 84px; border-radius: 14px; background: var(--sup); object-fit: contain; flex: none; }
   .foto-prev.ancha { width: 140px; object-fit: cover; }
@@ -281,7 +283,6 @@
     .opt, .opt-cab { grid-template-columns: 1fr 96px 118px; }
     .item-mov { grid-template-columns: 1fr 96px 92px 34px; }
     .promo { grid-template-columns: 96px 1fr; }
-    .pres { grid-template-columns: 1fr .7fr .9fr .7fr 36px; }
     .resumen .dato b { font-size: 17px; }
   }
 </style>
@@ -504,14 +505,13 @@
     <label class="campo"><span>Nombre</span><input name="nombre" required placeholder="Ej.: Pro Plan Adulto Razas Medianas"></label>
     <div class="fila-campos">
       <label class="campo"><span>Marca</span><input name="marca" list="listaMarcas" placeholder="Ej.: Pro Plan"></label>
-      <label class="campo"><span>Categoría</span><select name="cat" id="selCat"></select></label>
+      <label class="campo"><span>¿Para quién?</span><select name="cat" id="selCat"></select></label>
     </div>
     <label class="campo"><span>Descripción <b>(opcional)</b></span><input name="desc" placeholder="Ej.: Pollo y arroz, alta digestibilidad"></label>
     <div>
-      <p class="campo" style="margin-bottom:6px"><span>Presentaciones</span></p>
-      <div class="pres pres-cab"><span>Tamaño</span><span>Kg</span><span>Precio $</span><span>Stock</span><span></span></div>
-      <div id="listaPres" style="display:grid;gap:6px;margin-top:6px"></div>
-      <button type="button" class="btn btn-gris btn-chico" id="btnAgregarPres" style="margin-top:8px">+ Presentación</button>
+      <p class="campo" style="margin-bottom:6px"><span>Tamaños y precios</span></p>
+      <div id="listaPres" style="display:grid;gap:8px"></div>
+      <button type="button" class="btn btn-gris btn-chico" id="btnAgregarPres" style="margin-top:8px">+ Otro tamaño</button>
     </div>
     <div class="foto-editor">
       <img class="foto-prev" id="fotoProducto" alt="">
@@ -866,7 +866,13 @@
   function pintarProductos() {
     var lista = filtrados();
     var cont = $("#listaProductos");
-    if (!lista.length) { cont.innerHTML = '<p class="vacio">No hay productos con ese filtro.</p>'; $("#btnMas").hidden = true; return; }
+    if (!lista.length) {
+      var q = $("#buscar").value.trim();
+      cont.innerHTML = '<p class="vacio">No hay productos' + (q ? " con «" + esc(q) + "»" : " con ese filtro") + ".</p>" +
+        (q ? '<button type="button" class="btn btn-verde btn-ancho" id="btnCrearBuscado" style="white-space:normal;height:auto;min-height:52px;line-height:1.25;padding:12px 18px">+ Agregar «' + esc(q) + '» como producto nuevo</button>' : "");
+      if (q) $("#btnCrearBuscado").addEventListener("click", function () { abrirProductoCon(q); });
+      $("#btnMas").hidden = true; return;
+    }
     cont.innerHTML = lista.slice(0, filtro.mostrar).map(function (p) {
       var pp = pendientes.productos[p.id] || {};
       var visible = pp.visible !== undefined ? pp.visible : p.visible;
@@ -1089,11 +1095,11 @@
   function filaPres(o) {
     o = o || {};
     var d = document.createElement("div"); d.className = "pres";
-    d.innerHTML = '<input placeholder="Ej.: 15 kg" data-p="etiqueta" value="' + esc(o.etiqueta || "") + '">' +
-      '<input inputmode="decimal" placeholder="kg" data-p="kg" value="' + (o.kg == null ? "" : o.kg) + '">' +
-      '<input type="number" step="any" min="0" placeholder="$" data-p="precio" value="' + (o.precio == null ? "" : o.precio) + '">' +
-      '<input type="number" step="any" min="0" placeholder="—" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '">' +
-      '<button type="button" class="redondo" aria-label="Quitar presentación" data-quitar>✕</button>';
+    d.dataset.kg = o.kg == null ? "" : o.kg; d.dataset.orig = o.etiqueta || "";
+    d.innerHTML = '<label>Tamaño<input placeholder="Ej.: 15 kg" data-p="etiqueta" value="' + esc(o.etiqueta || "") + '"></label>' +
+      '<label>Precio $<input inputmode="numeric" placeholder="Ej.: 2900" data-p="precio" value="' + (o.precio == null ? "" : o.precio) + '"></label>' +
+      '<label>Cuántos tenés<input inputmode="numeric" placeholder="Opcional" data-p="stock" value="' + (o.stock == null ? "" : o.stock) + '"></label>' +
+      '<button type="button" class="redondo" aria-label="Quitar este tamaño" data-quitar>✕</button>';
     $("[data-quitar]", d).addEventListener("click", function () { if ($$(".pres", $("#listaPres")).length > 1) d.remove(); });
     $("#listaPres").appendChild(d);
   }
@@ -1112,10 +1118,19 @@
       filaPres();
     }
     fotoActual = p ? p.img : "";
-    $("#fotoProducto").src = foto(fotoActual) || "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    $("#fotoProducto").src = foto(fotoActual) || "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
     abrir("#hojaProducto");
   }
   $("#btnNuevo").addEventListener("click", function () { abrirProducto(null); });
+  /** Nuevo producto a partir de lo que escribió (ej.: "bark adulto 33 kg"). */
+  function abrirProductoCon(texto) {
+    abrirProducto(null);
+    var f = $("#formProducto"), m = /(\d+(?:[.,]\d+)?)\s*(kg|kilos?|k)\b/i.exec(texto);
+    var nombre = texto.replace(m ? m[0] : "", "").replace(/\s+/g, " ").trim().replace(/^./, function (c) { return c.toUpperCase(); });
+    f.nombre.value = nombre; f.marca.value = nombre.split(" ")[0];
+    if (/gat/i.test(texto)) f.cat.value = "gatos";
+    if (m) $('[data-p="etiqueta"]', $("#listaPres")).value = m[1] + " kg";
+  }
   $("#btnAgregarPres").addEventListener("click", function () { filaPres(); });
   $("#archivoProducto").addEventListener("change", function (e) {
     var a = e.target.files[0]; e.target.value = "";
@@ -1124,13 +1139,19 @@
   $("#formProducto").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target;
+    if (!f.nombre.value.trim()) { aviso("Falta el nombre del producto.", true); f.nombre.focus(); return; }
     var opciones = $$(".pres", $("#listaPres")).map(function (fila) {
-      var o = {};
-      $$("[data-p]", fila).forEach(function (i) {
-        o[i.dataset.p] = i.dataset.p === "etiqueta" ? i.value.trim() : num(i.value);
-      });
-      return o;
-    }).filter(function (o) { return o.etiqueta; });
+      var g = function (k) { return $('[data-p="' + k + '"]', fila).value.trim(); };
+      var t = g("etiqueta"), precio = num(g("precio").replace(/[$.\s]/g, "")), stock = num(g("stock"));
+      if (!t && precio == null && stock == null) return null;
+      var kg = fila.dataset.kg === "" ? null : Number(fila.dataset.kg);
+      var mk = /^(\d+(?:[.,]\d+)?)\s*(kg|kilos?|k)?$/i.exec(t), mg = /^(\d+(?:[.,]\d+)?)\s*(g|gr|gramos)$/i.exec(t);
+      if (mk) { kg = num(mk[1]); t = String(kg).replace(".", ",") + " kg"; }
+      else if (mg) { kg = num(mg[1]) / 1000; t = Math.round(kg * 1000) + " g"; }
+      else if (t !== fila.dataset.orig) { var m2 = /(\d+(?:[.,]\d+)?)\s*kg/i.exec(t); kg = m2 ? num(m2[1]) : kg; }
+      return { etiqueta: t || "Unidad", kg: kg, precio: precio, stock: stock };
+    }).filter(Boolean);
+    if (!opciones.length) { aviso("Poné al menos un tamaño y su precio (ej.: 15 kg — 2900).", true); return; }
     var datos = { id: editando ? editando.id : null, nombre: f.nombre.value, marca: f.marca.value, cat: f.cat.value, desc: f.desc.value,
                   tag: f.tag.value, visible: f.visible.checked, destacado: f.destacado.checked, img: fotoActual, opciones: opciones };
     conCarga(api("guardarProducto", [datos]), "Producto guardado").then(function (d) { cerrar(f); cargarDatos(d); });
@@ -1202,7 +1223,7 @@
     pintarFotoPromo();
     abrir("#hojaPromo");
   }
-  function pintarFotoPromo() { $("#fotoPromo").src = foto(fotoPromo) || "data:image/gif;base64,R0lGODlhAQABAAAAACw="; $("#btnQuitarFotoPromo").hidden = !fotoPromo; }
+  function pintarFotoPromo() { $("#fotoPromo").src = foto(fotoPromo) || "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"; $("#btnQuitarFotoPromo").hidden = !fotoPromo; }
   $("#btnNuevaPromo").addEventListener("click", function () { abrirPromo(null); });
   $("#btnQuitarFotoPromo").addEventListener("click", function () { fotoPromo = ""; pintarFotoPromo(); });
   $("#archivoPromo").addEventListener("change", function (e) {
