@@ -59,11 +59,11 @@
   .hello.fade span { opacity: 0; }
 
   /* trabajos */
-  /* filas justificadas: cada pieza con su proporción original, todas a la misma altura dentro de la fila, sin espacios */
-  .mosaic { display: block; }
-  .mosaic .mrow { display: flex; width: 100%; }
-  .mosaic .tile { position: relative; overflow: hidden; flex-basis: 0; min-width: 0; }
-  .mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* columnas escalonadas: cada pieza con su proporción original, apiladas sin espacios */
+  .mosaic { display: flex; align-items: flex-start; }
+  .mosaic .mcol { flex: 1 1 0; min-width: 0; }
+  .mosaic .tile { position: relative; overflow: hidden; }
+  .mosaic img { display: block; width: 100%; height: auto; }
   html.duo .mosaic img { filter: url(#duo); }
 
   /* proyectos */
@@ -523,25 +523,27 @@
   const items = W.map(([f, t, p, w, h], i) => {
     const d = document.createElement('div');
     d.className = 'tile';
-    d.style.flexGrow = w / h;
     d.innerHTML = `<img src="img/${f}.jpg" alt="${t} — ${p}" width="${w}" height="${h}" loading="${i < 12 ? 'eager' : 'lazy'}">`;
     return { el: d, r: w / h };
   });
-  // arma filas cuya suma de proporciones se acerque a ancho / altura objetivo; la fila toma exactamente esa proporción
   let lastW = 0;
+  // columnas tipo masonry: cada pieza con su proporción, apiladas sin espacios; cada columna arranca a una altura distinta
+  const STAGGER = [0, .55, .18, .78, .32, .06, .64, .24, .9, .4, .12, .7];
   function layoutMosaic() {
     const width = mosaic.clientWidth;
     if (!width || width === lastW) return;
     lastW = width;
-    const per = width / (width < 600 ? 120 : 190);
-    const rows = []; let row = [], sum = 0;
+    const n = width < 600 ? 3 : Math.max(5, Math.round(width / 165));
+    const cw = width / n;
+    const cols = Array.from({ length: n }, (_, i) => ({ el: document.createElement('div'), h: STAGGER[i % STAGGER.length] * cw * (width < 600 ? .6 : 1) }));
+    cols.forEach(c => { c.el.className = 'mcol'; c.el.style.paddingTop = c.h + 'px'; });
     items.forEach(it => {
-      if (row.length && Math.abs(sum + it.r - per) > Math.abs(sum - per)) { rows.push([row, sum]); row = []; sum = 0; }
-      row.push(it); sum += it.r;
+      let best = cols[0];
+      for (const c of cols) if (c.h < best.h - 1) best = c;
+      best.el.appendChild(it.el); best.h += cw / it.r;
     });
-    if (row.length) { if (rows.length && sum < per * 0.6) { const l = rows[rows.length - 1]; l[0].push(...row); l[1] += sum; } else rows.push([row, sum]); }
     const frag = document.createDocumentFragment();
-    rows.forEach(([r, s]) => { const d = document.createElement('div'); d.className = 'mrow'; d.style.aspectRatio = s + ' / 1'; r.forEach(it => d.appendChild(it.el)); frag.appendChild(d); });
+    cols.forEach(c => frag.appendChild(c.el));
     mosaic.replaceChildren(frag);
   }
   layoutMosaic();
