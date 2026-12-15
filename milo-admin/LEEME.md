@@ -51,6 +51,11 @@ Barra de abajo: **Inicio · Productos · Ventas · Clientes · Más**.
 - **Promos dirigidas:** cada promo con producto tiene "Avisar a clientes (N)": los clientes cuyas mascotas
   comen ese producto o que ya lo compraron, con su WhatsApp armado y marca ✓ de enviado.
   En Clientes hay un filtro "Con promo".
+- **Costos y ganancia:** cada tamaño tiene "Te cuesta $" (se actualiza solo al cargar una compra con costo).
+  Cada venta guarda el costo del momento; Inicio y Ventas muestran la ganancia del mes. El costo no sale en la web.
+- **Clientes que no compran:** en Ajustes se elige cada cuántos días avisar (30 por defecto). Inicio muestra un aviso
+  y la lista "Hace mucho que no compran" con un WhatsApp armado; al enviarlo queda marcado por 7 días.
+- **Resumen de clientes** (Clientes → Resumen): cuánto gastó cada uno, cada cuántos días compra, cuánto por mes y por compra.
 - **Más:** promociones y ajustes (dirección, horarios, WhatsApp, distribuidora, PIN, entrar con la cara).
 - PIN: 5 errores → bloqueo de 10 minutos. Si se olvida, en Upstash (Storage → la base →
   *Data Browser*) se borra la clave `milo:pin` y la próxima vez pide crear uno nuevo.

@@ -17,6 +17,7 @@ const AJUSTES_INICIALES = {
   whatsapp: "59897051833",
   proveedor: "Distribuidora López",
   whatsappProveedor: "",
+  diasSinComprar: "30",
   horaCorte: "14 h",
   direccion: "",
   localidad: "Ciudad de la Costa, Canelones, Uruguay",
@@ -168,6 +169,7 @@ const acciones = {
       if (!o) { noEncontrados++; return; }
       if (c.precio !== undefined) o.precio = numero(c.precio);
       if (c.stock !== undefined) o.stock = numero(c.stock);
+      if (c.costo !== undefined) o.costo = numero(c.costo);
     });
     (cambios.productos || []).forEach((c) => {
       const p = d.productos.find((x) => x.id === c.id);
@@ -183,7 +185,7 @@ const acciones = {
     if (!p || !String(p.nombre || "").trim()) throw new Error("Falta el nombre del producto.");
     if (!CATEGORIAS.includes(p.cat)) throw new Error("Categoría inválida.");
     const opciones = (p.opciones || []).filter((o) => String(o.etiqueta || "").trim()).map((o) => ({
-      etiqueta: String(o.etiqueta).trim(), kg: numero(o.kg), precio: numero(o.precio), stock: numero(o.stock),
+      etiqueta: String(o.etiqueta).trim(), kg: numero(o.kg), precio: numero(o.precio), stock: numero(o.stock), costo: numero(o.costo),
     }));
     if (!opciones.length) throw new Error('Agregá al menos un tamaño (por ejemplo "15 kg").');
     const d = await leerDatos();
@@ -250,6 +252,7 @@ const acciones = {
     Object.keys(AJUSTES_INICIALES).forEach((k) => {
       if (nuevos && nuevos[k] !== undefined) d.ajustes[k] = String(nuevos[k] == null ? "" : nuevos[k]).trim();
     });
+    if (d.ajustes.diasSinComprar && !/^\d{1,3}$/.test(d.ajustes.diasSinComprar)) throw new Error("Días sin comprar: poné un número (ej. 30).");
     ["whatsapp", "whatsappProveedor"].forEach((k) => {
       if (d.ajustes[k] && !/^\d{8,15}$/.test(d.ajustes[k])) throw new Error("WhatsApp: solo números, con 598 adelante (ej. 59897051833).");
     });
@@ -304,7 +307,7 @@ async function conCandado(fn) {
 function limpiarItems(items) {
   return (items || []).map((it) => ({
     productoId: String(it.productoId || ""), nombre: String(it.nombre || "").trim(), etiqueta: String(it.etiqueta || "").trim(),
-    kg: numero(it.kg), cant: Math.max(1, Math.round(numero(it.cant) || 1)), precio: numero(it.precio) || 0,
+    kg: numero(it.kg), cant: Math.max(1, Math.round(numero(it.cant) || 1)), precio: numero(it.precio) || 0, costo: numero(it.costo),
   })).filter((it) => it.nombre);
 }
 
@@ -348,6 +351,13 @@ Object.assign(acciones, {
         total: items.reduce((s, it) => s + it.cant * it.precio, 0), nota: String(m.nota || "").trim(), creado: new Date().toISOString(),
       };
       const d = await leerDatos();
+      // costos: la venta guarda el costo del momento; la compra actualiza el costo del producto
+      items.forEach((it) => {
+        const p = d.productos.find((x) => x.id === it.productoId);
+        const o = p && p.opciones.find((x) => x.etiqueta === it.etiqueta);
+        if (tipo === "venta") { if (it.costo == null && o && o.costo != null) it.costo = o.costo; }
+        else { if (it.precio > 0) { it.costo = it.precio; if (o) o.costo = it.precio; } }
+      });
       const clientes = await leerClientes();
       if (mov.clienteId) {
         const c = clientes.find((x) => x.id === mov.clienteId);
@@ -410,12 +420,25 @@ Object.assign(acciones, {
           id: r.id || nuevoId("r"), fecha: /^\d{4}-\d{2}-\d{2}$/.test(String(r.fecha)) ? r.fecha : hoyISO(), texto: String(r.texto).trim(), hecho: !!r.hecho,
         })),
         compras: previo ? previo.compras || [] : [],
+        ultimoAviso: previo ? previo.ultimoAviso || "" : "",
       };
       if (previo) clientes[clientes.indexOf(previo)] = cliente; else clientes.unshift(cliente);
       await guardarClientes(clientes);
       const v = await vistaCompleta();
       v.cliente = cliente;
       return v;
+    });
+  },
+
+  /** Anota que se le escribió al cliente (para no repetir el aviso de "hace mucho que no compra"). */
+  async marcarAvisado(id) {
+    return conCandado(async () => {
+      const clientes = await leerClientes();
+      const c = clientes.find((x) => x.id === id);
+      if (!c) return { ok: false };
+      c.ultimoAviso = hoyISO();
+      await guardarClientes(clientes);
+      return { ok: true, fecha: c.ultimoAviso };
     });
   },
 
