@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Renombra · carrusel LinkedIn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800;900&family=Archivo:wght@500;600;700&family=Bungee&family=Martian+Mono:wght@400;700&display=swap">
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #888; }
+  body { font-family: 'Archivo', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .s { width: 1080px; height: 1350px; position: relative; overflow: hidden; padding: 80px; display: flex; flex-direction: column; break-after: page; }
+  .blue { background: #0000ff; color: #fff; }
+  .white { background: #fff; color: #0000ff; }
+  .rule { height: 12px; background: currentColor; }
+  .top { display: flex; justify-content: space-between; font-weight: 700; font-size: 26px; margin-bottom: 26px; }
+  .k { font-family: 'Martian Mono', monospace; font-size: 24px; font-weight: 700; letter-spacing: .02em; }
+  h1, h2 { font-family: 'Unbounded', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; line-height: .92; }
+  h1 { font-size: 124px; }
+  h2 { font-size: 84px; margin-top: 60px; }
+  p.lead { font-size: 38px; line-height: 1.25; font-weight: 600; margin-top: 34px; max-width: 22em; }
+  .mark { width: 240px; }
+  .grow { flex: 1; }
+  .shot { margin-top: 50px; border: 4px solid #0000ff; flex: 1; background-size: cover; background-position: top center; }
+  .blue .shot { border-color: #fff; }
+  .rows { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 112px; line-height: 1.08; letter-spacing: -.03em; margin-top: 50px; color: #0b0b2b; }
+  .rows b { color: #0000ff; font-weight: 800; }
+  .wheel { font-family: 'Martian Mono', monospace; font-size: 40px; line-height: 1.6; background: #0000ff; color: #fff; padding: 26px 34px; margin-top: 40px; white-space: pre; align-self: flex-start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 70px; }
+  .chip { border: 4px solid #0000ff; padding: 20px 28px; font-size: 48px; font-weight: 700; color: #0b0b2b; }
+  .chip small { font-size: 26px; font-weight: 500; color: #5c5f86; margin-left: 10px; }
+  .url { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 58px; letter-spacing: -.02em; border-bottom: 8px solid currentColor; align-self: flex-start; padding-bottom: 8px; margin-top: 40px; }
+  .foot { font-size: 28px; font-weight: 600; opacity: .85; }
+  .n { font-family: 'Martian Mono', monospace; font-weight: 700; font-size: 24px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="s blue">
+  <div class="top"><span>Facundo Laviano</span><span class="n">01 / 06</span></div>
+  <div class="rule"></div>
+  <div class="grow"></div>
+  <svg class="mark" viewBox="0 0 360 340"><path d="M70 312 C 74 204, 110 112, 186 92 C 250 76, 296 120, 276 168 C 258 210, 196 208, 184 240 C 172 274, 224 292, 270 274 C 300 262, 322 236, 338 208" fill="none" stroke="#fff" stroke-width="72"/></svg>
+  <h1 style="margin-top:50px">Renombra</h1>
+  <p class="lead">Tu marca, con otro nombre.<br>Un nombre nuevo que todavía suena a vos.</p>
+  <div class="grow"></div>
+  <p class="foot">Deslizá →</p>
+</section>
+
+<!-- 2. Cómo funciona -->
+<section class="s white">
+  <div class="top"><span class="k">CÓMO FUNCIONA</span><span class="n">02 / 06</span></div>
+  <div class="rule"></div>
+  <h2>Escribís tu marca. Las vocales giran.</h2>
+  <div class="rows">Renombra<br>R<b>i</b>n<b>u</b>mbr<b>e</b><br>R<b>o</b>n<b>a</b>mbr<b>i</b><br>R<b>u</b>n<b>e</b>mbr<b>o</b><br>R<b>a</b>n<b>i</b>mbr<b>u</b></div>
+  <div class="wheel">a → e → i → o → u → a</div>
+</section>
+
+<!-- 3. La máquina -->
+<section class="s white">
+  <div class="top"><span class="k">LA MÁQUINA</span><span class="n">03 / 06</span></div>
+  <div class="rule"></div>
+  <h2>Cinco versiones en el acto.</h2>
+  <p class="lead" style="color:#0b0b2b">Con una ruleta de vocales animada, seis tipografías display y un clic para copiar.</p>
+  <div class="shot" style="background-image:url(captura-2-variaciones.png)"></div>
+</section>
+
+<!-- 4. Ideas -->
+<section class="s white">
+  <div class="top"><span class="k">MÁS IDEAS</span><span class="n">04 / 06</span></div>
+  <div class="rule"></div>
+  <h2>Y arma más nombres.</h2>
+  <p class="lead" style="color:#0b0b2b">Sin vocales, al revés y con terminaciones de marca.</p>
+  <div class="chips">
+    <span class="chip">Rnmbr<small>sin vocales</small></span>
+    <span class="chip">Arbmoner<small>al revés</small></span>
+    <span class="chip">Renombria<small>terminación</small></span>
+    <span class="chip">Renombrix<small>terminación</small></span>
+    <span class="chip">Renombrly<small>terminación</small></span>
+    <span class="chip">Rinumbra<small>vocales + a</small></span>
+    <span class="chip">Ronambra<small>vocales + a</small></span>
+  </div>
+</section>
+
+<!-- 5. Invertir -->
+<section class="s blue">
+  <div class="top"><span class="k">UN BOTÓN</span><span class="n">05 / 06</span></div>
+  <div class="rule"></div>
+  <h2>Azul ↔ blanco. Toda la página.</h2>
+  <p class="lead">Y en español o inglés según tu navegador.</p>
+  <div class="shot" style="background-image:url(captura-3-invertida.png)"></div>
+</section>
+
+<!-- 6. Cierre -->
+<section class="s blue">
+  <div class="top"><span class="k">PROBALA</span><span class="n">06 / 06</span></div>
+  <div class="rule"></div>
+  <div class="grow"></div>
+  <h2 style="font-size:96px">Escribí tu marca y fijate qué sale.</h2>
+  <span class="url">renombra-app.web.app</span>
+  <div class="grow"></div>
+  <p class="foot">Idea, marca, diseño y código: Facundo Laviano.<br>Hecho con IA en el proceso, sin esconderlo.</p>
+</section>
+
+</body>
+</html>
