@@ -582,13 +582,11 @@ html:not(.js) .intro{display:none}
 .intro-clipper svg{width:100%;height:100%;display:block}
 .intro{transition:background .8s ease}
 .intro.s4{background:transparent;pointer-events:none}
-.intro.s4 .intro-hair,.intro.s4 .intro-skip,.intro.s4 .intro-clipper{opacity:0!important;transition:opacity .6s ease}
+.intro.s4 .intro-hair,.intro.s4 .intro-clipper{opacity:0!important;transition:opacity .6s ease}
 .intro-logo{transition:opacity .5s ease,transform .9s cubic-bezier(.65,0,.25,1)}
 .intro.s4 .intro-logo .half{filter:invert(1)}
 html.intro-on #top img{opacity:0}
 #top img{transition:opacity .2s}
-.intro-skip{position:absolute;z-index:4;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));font:500 12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;cursor:pointer}
-.intro-skip:hover{color:#fff;border-color:#fff}
 /* team */
 .tcard{position:relative;width:min(64vw,290px);aspect-ratio:4/5;border-radius:var(--r-xl);overflow:hidden;background:#3a3a3c;box-shadow:inset 0 0 0 .5px var(--line)}
 .tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -709,7 +707,6 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
       <circle cx="80" cy="282" r="16" fill="url(#ip)"/>
       <path d="M74.5 278a7.5 7.5 0 1 0 11 0M80 274v8" stroke="#9fa2a7" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     </svg></div>
-  <button class="intro-skip" id="intro-skip" type="button">Saltar</button>
 </div>
 <script>
 /* ===== Intro: la máquina pasa por el pelo y corta el logo ===== */
@@ -779,7 +776,7 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
    const h=document.getElementById('inicio');if(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}}
  function end(){fly()}
  setTimeout(fly,2250);
- document.getElementById('intro-skip').addEventListener('click',end);
+ 
 })();
 </script>
 <div class="nojs-note">Estás viendo una versión simplificada. Para ver la silla 3D, las animaciones y la agenda, abrí esta página desde un link en Chrome o Safari.</div>
