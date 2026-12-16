@@ -17,6 +17,9 @@ Tienda de mates artesanales (Uruguay). La venta se cierra por WhatsApp (`5989702
   (calabaza o algarrobo ranchero). Cada mate tiene su propio recorrido con los pasos de Un Amargo
   (calabaza: 3 pasos; algarrobo: 5 pasos, con manteca) y las secciones se arman según el mate elegido.
   Usa `images/mate-ranchero.jpg` y `images/mate-ranchero-interior.jpg` además de las del cebado.
+- `intro-un-amargo.js` — intro animada (gota, círculo negro, logo y "unamargo" que se arma), inspirada en
+  una animación de logo de Pinterest. Va con una línea justo después de `<body>`; se ve una vez por visita
+  (`?intro` para forzarla), se saltea con un toque y respeta "reducir movimiento". Ya está en `index.html`.
 - `admin.html` — panel interno local: ventas, stock, gastos, dinero en cuenta, respaldo.
 - `panel-compartido/` — el mismo panel en Google Apps Script + Google Sheets para usar entre los 3
   (instalación en `panel-compartido/INSTRUCCIONES.md`).
