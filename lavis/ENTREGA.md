@@ -4,6 +4,17 @@ Esta carpeta trae el diseño nuevo de la web de Lavis listo para reemplazar la p
 (`lavis-studio.vercel.app`). El diseño está terminado; falta conectarlo a la agenda y las cuentas que ya
 existen en el proyecto actual (Next.js en Vercel).
 
+## Actualización (diciembre 2026): intro de entrada
+
+Si la web nueva ya está integrada, **solo hay que reemplazar `index.html`** por el de esta carpeta. Las fotos y videos de `assets/` no cambiaron.
+
+Qué trae:
+- Intro de unos 2,5 s: pelo de fondo, una máquina que corta el logo y el logo que vuela a su lugar en el encabezado.
+- Se ve una vez por visita (`sessionStorage: lavis_intro`). No aparece con ahorro de datos, conexión 2G ni "reducir movimiento".
+- Con conexión lenta espera a que la página esté lista (máximo 4,5 s) y arranca con fondo negro, sin destello blanco.
+- Las fuentes de Google ya no bloquean la carga.
+- Si se hicieron cambios propios dentro de `index.html` (por ejemplo `window.LAVIS_CONFIRMAR`), hay que volver a pegarlos en el archivo nuevo.
+
 ## Qué hay en la carpeta
 
 | Archivo | Qué es |
