@@ -567,29 +567,27 @@ a.row:hover .go{transform:scale(1.05)}
 
 /* ===== Intro ===== */
 html.intro-on,html.intro-on body{overflow:hidden}
-.intro{position:fixed;inset:0;z-index:200;background:#060606;display:grid;place-items:center;overflow:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1),border-radius .7s cubic-bezier(.7,0,.2,1)}
+.intro{position:fixed;inset:0;z-index:200;background:#070707;display:grid;place-items:center;overflow:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1),border-radius .7s cubic-bezier(.7,0,.2,1)}
 .intro[hidden]{display:none}
 html:not(.js) .intro{display:none}
-.intro-hair{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease}
+.intro-hair{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease}
 .intro.s1 .intro-hair{opacity:1}
-.intro-logo{position:relative;width:min(62vw,520px);aspect-ratio:968/284;opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.intro.s1 .intro-logo{opacity:1;transform:none}
-.intro-logo .half{position:absolute;inset:0;width:100%;height:100%;filter:invert(1);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s ease .15s}
-/* el corte va en diagonal, igual que la máquina */
-.intro-logo .a{clip-path:polygon(0 0,100% 0,100% 18%,0 82%)}
-.intro-logo .b{clip-path:polygon(0 82%,100% 18%,100% 100%,0 100%)}
-.intro.s3 .intro-logo .a{transform:translate(-14px,-22px) rotate(-3deg)}
-.intro.s3 .intro-logo .b{transform:translate(14px,22px) rotate(3deg)}
-.intro.s4 .intro-logo .half{opacity:0}
-.intro-cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.intro-cut line{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1200;stroke-dashoffset:1200;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
-.intro.s2 .intro-cut line{transition:stroke-dashoffset .9s cubic-bezier(.6,0,.3,1);stroke-dashoffset:0}
-.intro.s3 .intro-cut line{transition:opacity .5s;opacity:0}
-.intro-clipper{position:absolute;left:0;top:0;width:120px;height:300px;transform:translate(-200px,65vh) rotate(73deg);transform-origin:60px 20px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7))}
-.intro.s2 .intro-clipper{transition:transform .95s cubic-bezier(.6,0,.3,1);transform:translate(calc(100vw + 200px),35vh) rotate(73deg)}
-@media(max-width:700px){.intro-clipper{scale:.7}}
-.intro.s4{transform:translateY(-100%);border-radius:0 0 48px 48px}
-.intro-skip{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));font:500 12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.intro-logo{position:relative;z-index:2;width:min(62vw,520px);aspect-ratio:968/284;opacity:0;transform:scale(.94);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.intro.s1:not(.s4) .intro-logo{opacity:1;transform:none}
+.intro.s4 .intro-logo{opacity:1}
+.intro-logo .half{position:absolute;inset:0;width:100%;height:100%;filter:invert(1) drop-shadow(0 6px 18px rgba(0,0,0,.6));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease .45s}
+.intro.s3 .intro-logo .a{transform:translate(calc(var(--nx,0) * -18px),calc(var(--ny,1) * -18px)) rotate(-2deg)}
+.intro.s3 .intro-logo .b{transform:translate(calc(var(--nx,0) * 18px),calc(var(--ny,1) * 18px)) rotate(2deg)}
+.intro-clipper{position:absolute;left:0;top:0;z-index:3;opacity:0;transform-origin:50% 22%;filter:drop-shadow(0 26px 34px rgba(0,0,0,.75)) drop-shadow(0 0 1px rgba(255,255,255,.4));pointer-events:none}
+.intro-clipper svg{width:100%;height:100%;display:block}
+.intro{transition:background .8s ease}
+.intro.s4{background:transparent;pointer-events:none}
+.intro.s4 .intro-hair,.intro.s4 .intro-skip,.intro.s4 .intro-clipper{opacity:0!important;transition:opacity .6s ease}
+.intro-logo{transition:opacity .5s ease,transform .9s cubic-bezier(.65,0,.25,1)}
+.intro.s4 .intro-logo .half{filter:invert(1)}
+html.intro-on #top img{opacity:0}
+#top img{transition:opacity .2s}
+.intro-skip{position:absolute;z-index:4;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));font:500 12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;cursor:pointer}
 .intro-skip:hover{color:#fff;border-color:#fff}
 /* team */
 .tcard{position:relative;width:min(64vw,290px);aspect-ratio:4/5;border-radius:var(--r-xl);overflow:hidden;background:#3a3a3c;box-shadow:inset 0 0 0 .5px var(--line)}
@@ -680,56 +678,107 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
 <body>
 <div class="intro" id="intro" aria-hidden="true" hidden>
   <canvas class="intro-hair" id="intro-hair"></canvas>
-  <div class="intro-logo">
+  <div class="intro-logo" id="intro-logo">
     <img class="half a" src="assets/logo-lavis-wordmark-alpha.png" alt="">
     <img class="half b" src="assets/logo-lavis-wordmark-alpha.png" alt="">
   </div>
-  <svg class="intro-cut" viewBox="0 0 1000 1000" preserveAspectRatio="none"><line x1="-50" y1="650" x2="1050" y2="350"/></svg>
-  <div class="intro-clipper">
-    <svg viewBox="0 0 120 300" width="120" height="300">
+  <div class="intro-clipper" id="intro-clipper"><svg viewBox="0 0 160 420" width="160" height="420" aria-hidden="true">
       <defs>
-        <linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset=".45" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
-        <linearGradient id="cm" x1="0" x2="1"><stop offset="0" stop-color="#8d9196"/><stop offset=".4" stop-color="#f2f3f4"/><stop offset=".6" stop-color="#c4c8cd"/><stop offset="1" stop-color="#6f7277"/></linearGradient>
+        <linearGradient id="ib" x1="0" x2="1"><stop offset="0" stop-color="#cfd0d3"/><stop offset=".18" stop-color="#f4f4f5"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".85" stop-color="#e2e3e6"/><stop offset="1" stop-color="#b9bbc0"/></linearGradient>
+        <linearGradient id="ic" x1="0" x2="1"><stop offset="0" stop-color="#6f7277"/><stop offset=".45" stop-color="#e9ebee"/><stop offset=".6" stop-color="#b9bdc2"/><stop offset="1" stop-color="#5d6064"/></linearGradient>
+        <radialGradient id="ip" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4a4a4d"/><stop offset="1" stop-color="#111"/></radialGradient>
+        <radialGradient id="is" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#d9dbde"/><stop offset="1" stop-color="#7d8086"/></radialGradient>
       </defs>
-      <rect x="18" y="20" width="84" height="14" rx="3" fill="url(#cm)"/>
-      <g fill="url(#cm)"><rect x="20" y="8" width="5" height="14" rx="1.5"/><rect x="28" y="8" width="5" height="14" rx="1.5"/><rect x="36" y="8" width="5" height="14" rx="1.5"/><rect x="44" y="8" width="5" height="14" rx="1.5"/><rect x="52" y="8" width="5" height="14" rx="1.5"/><rect x="60" y="8" width="5" height="14" rx="1.5"/><rect x="68" y="8" width="5" height="14" rx="1.5"/><rect x="76" y="8" width="5" height="14" rx="1.5"/><rect x="84" y="8" width="5" height="14" rx="1.5"/><rect x="92" y="8" width="5" height="14" rx="1.5"/></g>
-      <path d="M14 36h92l-6 230a26 26 0 0 1-26 24H46a26 26 0 0 1-26-24z" fill="url(#cb)"/>
-      <rect x="44" y="120" width="32" height="64" rx="16" fill="#0a0a0a" stroke="#4a4a4a"/>
-      <rect x="52" y="130" width="16" height="22" rx="8" fill="url(#cm)"/>
-      <text x="60" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#bfc3c8" letter-spacing="2">LAVIS</text>
-    </svg>
-  </div>
+      <!-- cuchilla negra con dientes -->
+      <path d="M22 30h116l-4 34H26z" fill="#111"/>
+      <g fill="#1a1a1a"><rect x="24.0" y="6" width="2.6" height="26" rx="1.2"/><rect x="28.6" y="6" width="2.6" height="26" rx="1.2"/><rect x="33.2" y="6" width="2.6" height="26" rx="1.2"/><rect x="37.8" y="6" width="2.6" height="26" rx="1.2"/><rect x="42.4" y="6" width="2.6" height="26" rx="1.2"/><rect x="47.0" y="6" width="2.6" height="26" rx="1.2"/><rect x="51.6" y="6" width="2.6" height="26" rx="1.2"/><rect x="56.2" y="6" width="2.6" height="26" rx="1.2"/><rect x="60.8" y="6" width="2.6" height="26" rx="1.2"/><rect x="65.4" y="6" width="2.6" height="26" rx="1.2"/><rect x="70.0" y="6" width="2.6" height="26" rx="1.2"/><rect x="74.6" y="6" width="2.6" height="26" rx="1.2"/><rect x="79.2" y="6" width="2.6" height="26" rx="1.2"/><rect x="83.8" y="6" width="2.6" height="26" rx="1.2"/><rect x="88.4" y="6" width="2.6" height="26" rx="1.2"/><rect x="93.0" y="6" width="2.6" height="26" rx="1.2"/><rect x="97.6" y="6" width="2.6" height="26" rx="1.2"/><rect x="102.2" y="6" width="2.6" height="26" rx="1.2"/><rect x="106.8" y="6" width="2.6" height="26" rx="1.2"/><rect x="111.4" y="6" width="2.6" height="26" rx="1.2"/><rect x="116.0" y="6" width="2.6" height="26" rx="1.2"/><rect x="120.6" y="6" width="2.6" height="26" rx="1.2"/><rect x="125.2" y="6" width="2.6" height="26" rx="1.2"/><rect x="129.8" y="6" width="2.6" height="26" rx="1.2"/><rect x="134.4" y="6" width="2.6" height="26" rx="1.2"/></g>
+      <path d="M26 40h108v22H26z" fill="url(#ic)" opacity=".9"/>
+      <!-- palanca lateral -->
+      <rect x="0" y="92" width="22" height="70" rx="6" fill="url(#ib)" stroke="#c9cacd"/>
+      <rect x="14" y="104" width="10" height="16" rx="4" fill="#9a9da2"/>
+      <!-- cuerpo blanco -->
+      <path d="M20 58c0-6 6-10 12-10h96c6 0 12 4 12 10l-8 150c-1 12-6 20-10 28l-4 150c0 14-10 24-24 24H66c-14 0-24-10-24-24l-4-150c-4-8-9-16-10-28z" fill="url(#ib)" stroke="#bfc1c5" stroke-width="1"/>
+      <path d="M40 210c14 10 66 10 80 0" stroke="#d2d3d6" stroke-width="2" fill="none"/>
+      <path d="M52 60c-6 40-6 120 0 150" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".7" fill="none"/>
+      <!-- tornillos -->
+      <circle cx="80" cy="80" r="7" fill="url(#is)"/><path d="M76 80h8M80 76v8" stroke="#55585d" stroke-width="1.4"/>
+      <circle cx="56" cy="388" r="6.5" fill="url(#is)"/><path d="M52.5 388h7M56 384.5v7" stroke="#55585d" stroke-width="1.3"/>
+      <circle cx="104" cy="388" r="6.5" fill="url(#is)"/><path d="M100.5 388h7M104 384.5v7" stroke="#55585d" stroke-width="1.3"/>
+      <!-- botón de encendido -->
+      <circle cx="80" cy="282" r="21" fill="#2b2b2e" stroke="#8a8d92" stroke-width="2.5"/>
+      <circle cx="80" cy="282" r="16" fill="url(#ip)"/>
+      <path d="M74.5 278a7.5 7.5 0 1 0 11 0M80 274v8" stroke="#9fa2a7" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </svg></div>
   <button class="intro-skip" id="intro-skip" type="button">Saltar</button>
 </div>
 <script>
-/* ===== Intro: la máquina corta el logo ===== */
+/* ===== Intro: la máquina pasa por el pelo y corta el logo ===== */
 (()=>{const el=document.getElementById('intro');if(!el)return;
  let seen=false;try{seen=sessionStorage.getItem('lavis_intro')==='1'}catch(e){}
  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  try{sessionStorage.setItem('lavis_intro','1')}catch(e){}
  el.hidden=false;document.documentElement.classList.add('intro-on');
- const cv=document.getElementById('intro-hair'),cx=cv.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio,2);
- const strands=[],bits=[];
- function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
- size();addEventListener('resize',size);
- for(let i=0;i<(W<700?260:520);i++){strands.push({x:Math.random()*W*1.2-W*.1,y:Math.random()*H*1.2-H*.1,l:60+Math.random()*180,a:-1.1+Math.random()*.5,c:(Math.random()-.5)*1.4,w:.5+Math.random()*1.2,o:.06+Math.random()*.16,s:Math.random()*6})}
+ const cv=document.getElementById('intro-hair'),cx=cv.getContext('2d'),clip=document.getElementById('intro-clipper'),logo=document.getElementById('intro-logo');
+ let W=innerWidth,H=innerHeight;const dpr=Math.min(devicePixelRatio,2),mob=W<700;
+ cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ /* línea de corte: de abajo-izquierda a arriba-derecha, pasando por el centro */
+ const y0=H*.5+H*.15,y1=H*.5-H*.15,lineY=x=>y0+(y1-y0)*(x/W);
+ const ang=Math.atan2(y1-y0,W),nx=-Math.sin(ang),ny=Math.cos(ang);
+ const band=mob?40:62;               /* ancho de la pasada de la máquina */
+ /* mechones: varias capas, raíz abajo, curvos, tonos de gris cálido */
+ const strands=[],N=mob?2200:4200;
+ for(let i=0;i<N;i++){const x=Math.random()*(W+80)-40,y=Math.random()*(H+120)-20,l=(mob?26:34)+Math.random()*(mob?46:64);
+   const dir=-1.95+Math.random()*.5,curl=(Math.random()-.5)*.9,tone=55+Math.random()*110|0;
+   const d=(x-W/2)*nx+(y-H/2)*ny; /* distancia a la línea */
+   strands.push({x,y,l,dir,curl,w:.4+Math.random()*.9,c:`rgba(${tone+14},${tone+8},${tone},${.45+Math.random()*.5})`,ph:Math.random()*6,inBand:false,keep:3,cut:false});const st=strands[strands.length-1],bb=band*(.85+Math.random()*.3);
+   if(Math.abs(d)<bb){st.inBand=true;st.keep=2+Math.random()*3}else if(d>bb&&d-bb<l*.95){st.inBand=true;st.keep=Math.max(3,d-bb)}}
+ strands.sort((a,b)=>a.y-b.y);
+ const falling=[];
+ function drawStrand(x,y,l,dir,curl,w,c){const x2=x+Math.cos(dir)*l,y2=y+Math.sin(dir)*l,mx=(x+x2)/2+Math.cos(dir+1.57)*curl*l*.5,my=(y+y2)/2+Math.sin(dir+1.57)*curl*l*.5;
+   cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(mx,my,x2,y2);cx.stroke()}
+ /* máquina */
+ const sc=mob?.7:1;clip.style.width=160*sc+'px';clip.style.height=420*sc+'px';
+ const rot=ang*180/Math.PI+90; /* cuchilla hacia adelante */
+ const T0=.5,T1=1.4; let cutX=-1e9;
+ /* corte del logo siguiendo la misma línea */
+ function splitLogo(){const r=logo.getBoundingClientRect();const l=(lineY(r.left)-r.top)/r.height*100,rr=(lineY(r.right)-r.top)/r.height*100;
+   logo.querySelector('.a').style.clipPath=`polygon(0 0,100% 0,100% ${rr}%,0 ${l}%)`;logo.querySelector('.b').style.clipPath=`polygon(0 ${l}%,100% ${rr}%,100% 100%,0 100%)`;
+   logo.style.setProperty('--nx',nx);logo.style.setProperty('--ny',ny)}
  const t0=performance.now();let done=false;
- const cut=(x)=>H*.65-(H*.3)*(x/W); /* línea del corte, igual que el SVG */
- function frame(now){if(done)return;const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
-   for(const s of strands){const sway=Math.sin(t*1.2+s.s)*.06;const a=s.a+sway;
-     const x2=s.x+Math.cos(a)*s.l,y2=s.y+Math.sin(a)*s.l,mx=(s.x+x2)/2+Math.cos(a+1.57)*s.c*30,my=(s.y+y2)/2+Math.sin(a+1.57)*s.c*30;
-     cx.strokeStyle=`rgba(235,235,235,${s.o})`;cx.lineWidth=s.w;cx.beginPath();cx.moveTo(s.x,s.y);cx.quadraticCurveTo(mx,my,x2,y2);cx.stroke()}
-   /* pelitos cortados que caen detrás de la máquina */
-   if(t>.7&&t<1.55){const px=((t-.7)/.85)*W*1.1-W*.05;for(let k=0;k<5;k++)bits.push({x:px+(Math.random()-.5)*40,y:cut(px)+(Math.random()-.5)*20,vx:(Math.random()-.5)*1.2,vy:-1+Math.random()*1.5,a:Math.random()*6.28,va:(Math.random()-.5)*.2,l:4+Math.random()*10})}
-   cx.strokeStyle='rgba(245,245,245,.75)';cx.lineWidth=1;
-   for(const b of bits){b.vy+=.18;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x+Math.cos(b.a)*b.l,b.y+Math.sin(b.a)*b.l);cx.stroke()}
+ function frame(now){if(done)return;const t=(now-t0)/1000;
+   /* posición de la máquina */
+   const k=Math.min(1,Math.max(0,(t-T0)/(T1-T0))),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+   const px=-260+(W+520)*e;cutX=t>T0?px:-1e9;
+   clip.style.transform=`translate(${px}px,${lineY(px)}px) translate(-50%,-22%) rotate(${rot}deg)`;
+   clip.style.opacity=t>T0&&t<T1+.1?1:0;
+   cx.clearRect(0,0,W,H);
+   for(const s of strands){
+     if(s.inBand&&!s.cut&&s.x<cutX-10){s.cut=true;
+       /* se cae el mechón entero, salvo una base muy corta */
+       falling.push({x:s.x+Math.cos(s.dir)*s.keep,y:s.y+Math.sin(s.dir)*s.keep,l:s.l-s.keep,dir:s.dir,curl:s.curl,w:s.w,c:s.c,vx:Math.cos(ang)*(1+Math.random()*2.5)+(Math.random()-.5),vy:-1.5-Math.random()*2.5,va:(Math.random()-.5)*.12,o:1})}
+     const sway=Math.sin(t*1.1+s.ph)*.035;
+     if(s.cut)drawStrand(s.x,s.y,s.keep,s.dir+sway*.3,s.curl*(s.keep/s.l),s.w,s.c);
+     else drawStrand(s.x,s.y,s.l,s.dir+sway,s.curl,s.w,s.c)}
+   for(const f of falling){f.vy+=.32;f.x+=f.vx;f.y+=f.vy;f.dir+=f.va;f.vx*=.985;if(f.y>H+80)continue;
+     drawStrand(f.x,f.y,f.l,f.dir,f.curl,f.w,f.c)}
+   /* polvillo fino detrás de la cuchilla */
+   if(t>T0&&t<T1){cx.fillStyle='rgba(230,225,215,.5)';for(let i=0;i<6;i++){const ox=px-20-Math.random()*60,oy=lineY(ox)+(Math.random()-.5)*band*1.6;cx.fillRect(ox,oy,1.2,1.2)}}
    requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
- requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('s1')));
- const T=[[650,'s2'],[1600,'s3'],[2350,'s4']];T.forEach(([ms,c])=>setTimeout(()=>el.classList.add(c),ms));
- function end(){if(done)return;done=true;el.classList.add('s4');setTimeout(()=>{el.remove();document.documentElement.classList.remove('intro-on');
-   const h=document.getElementById('inicio');if(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}},700)}
- setTimeout(end,2350);
+ requestAnimationFrame(()=>{splitLogo();requestAnimationFrame(()=>el.classList.add('s1'))});
+ /* el logo se corta cuando la máquina pasa por su centro */
+ const tCut=(T0+(T1-T0)*.52)*1000;
+ setTimeout(()=>el.classList.add('s3'),tCut);
+ 
+ function fly(){if(el.classList.contains('s4'))return;el.classList.remove('s3');el.classList.add('s4');
+   const hdr=document.querySelector('#top img');if(!hdr){finish();return}const a=logo.getBoundingClientRect(),b=hdr.getBoundingClientRect();
+   const s2=b.width/a.width,dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
+   logo.style.transform=`translate(${dx}px,${dy}px) scale(${s2})`;
+   setTimeout(finish,950)}
+ function finish(){if(done)return;done=true;document.documentElement.classList.remove('intro-on');el.remove();
+   const h=document.getElementById('inicio');if(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}}
+ function end(){fly()}
+ setTimeout(fly,2250);
  document.getElementById('intro-skip').addEventListener('click',end);
 })();
 </script>
