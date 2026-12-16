@@ -564,6 +564,33 @@ a.row:hover .go{transform:scale(1.05)}
   .go.ihb:hover .ihb-dot,.ihb:hover .ihb-dot{left:0;top:0;width:100%;height:100%;margin-top:0;border-radius:inherit;transform:scale(1.8)}
   .go.ihb:hover .ihb-t{transform:translateX(40px);opacity:0}
 }
+
+/* ===== Intro ===== */
+html.intro-on,html.intro-on body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:200;background:#060606;display:grid;place-items:center;overflow:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1),border-radius .7s cubic-bezier(.7,0,.2,1)}
+.intro[hidden]{display:none}
+html:not(.js) .intro{display:none}
+.intro-hair{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease}
+.intro.s1 .intro-hair{opacity:1}
+.intro-logo{position:relative;width:min(62vw,520px);aspect-ratio:968/284;opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.intro.s1 .intro-logo{opacity:1;transform:none}
+.intro-logo .half{position:absolute;inset:0;width:100%;height:100%;filter:invert(1);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s ease .15s}
+/* el corte va en diagonal, igual que la máquina */
+.intro-logo .a{clip-path:polygon(0 0,100% 0,100% 18%,0 82%)}
+.intro-logo .b{clip-path:polygon(0 82%,100% 18%,100% 100%,0 100%)}
+.intro.s3 .intro-logo .a{transform:translate(-14px,-22px) rotate(-3deg)}
+.intro.s3 .intro-logo .b{transform:translate(14px,22px) rotate(3deg)}
+.intro.s4 .intro-logo .half{opacity:0}
+.intro-cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.intro-cut line{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1200;stroke-dashoffset:1200;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.intro.s2 .intro-cut line{transition:stroke-dashoffset .9s cubic-bezier(.6,0,.3,1);stroke-dashoffset:0}
+.intro.s3 .intro-cut line{transition:opacity .5s;opacity:0}
+.intro-clipper{position:absolute;left:0;top:0;width:120px;height:300px;transform:translate(-200px,65vh) rotate(73deg);transform-origin:60px 20px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+.intro.s2 .intro-clipper{transition:transform .95s cubic-bezier(.6,0,.3,1);transform:translate(calc(100vw + 200px),35vh) rotate(73deg)}
+@media(max-width:700px){.intro-clipper{scale:.7}}
+.intro.s4{transform:translateY(-100%);border-radius:0 0 48px 48px}
+.intro-skip{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));font:500 12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.intro-skip:hover{color:#fff;border-color:#fff}
 /* team */
 .tcard{position:relative;width:min(64vw,290px);aspect-ratio:4/5;border-radius:var(--r-xl);overflow:hidden;background:#3a3a3c;box-shadow:inset 0 0 0 .5px var(--line)}
 .tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -651,6 +678,61 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true" hidden>
+  <canvas class="intro-hair" id="intro-hair"></canvas>
+  <div class="intro-logo">
+    <img class="half a" src="assets/logo-lavis-wordmark-alpha.png" alt="">
+    <img class="half b" src="assets/logo-lavis-wordmark-alpha.png" alt="">
+  </div>
+  <svg class="intro-cut" viewBox="0 0 1000 1000" preserveAspectRatio="none"><line x1="-50" y1="650" x2="1050" y2="350"/></svg>
+  <div class="intro-clipper">
+    <svg viewBox="0 0 120 300" width="120" height="300">
+      <defs>
+        <linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset=".45" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+        <linearGradient id="cm" x1="0" x2="1"><stop offset="0" stop-color="#8d9196"/><stop offset=".4" stop-color="#f2f3f4"/><stop offset=".6" stop-color="#c4c8cd"/><stop offset="1" stop-color="#6f7277"/></linearGradient>
+      </defs>
+      <rect x="18" y="20" width="84" height="14" rx="3" fill="url(#cm)"/>
+      <g fill="url(#cm)"><rect x="20" y="8" width="5" height="14" rx="1.5"/><rect x="28" y="8" width="5" height="14" rx="1.5"/><rect x="36" y="8" width="5" height="14" rx="1.5"/><rect x="44" y="8" width="5" height="14" rx="1.5"/><rect x="52" y="8" width="5" height="14" rx="1.5"/><rect x="60" y="8" width="5" height="14" rx="1.5"/><rect x="68" y="8" width="5" height="14" rx="1.5"/><rect x="76" y="8" width="5" height="14" rx="1.5"/><rect x="84" y="8" width="5" height="14" rx="1.5"/><rect x="92" y="8" width="5" height="14" rx="1.5"/></g>
+      <path d="M14 36h92l-6 230a26 26 0 0 1-26 24H46a26 26 0 0 1-26-24z" fill="url(#cb)"/>
+      <rect x="44" y="120" width="32" height="64" rx="16" fill="#0a0a0a" stroke="#4a4a4a"/>
+      <rect x="52" y="130" width="16" height="22" rx="8" fill="url(#cm)"/>
+      <text x="60" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#bfc3c8" letter-spacing="2">LAVIS</text>
+    </svg>
+  </div>
+  <button class="intro-skip" id="intro-skip" type="button">Saltar</button>
+</div>
+<script>
+/* ===== Intro: la máquina corta el logo ===== */
+(()=>{const el=document.getElementById('intro');if(!el)return;
+ let seen=false;try{seen=sessionStorage.getItem('lavis_intro')==='1'}catch(e){}
+ if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ try{sessionStorage.setItem('lavis_intro','1')}catch(e){}
+ el.hidden=false;document.documentElement.classList.add('intro-on');
+ const cv=document.getElementById('intro-hair'),cx=cv.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio,2);
+ const strands=[],bits=[];
+ function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+ size();addEventListener('resize',size);
+ for(let i=0;i<(W<700?260:520);i++){strands.push({x:Math.random()*W*1.2-W*.1,y:Math.random()*H*1.2-H*.1,l:60+Math.random()*180,a:-1.1+Math.random()*.5,c:(Math.random()-.5)*1.4,w:.5+Math.random()*1.2,o:.06+Math.random()*.16,s:Math.random()*6})}
+ const t0=performance.now();let done=false;
+ const cut=(x)=>H*.65-(H*.3)*(x/W); /* línea del corte, igual que el SVG */
+ function frame(now){if(done)return;const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+   for(const s of strands){const sway=Math.sin(t*1.2+s.s)*.06;const a=s.a+sway;
+     const x2=s.x+Math.cos(a)*s.l,y2=s.y+Math.sin(a)*s.l,mx=(s.x+x2)/2+Math.cos(a+1.57)*s.c*30,my=(s.y+y2)/2+Math.sin(a+1.57)*s.c*30;
+     cx.strokeStyle=`rgba(235,235,235,${s.o})`;cx.lineWidth=s.w;cx.beginPath();cx.moveTo(s.x,s.y);cx.quadraticCurveTo(mx,my,x2,y2);cx.stroke()}
+   /* pelitos cortados que caen detrás de la máquina */
+   if(t>.7&&t<1.55){const px=((t-.7)/.85)*W*1.1-W*.05;for(let k=0;k<5;k++)bits.push({x:px+(Math.random()-.5)*40,y:cut(px)+(Math.random()-.5)*20,vx:(Math.random()-.5)*1.2,vy:-1+Math.random()*1.5,a:Math.random()*6.28,va:(Math.random()-.5)*.2,l:4+Math.random()*10})}
+   cx.strokeStyle='rgba(245,245,245,.75)';cx.lineWidth=1;
+   for(const b of bits){b.vy+=.18;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x+Math.cos(b.a)*b.l,b.y+Math.sin(b.a)*b.l);cx.stroke()}
+   requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('s1')));
+ const T=[[650,'s2'],[1600,'s3'],[2350,'s4']];T.forEach(([ms,c])=>setTimeout(()=>el.classList.add(c),ms));
+ function end(){if(done)return;done=true;el.classList.add('s4');setTimeout(()=>{el.remove();document.documentElement.classList.remove('intro-on');
+   const h=document.getElementById('inicio');if(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}},700)}
+ setTimeout(end,2350);
+ document.getElementById('intro-skip').addEventListener('click',end);
+})();
+</script>
 <div class="nojs-note">Estás viendo una versión simplificada. Para ver la silla 3D, las animaciones y la agenda, abrí esta página desde un link en Chrome o Safari.</div>
 <div class="bg-orbs" aria-hidden="true"></div>
 
