@@ -6,7 +6,7 @@
  * negro se cierra y deja ver la web.
  *
  * Cómo usarlo: pegá esta línea justo después de <body> en la página:
- *   <script src="intro-un-amargo.js"></script>
+ *   <script src="intro-un-amargo.js"><\/script>   (sin la barra invertida)
  *
  * - Se ve una vez por visita (sessionStorage). Para verla siempre: ?intro
  * - Un clic, una tecla o un toque la saltean.
