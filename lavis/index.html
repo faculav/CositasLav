@@ -592,6 +592,45 @@ html:not(.js) .intro{display:none}
 .intro.s4 .intro-logo .half{filter:invert(1)}
 html.intro-on #top img{opacity:0}
 #top img{transition:opacity .2s}
+
+/* ===== Reserva rápida ===== */
+.h3-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+.h3-btns .btn-line-w{margin-top:0}
+.btn-line-w.solid{background:#fff;color:#111;border-color:#fff}
+.btn-line-w.solid.ihb{--ihb-fill:#111;--ihb-fg:#fff}
+@media(max-width:820px){.h3-btns{margin-top:24px}}
+.quick{position:relative;z-index:2;margin-top:clamp(24px,4vw,48px)}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.q-head h2{font-family:'Jost',var(--font);font-weight:700;font-size:clamp(26px,3.2vw,40px);letter-spacing:-.025em;line-height:1}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.06)}
+.seg button{height:38px;padding:0 20px;border-radius:999px;font:600 14px var(--font);color:var(--mute);transition:background .25s,color .25s}
+.seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+.q-panel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.q-panel[hidden]{display:none}
+.q-panel[data-panel="socios"]{grid-template-columns:1fr 1fr 1.4fr}
+.qt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s}
+.qt:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 36px rgba(0,0,0,.12)}
+.qi{width:52px;height:52px;border-radius:14px;overflow:hidden;flex:none;background:var(--fill)}
+.qi img{width:100%;height:100%;object-fit:cover}
+.qi.silver{background:linear-gradient(135deg,#f4f5f6,#b8bcc1 50%,#e9ebed);padding:10px}.qi.silver img{object-fit:contain}
+.qx{flex:1;min-width:0}.qx b{display:block;font-weight:600;font-size:16px;line-height:1.2}.qx small{color:var(--mute);font-size:13px}
+.qp{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qp small{font-size:12px;font-weight:500;color:var(--mute)}
+.qt.dark{background:#0b0b0b;border-color:#0b0b0b;color:#fff}.qt.dark small{color:rgba(255,255,255,.55)}
+.qt.join{background:linear-gradient(120deg,#f4f5f6,#c4c8cd 45%,#eef0f2 60%,#aeb2b7);border-color:rgba(255,255,255,.9);color:#111}
+.qt.join small{color:rgba(0,0,0,.55)}
+.q-more{grid-column:1/-1;justify-self:start;font-size:14px;font-weight:600;color:var(--mute);padding:4px 2px}
+.q-more:hover{color:var(--ink)}
+.q-repeat{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px}
+.q-repeat[hidden]{display:none}
+.qr-go{margin-left:auto;height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#fff;color:#111;font-weight:600;font-size:13px;white-space:nowrap}
+.q-repeat .dot,.q-foot .dot{width:7px;height:7px;border-radius:50%;background:#34C759;flex:none}
+@media(max-width:520px){.q-conf{display:none}}
+.q-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.q-panel,.q-panel[data-panel="socios"]{grid-template-columns:1fr 1fr}.qt.join{grid-column:1/-1}}
+@media(max-width:520px){.q-panel,.q-panel[data-panel="socios"]{grid-template-columns:1fr}.q-head h2{font-size:26px}.qt{padding:10px}.qi{width:46px;height:46px}}
+#cuponera-sec .cup-card{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+#cuponera-sec .cup-card>*{margin:0}
 /* team */
 .tcard{position:relative;width:min(64vw,290px);aspect-ratio:4/5;border-radius:var(--r-xl);overflow:hidden;background:#3a3a3c;box-shadow:inset 0 0 0 .5px var(--line)}
 .tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -809,7 +848,7 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
     <div class="wrap h3-text">
       <h1><span class="ln"><span>Viví <b>tu</b></span></span><span class="ln"><span>propio <b>estilo.</b></span></span></h1>
       <p>Barbería con visagismo en El Pinar.<br>Antes de cortarte, miramos tu cara.</p>
-      <a class="btn-line-w mag" href="#reservar">Reservar turno</a>
+      <div class="h3-btns"><a class="btn-line-w solid mag" href="#reservar">Reservar turno</a><a class="btn-line-w mag" href="#reservar" data-serv="membresias vip">Soy socio</a></div>
     </div>
     <a class="h3-side" href="#reservar" id="next-free"><span class="n">01</span><span class="t"><small>Próximo turno</small><b id="next-free-t">Martes a sábado · 10 a 19</b></span></a>
     <p class="h3-foot">El Pinar · Ciudad de la Costa</p>
@@ -818,40 +857,30 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
 
   <div class="h3-out" aria-hidden="true"></div>
 
-  <!-- HERO RAIL -->
-  <div class="wrap hero">
-    <div class="rail">
-      <a class="hcard" href="#reservar">
-        <img src="assets/corte-rulos.jpg" alt="Corte texturizado con rulos" fetchpriority="high">
-        <span class="pill">★ 5.0 · 390 reseñas</span>
-        <div class="hmeta">
-          <div class="thumb"><img src="assets/corte.jpg" alt=""></div>
-          <div><b>Corte <span>$750</span></b><small>40 min · Análisis incluido</small></div>
-        </div>
-      </a>
-      <a class="hcard" href="#reservar">
-        <img src="assets/corte-barba.jpg" alt="Corte y barba perfilada">
-        <span class="pill">Barba incluida</span>
-        <div class="hmeta">
-          <div class="thumb"><img src="assets/trans-poster-2.jpg" alt=""></div>
-          <div><b>Corte y barba <span>$750</span></b><small>40 min · Según tu cara</small></div>
-        </div>
-      </a>
-      <a class="hcard" href="#membresia">
-        <img src="assets/salon-amplia.jpg" alt="Interior del salón Lavis">
-        <span class="pill">Membresía</span>
-        <div class="hmeta">
-          <div class="thumb"><img src="assets/salon-productos.jpg" alt=""></div>
-          <div><b>Membresía VIP <span>$1.300</span></b><small>por mes · corte y barba ilimitados</small></div>
-        </div>
-      </a>
-      <a class="hcard cta" href="#reservar">
-        <span class="pill" style="position:static;align-self:flex-start">Martes a sábado</span>
-        <div><h3>Tu turno,<br>en un minuto.</h3><p>10 a 19 h · El Pinar</p></div>
-        <span class="btn btn-light" style="align-self:flex-start">Reservar</span>
-      </a>
+  <!-- RESERVA RÁPIDA -->
+  <section class="wrap hero quick" id="reservar" aria-label="Reserva rápida">
+    <div class="q-head">
+      <h2>Reservá en dos toques.</h2>
+      <div class="seg" role="tablist" aria-label="Tipo de reserva">
+        <button role="tab" aria-selected="true" data-tab="turno" id="tab-turno">Turno</button>
+        <button role="tab" aria-selected="false" data-tab="socios" id="tab-socios">Socios</button>
+      </div>
     </div>
-  </div>
+    <a class="q-repeat" href="#reservar" id="q-repeat" hidden><span class="dot"></span><span>Repetir: <b id="q-repeat-t"></b></span><span class="qr-go">Reservar →</span></a>
+    <div class="q-panel" data-panel="turno">
+      <a class="qt" href="#reservar" data-serv="CORTE"><span class="qi"><img src="assets/corte.jpg" alt=""></span><span class="qx"><b>Corte</b><small>40 min</small></span><span class="qp">$750</span></a>
+      <a class="qt" href="#reservar" data-serv="CORTE Y BARBA"><span class="qi"><img src="assets/corte-barba.jpg" alt=""></span><span class="qx"><b>Corte y barba</b><small>40 min</small></span><span class="qp">$750</span></a>
+      <a class="qt" href="#reservar" data-serv="CORTE+LAVADO"><span class="qi"><img src="assets/trans-poster-3.jpg" alt=""></span><span class="qx"><b>Corte y lavado</b><small>45 min</small></span><span class="qp">$850</span></a>
+      <a class="qt" href="#reservar" data-serv="cejas en base al visagismo"><span class="qi"><img src="assets/cejas.jpg" alt=""></span><span class="qx"><b>Cejas</b><small>5 min</small></span><span class="qp">$250</span></a>
+      <a class="q-more" href="#servicios">Tratamientos y color →</a>
+    </div>
+    <div class="q-panel" data-panel="socios" hidden>
+      <a class="qt dark" href="#reservar" data-serv="membresias vip"><span class="qi silver"><img src="assets/logo-lavis-wordmark-alpha.png" alt=""></span><span class="qx"><b>Corte y barba</b><small>Socios · 40 min</small></span><span class="qp">Incluido</span></a>
+      <a class="qt dark" href="#reservar" data-serv="retoque membresia vip"><span class="qi silver"><img src="assets/logo-lavis-wordmark-alpha.png" alt=""></span><span class="qx"><b>Retoque</b><small>Socios · 25 min</small></span><span class="qp">Incluido</span></a>
+      <a class="qt join" href="https://www.mercadopago.com.uy/subscriptions/checkout?preapproval_plan_id=2c93808490edce280190ef6848ec0048"><span class="qx"><b>¿Todavía no sos socio?</b><small>Corte y barba ilimitados · sin permanencia</small></span><span class="qp">$1.300<small>/mes</small></span></a>
+    </div>
+    <p class="q-foot"><span class="dot"></span><span id="q-next">Martes a sábado · 10 a 19 h</span><span class="q-conf">· Confirmación por WhatsApp y mail</span></p>
+  </section>
 
   <!-- MANIFIESTO: texto que se enciende al bajar -->
   <section class="wrap manifesto" aria-label="Nuestra forma de cortar">
@@ -1009,22 +1038,9 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
     </div>
   </section>
 
-  <!-- RESERVAR + CUPONERA -->
-  <section class="wrap fade" id="reservar">
-    <div class="two">
-      <div class="book-card">
-        <span class="tag">Martes a sábado · 10 a 19 h</span>
-        <h3>Tu turno,<br>en un minuto.</h3>
-        <p>Elegí servicio, barbero y horario. Te llega la confirmación por WhatsApp y mail.</p>
-        <div class="book-actions">
-          <button class="btn btn-light" data-open="reserva">Reservar turno</button>
-        </div>
-        <div class="book-meta">
-          <div><b>Corte</b><small>$750 · 40 min</small></div>
-          <div><b>Corte y barba</b><small>$750 · 40 min</small></div>
-          <div><b>Cejas</b><small>$250 · 5 min</small></div>
-        </div>
-      </div>
+  <!-- CUPONERA -->
+  <section class="wrap fade" id="cuponera-sec">
+    <div>
       <div class="cup-card" id="cuponera">
         <span class="pill-d">Cuponera</span>
         <h3>Cada corte suma un sello.</h3>
@@ -1072,7 +1088,7 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
 
 <nav class="tabbar" aria-label="Navegación">
   <a href="#inicio" class="on" data-s="inicio" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l8 7.6a1 1 0 0 1-.7 1.7H19V20a1 1 0 0 1-1 1h-4v-5h-4v5H6a1 1 0 0 1-1-1v-7.4H4a1 1 0 0 1-.7-1.7l8-7.6Z"/></svg><span class="lbl">Inicio</span></a>
-  <a href="#trabajo" data-s="trabajo" aria-label="Trabajos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M6 3h12M3 17l5-5 4 4 3-3 6 6" stroke-linecap="round"/></svg><span class="lbl">Trabajos</span></a>
+  <a href="#reservar" data-serv="membresias vip" aria-label="Reservar como socio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M3 10h18" stroke-linecap="round"/><path d="M7 15h4" stroke-linecap="round"/></svg><span class="lbl">Socios</span></a>
   <a href="#equipo" data-s="equipo" aria-label="El equipo"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/></svg><span class="lbl">Equipo</span></a>
   <a href="#reservar" class="book">Reservar</a>
 </nav>
@@ -1107,7 +1123,7 @@ html:not(.js) .h3-side,html:not(.js) .h3-foot{position:relative;left:auto;right:
   const mq=document.querySelector('.marquee');if(mq)io.observe(mq);
   const tabs=[...document.querySelectorAll('.tabbar a[data-s]')];
   const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.dataset.s===e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-  ['inicio','trabajo','equipo'].forEach(id=>{const el=document.getElementById(id);el&&spy.observe(el)});
+  ['inicio','equipo'].forEach(id=>{const el=document.getElementById(id);el&&spy.observe(el)});
 })();
 </script>
 <script>
@@ -1226,6 +1242,7 @@ async function confirmar(){
   catch(e){n.disabled=false;n.textContent='Confirmar reserva';alert('No pudimos guardar la reserva. Probá de nuevo o escribinos por WhatsApp.')}
 }
 function renderDone(datos){
+  try{const sv=serv.find(x=>x.id===[...st.sel][0]);localStorageSet('lavis_ultimo',JSON.stringify({serv:sv?sv.nombre:null,nom:sumTxt(),barb:st.barbero==='any'?null:(barb.find(b=>b.id===st.barbero)||{}).nombre||null}))}catch(e){}
   head('','¡Listo!',false);foot('','','',false,false);
   const d=new Date(st.fecha+'T12:00');const sellos=Math.min(5,(+localStorageGet('lavis_sellos_demo')||0)+1);localStorageSet('lavis_sellos_demo',sellos);
   body().innerHTML=`<div class="done"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
@@ -1549,5 +1566,16 @@ hero.classList.add('ready');
  })})();
 </script>
 <script>setTimeout(()=>{document.querySelectorAll(".fade:not(.in),.marquee:not(.in)").forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add("in")});const h=document.querySelector(".hero");if(h)h.classList.add("go")},3000)</script>
+<script>
+/* reserva rápida: pestañas, repetir último turno y próximo horario */
+(()=>{const tabs=document.querySelectorAll('.seg [data-tab]');
+ const show=t=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.q-panel').forEach(p=>p.hidden=p.dataset.panel!==t)};
+ tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+ let u=null;try{u=JSON.parse(localStorage.getItem('lavis_ultimo')||'null')}catch(e){}
+ if(u&&u.serv){const r=document.getElementById('q-repeat');document.getElementById('q-repeat-t').textContent=u.nom+(u.barb?' con '+u.barb:'');r.dataset.serv=u.serv;if(u.barb)r.dataset.barb=u.barb;r.hidden=false;if(/membres/i.test(u.serv))show('socios')}
+ const src=document.getElementById('next-free-t'),dst=document.getElementById('q-next');
+ if(src&&dst){const o=new MutationObserver(()=>{if(/·\s*\d/.test(src.textContent))dst.textContent='Próximo turno libre: '+src.textContent});o.observe(src,{childList:true,characterData:true,subtree:true})}
+})();
+</script>
 </body>
 </html>
