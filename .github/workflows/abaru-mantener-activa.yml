@@ -1,0 +1,17 @@
+# Supabase (plan gratis) pausa la base si pasa una semana sin uso.
+# Esta tarea la consulta cada 2 días para que nunca se pause.
+# Usa la clave pública (anon) de la web: solo lee la lista de servicios.
+name: ABARU · mantener la base activa
+on:
+  schedule:
+    - cron: "17 13 */2 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar servicios
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpYmtkd2p6c25nc2hqZ2plZ2xoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NjAwNTYsImV4cCI6MjExMjQzNjA1Nn0.E555z8lDO6Kr1Ej38jB3ZMnZpCURInRIc8ggpnyaoV0" \
+            "https://dibkdwjzsngshjgjeglh.supabase.co/rest/v1/servicios?select=id&limit=1"
